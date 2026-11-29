@@ -68,8 +68,8 @@ export default function HomePage() {
 
           <Hello />
           <SponsorsCarousel />
-          <Numbers />
           <Testimonials />
+          <Numbers />
           <Separator />
 
           <Components />

@@ -54,7 +54,7 @@ export function Testimonials() {
   const play = isPageInView && isInView && isDesktop
 
   return (
-    <Panel ref={ref} id={ID}>
+    <Panel ref={ref} id={ID} className="screen-line-bottom-none">
       <div className="h-px" />
       <div className="stripe-divider" />
       <div className="screen-line-bottom h-px" />

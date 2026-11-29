@@ -14,7 +14,7 @@ export function Numbers() {
   const { githubStars, npmDownloads, pageViews, xFollowers } = NUMBERS
 
   return (
-    <Panel id={ID} className="screen-line-bottom-none">
+    <Panel id={ID}>
       <div className="h-px" />
       <div className="stripe-divider" />
       <div className="screen-line-bottom h-px" />
