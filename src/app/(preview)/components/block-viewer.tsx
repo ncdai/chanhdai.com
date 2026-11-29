@@ -725,7 +725,7 @@ function ThemePicker() {
           <CommandInput placeholder="Search theme…" />
 
           <div className="rounded-xl bg-background ring-1 ring-border">
-            <CommandList className="min-h-80 scroll-fade">
+            <CommandList className="min-h-80 scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
               <CommandEmpty>No results found.</CommandEmpty>
 
               <CommandGroup heading="Current theme">
