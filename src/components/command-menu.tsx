@@ -45,7 +45,6 @@ import { toast } from "@/components/ui/toast"
 import { trackBookmarkClick } from "@/features/bookmark/lib/analytics"
 import { getBookmarkExternalHref } from "@/features/bookmark/lib/bookmark-link"
 import type { BookmarkPreview } from "@/features/bookmark/types"
-import { ComponentIcon } from "@/features/doc/components/component-icon"
 import type { DocPreview } from "@/features/doc/types/document"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
@@ -355,7 +354,7 @@ export function CommandMenu({
                 handleOpenLink(`/components/${component.slug}`)
               }}
             >
-              <ComponentIcon slug={component.slug} />
+              <ReactIcon />
               <p className="line-clamp-1">{component.title}</p>
             </CommandMenuItem>
           )
