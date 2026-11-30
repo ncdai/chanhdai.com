@@ -1046,6 +1046,23 @@ export const Index: Record<string, any> = {
     categories: ["illustrations"],
     meta: undefined,
   },
+  "payment-card": {
+    name: "payment-card",
+    description: "Credit or debit card at ISO size, with embossed text and a flippable back.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/components/payment-card/payment-card.tsx",
+      type: "registry:component",
+      target: "@components/payment-card.tsx",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/components/payment-card/payment-card.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "payment-card"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: ["illustrations"],
+    meta: undefined,
+  },
   "bookshelf": {
     name: "bookshelf",
     description: "Shelf of book spines that turn to show their covers.",
@@ -2617,6 +2634,57 @@ export const Index: Record<string, any> = {
     }),
     categories: undefined,
     meta: {"previewClassName":"flex min-h-svh items-center justify-center"},
+  },
+  "payment-card-demo": {
+    name: "payment-card-demo",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/payment-card-demo.tsx",
+      type: "registry:example",
+      target: "",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/payment-card-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "payment-card-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: {"previewClassName":"flex min-h-svh items-center justify-center p-4"},
+  },
+  "payment-card-checkout-demo": {
+    name: "payment-card-checkout-demo",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/payment-card-checkout-demo.tsx",
+      type: "registry:example",
+      target: "",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/payment-card-checkout-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "payment-card-checkout-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: {"previewClassName":"flex min-h-svh items-center justify-center p-4"},
+  },
+  "payment-card-saved-demo": {
+    name: "payment-card-saved-demo",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/payment-card-saved-demo.tsx",
+      type: "registry:example",
+      target: "",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/payment-card-saved-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "payment-card-saved-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: {"previewClassName":"flex min-h-svh items-center justify-center p-4"},
   },
   "bookshelf-demo": {
     name: "bookshelf-demo",

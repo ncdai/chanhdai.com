@@ -858,6 +858,52 @@ export const examples: Registry["items"] = [
     },
   },
   {
+    name: "payment-card-demo",
+    type: "registry:example",
+    registryDependencies: ["button", getRegistryItemUrl("payment-card")],
+    files: [
+      {
+        path: "examples/payment-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    meta: {
+      previewClassName: "flex min-h-svh items-center justify-center p-4",
+    },
+  },
+  {
+    name: "payment-card-checkout-demo",
+    type: "registry:example",
+    registryDependencies: [
+      "field",
+      "input",
+      getRegistryItemUrl("payment-card"),
+    ],
+    files: [
+      {
+        path: "examples/payment-card-checkout-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    meta: {
+      previewClassName: "flex min-h-svh items-center justify-center p-4",
+    },
+  },
+  {
+    name: "payment-card-saved-demo",
+    type: "registry:example",
+    registryDependencies: [getRegistryItemUrl("payment-card")],
+    files: [
+      {
+        path: "examples/payment-card-saved-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    meta: {
+      previewClassName: "flex min-h-svh items-center justify-center p-4",
+    },
+  },
+  {
     name: "bookshelf-demo",
     type: "registry:example",
     registryDependencies: [getRegistryItemUrl("bookshelf")],
