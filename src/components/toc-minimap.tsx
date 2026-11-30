@@ -99,7 +99,7 @@ function Minimap() {
 function scrollToHeading(url: string) {
   history.pushState(null, "", url)
   document.getElementById(url.replace("#", ""))?.scrollIntoView({
-    behavior: "smooth",
+    behavior: "instant",
   })
 }
 
