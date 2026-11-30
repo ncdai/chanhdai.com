@@ -1,0 +1,234 @@
+---
+title: Payment Card
+description: Credit or debit card at ISO size, with embossed text and a flippable back.
+image: https://assets.chanhdai.com/images/blog/payment-card.webp
+createdAt: 2026-11-29
+updatedAt: 2026-11-29
+---
+
+<ComponentPreview
+  name="payment-card-demo"
+  className="**:data-[slot=preview]:py-8"
+/>
+
+<DocDependencies name="payment-card" />
+
+## Features
+
+- Every part sits where the ISO standards place it, and scales with the card.
+- Detects Visa or Mastercard from the first digits of a number.
+- Hides every digit but the last four.
+- Optional tilt and glare that follow the pointer.
+
+## Use cases
+
+- Live preview beside a checkout form.
+- Saved payment methods on an account page.
+- Hero illustration for a card or banking product.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @ncdai/payment-card
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="payment-card" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>Add a cn helper</Step>
+
+<ComponentSource
+  src="src/registry/lib/utils.ts"
+  title="lib/utils.ts"
+  collapsible="false"
+/>
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource name="payment-card" title="components/payment-card.tsx" />
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  PaymentCard,
+  PaymentCardBack,
+  PaymentCardBrand,
+  PaymentCardChip,
+  PaymentCardContactless,
+  PaymentCardCvv,
+  PaymentCardExpiry,
+  PaymentCardFront,
+  PaymentCardGlare,
+  PaymentCardIssuer,
+  PaymentCardMagstripe,
+  PaymentCardName,
+  PaymentCardNumber,
+  PaymentCardSignature,
+  PaymentCardTilt,
+} from "@/components/payment-card"
+```
+
+```tsx
+<PaymentCardTilt>
+  <PaymentCard flipped={flipped}>
+    <PaymentCardFront className="bg-primary text-primary-foreground">
+      <PaymentCardIssuer>Acme Bank</PaymentCardIssuer>
+      <PaymentCardChip />
+      <PaymentCardContactless />
+      <PaymentCardNumber value="4242 4242 4242 4242" />
+      <PaymentCardExpiry>12/30</PaymentCardExpiry>
+      <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
+      <PaymentCardBrand brand="visa" />
+      <PaymentCardGlare />
+    </PaymentCardFront>
+
+    <PaymentCardBack className="bg-primary text-primary-foreground">
+      <PaymentCardMagstripe />
+      <PaymentCardSignature />
+      <PaymentCardCvv>123</PaymentCardCvv>
+      <PaymentCardBrand brand="visa" />
+      <PaymentCardGlare />
+    </PaymentCardBack>
+  </PaymentCard>
+</PaymentCardTilt>
+```
+
+Move or resize any part with `className`. Parts take the face's text color.
+
+`PaymentCardTilt` and `PaymentCardGlare` are optional, but the glare needs the tilt.
+
+## Composition
+
+Use the following composition to build a `PaymentCard`
+
+```text
+PaymentCardTilt (optional)
+└── PaymentCard
+    ├── PaymentCardFront
+    │   ├── PaymentCardIssuer
+    │   ├── PaymentCardChip
+    │   ├── PaymentCardContactless
+    │   ├── PaymentCardNumber
+    │   ├── PaymentCardExpiry
+    │   ├── PaymentCardName
+    │   ├── PaymentCardBrand
+    │   └── PaymentCardGlare (optional)
+    └── PaymentCardBack
+        ├── PaymentCardMagstripe
+        ├── PaymentCardSignature
+        ├── PaymentCardCvv
+        ├── PaymentCardBrand
+        └── PaymentCardGlare (optional)
+```
+
+## API reference
+
+### PaymentCard
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardProps"
+/>
+
+### PaymentCardNumber
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardNumberProps"
+/>
+
+### PaymentCardExpiry
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardExpiryProps"
+/>
+
+### PaymentCardBrand
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardBrandProps"
+/>
+
+### PaymentCardTilt
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="PaymentCardTiltProps"
+/>
+
+### getPaymentCardBrand
+
+```tsx
+getPaymentCardBrand("4242 4242 4242 4242") // "visa"
+getPaymentCardBrand("5555 5555 5555 4444") // "mastercard"
+getPaymentCardBrand("3782 822463 10005") // null
+```
+
+### Data attributes
+
+| Attribute      | Element            | Present when                    |
+| -------------- | ------------------ | ------------------------------- |
+| `data-flipped` | `PaymentCard`      | The back is facing out.         |
+| `data-brand`   | `PaymentCardBrand` | Always, `visa` or `mastercard`. |
+
+## Examples
+
+### Checkout
+
+The card turns over while the CVC field has focus.
+
+<ComponentPreview
+  name="payment-card-checkout-demo"
+  className="**:data-[slot=preview]:py-16"
+/>
+
+### Saved cards
+
+<ComponentPreview
+  name="payment-card-saved-demo"
+  className="**:data-[slot=preview]:py-8"
+/>
+
+## Accessibility
+
+- The face turned away is `inert`.
+- Screen readers read only the last four digits of a masked number.
+- Tilt ignores touch, so scrolling never moves the card.
+- With `prefers-reduced-motion`, the card crossfades instead of turning and does not tilt. The glare stays.
+
+## References
+
+- [ISO/IEC 7810](https://en.wikipedia.org/wiki/ISO/IEC_7810) — card size and corner radius
+- [ISO/IEC 7816](https://en.wikipedia.org/wiki/ISO/IEC_7816) — chip contact position

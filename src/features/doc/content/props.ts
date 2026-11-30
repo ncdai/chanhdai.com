@@ -23,6 +23,13 @@ import type { IpodClassic } from "@/registry/components/ipod-classic"
 import type { LogosFlip } from "@/registry/components/logos-flip"
 import type { LogosSwap } from "@/registry/components/logos-swap"
 import type { MiddleTruncation } from "@/registry/components/middle-truncation/middle-truncation"
+import type {
+  PaymentCard,
+  PaymentCardBrand,
+  PaymentCardExpiry,
+  PaymentCardNumber,
+  PaymentCardTilt,
+} from "@/registry/components/payment-card"
 import type { ScrollFadeEffect } from "@/registry/components/scroll-fade-effect"
 import type { ShimmeringText } from "@/registry/components/shimmering-text"
 import type {
@@ -180,4 +187,29 @@ export type StatusButtonProps = Omit<
 export type IpodClassicProps = Omit<
   ComponentProps<typeof IpodClassic>,
   keyof ComponentProps<"div">
+>
+
+export type PaymentCardProps = Omit<
+  ComponentProps<typeof PaymentCard>,
+  keyof ComponentProps<"div">
+>
+
+export type PaymentCardNumberProps = Omit<
+  ComponentProps<typeof PaymentCardNumber>,
+  keyof ComponentProps<"div">
+>
+
+export type PaymentCardExpiryProps = Omit<
+  ComponentProps<typeof PaymentCardExpiry>,
+  keyof ComponentProps<"div">
+>
+
+export type PaymentCardBrandProps = Omit<
+  ComponentProps<typeof PaymentCardBrand>,
+  keyof ComponentProps<"svg">
+>
+
+export type PaymentCardTiltProps = Omit<
+  ComponentProps<typeof PaymentCardTilt>,
+  "children"
 >

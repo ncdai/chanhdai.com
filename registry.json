@@ -1499,6 +1499,27 @@
       "author": "ncdai <dai@chanhdai.com>"
     },
     {
+      "name": "payment-card",
+      "title": "Payment Card",
+      "description": "Credit or debit card at ISO size, with embossed text and a flippable back.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/payment-card/payment-card.tsx",
+          "type": "registry:component",
+          "target": "@components/payment-card.tsx"
+        }
+      ],
+      "docs": "https://chanhdai.com/components/payment-card",
+      "categories": [
+        "illustrations"
+      ],
+      "type": "registry:component",
+      "author": "ncdai <dai@chanhdai.com>"
+    },
+    {
       "name": "bookshelf",
       "title": "Bookshelf",
       "description": "Shelf of book spines that turn to show their covers.",

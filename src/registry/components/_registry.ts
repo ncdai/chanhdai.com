@@ -1081,6 +1081,23 @@ export const components: Registry["items"] = [
     docs: "https://chanhdai.com/components/wallet",
   },
   {
+    name: "payment-card",
+    type: "registry:component",
+    title: "Payment Card",
+    description:
+      "Credit or debit card at ISO size, with embossed text and a flippable back.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "components/payment-card/payment-card.tsx",
+        type: "registry:component",
+        target: "@components/payment-card.tsx",
+      },
+    ],
+    categories: ["illustrations"],
+    docs: "https://chanhdai.com/components/payment-card",
+  },
+  {
     name: "bookshelf",
     type: "registry:component",
     title: "Bookshelf",
