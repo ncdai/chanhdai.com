@@ -4,6 +4,36 @@ import type { Craft } from "./types"
 export const CRAFTS: Craft[] = [
   {
     description:
+      "Payment Card – a credit card with embossed text that flips to its back.",
+    media: {
+      type: "video",
+      src: "https://assets.chanhdai.com/videos/craft/2127066643226661012-1600w.mp4",
+      poster:
+        "https://assets.chanhdai.com/images/craft/2127066643226661012.webp",
+      width: 1600,
+      height: 1004,
+    },
+    createdAt: "2026-11-29",
+    registryHref: "/components/payment-card",
+    xPostUrl: "https://x.com/iamncdai/status/2127066643226661012",
+  },
+  {
+    description:
+      "Cover Flow – album covers that turn in 3D, inspired by iOS 6.",
+    media: {
+      type: "video",
+      src: "https://assets.chanhdai.com/videos/craft/2126285159507071389-1600w.mp4",
+      poster:
+        "https://assets.chanhdai.com/images/craft/2126285159507071389.webp",
+      width: 1600,
+      height: 1004,
+    },
+    createdAt: "2026-11-27",
+    registryHref: "/components/cover-flow",
+    xPostUrl: "https://x.com/iamncdai/status/2126285159507071389",
+  },
+  {
+    description:
       "Bookshelf – book spines that lift on hover and turn to show their covers.",
     media: {
       type: "video",
