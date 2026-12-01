@@ -43,7 +43,7 @@ export function BlockList({
           <li
             className={cn(
               itemClassName,
-              "flex items-center justify-center dot-grid p-2 empty:hidden"
+              "flex items-center justify-center p-2 empty:hidden"
             )}
           >
             <CarbonAds />
