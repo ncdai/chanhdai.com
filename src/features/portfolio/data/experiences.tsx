@@ -53,10 +53,21 @@ export const EXPERIENCES: Experience[] = [
     locationType: "Remote",
     positions: [
       {
+        id: "1",
+        title: "Founder",
+        employmentPeriod: {
+          start: "03.2024",
+        },
+        employmentType: "Part-time",
+        icon: <LightbulbIcon />,
+        skills: ["Business Ownership", "Business Law", "Business Tax"],
+      },
+      {
         id: "2",
         title: "Design Engineer",
         employmentPeriod: {
           start: "03.2024",
+          end: "07.2025",
         },
         employmentType: "Part-time",
         icon: <CodeXmlIcon />,
@@ -88,16 +99,6 @@ In-house Project: [ZaDark](https://zadark.com)
           "Brand Design",
           "Figma",
         ],
-      },
-      {
-        id: "1",
-        title: "Founder",
-        employmentPeriod: {
-          start: "03.2024",
-        },
-        employmentType: "Part-time",
-        icon: <LightbulbIcon />,
-        skills: ["Business Ownership", "Business Law", "Business Tax"],
       },
     ],
     isCurrentEmployer: true,
