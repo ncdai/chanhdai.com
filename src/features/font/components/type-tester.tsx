@@ -91,7 +91,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
 
   return (
     <>
-      <div className="screen-line-bottom flex flex-wrap items-center gap-2 p-4">
+      <div className="flex flex-wrap items-center gap-2 p-4">
         <SegmentedGroup value={preset} onValueChange={applyPreset}>
           {PRESETS.map((item) => (
             <SegmentedItem key={item.name} value={item.name}>
@@ -117,9 +117,9 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         </SegmentedGroup>
       </div>
 
-      <div className="dot-grid bg-size-[10px_10px] bg-center p-0.5">
+      <div className="dot-grid bg-size-[10px_10px] bg-center p-px">
         <textarea
-          className="block h-112 w-full resize-none bg-transparent px-4 py-6 font-handwritten outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:h-80"
+          className="block h-112 w-full resize-none content-center bg-transparent px-4 py-6 font-handwritten outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:h-80"
           style={{
             fontSize: size,
             lineHeight,
@@ -133,7 +133,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         />
       </div>
 
-      <div className="screen-line-top grid gap-2 p-4 sm:grid-cols-3">
+      <div className="grid gap-2 p-4 sm:grid-cols-3">
         <ControlSlider
           label="Size"
           min={16}
@@ -162,6 +162,8 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           formatValue={(value) => `${value.toFixed(2)}em`}
         />
       </div>
+
+      <div className="h-px" />
     </>
   )
 }

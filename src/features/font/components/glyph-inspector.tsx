@@ -44,7 +44,7 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
               }
             }}
             className={cn(
-              "flex aspect-square items-center justify-center border-r border-b border-line font-handwritten text-2xl/none outline-none",
+              "flex aspect-square cursor-crosshair items-center justify-center border-r border-b border-line font-handwritten text-2xl/none outline-none",
               "max-sm:nth-[8n]:border-r-0 sm:nth-[13n]:border-r-0",
               "transition-[background-color] ease-out hover:bg-accent-muted",
               "focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50",
@@ -72,7 +72,10 @@ function GlyphCanvas({ char }: { char: string }) {
         {FONT_METRICS.map((metric) => (
           <div
             key={metric.name}
-            className="absolute inset-x-0 h-px border-b border-dashed border-line"
+            className={cn(
+              "absolute inset-x-0 h-px border-b border-line",
+              metric.value === 0 ? "border-solid" : "border-dashed"
+            )}
             style={{
               top: `${(ASCENDER - metric.value) / FONT_UNITS_PER_EM}em`,
             }}
