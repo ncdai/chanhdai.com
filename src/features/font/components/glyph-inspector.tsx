@@ -72,7 +72,10 @@ function GlyphCanvas({ char }: { char: string }) {
         {FONT_METRICS.map((metric) => (
           <div
             key={metric.name}
-            className="absolute inset-x-0 h-px border-b border-dashed border-line"
+            className={cn(
+              "absolute inset-x-0 h-px border-b border-line",
+              metric.value === 0 ? "border-solid" : "border-dashed"
+            )}
             style={{
               top: `${(ASCENDER - metric.value) / FONT_UNITS_PER_EM}em`,
             }}
