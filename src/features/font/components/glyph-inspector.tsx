@@ -44,7 +44,7 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
               }
             }}
             className={cn(
-              "flex aspect-square items-center justify-center border-r border-b border-line font-handwritten text-2xl/none outline-none",
+              "flex aspect-square cursor-crosshair items-center justify-center border-r border-b border-line font-handwritten text-2xl/none outline-none",
               "max-sm:nth-[8n]:border-r-0 sm:nth-[13n]:border-r-0",
               "transition-[background-color] ease-out hover:bg-accent-muted",
               "focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50",
