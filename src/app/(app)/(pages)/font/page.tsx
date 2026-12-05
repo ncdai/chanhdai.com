@@ -59,7 +59,7 @@ export default function FontPage() {
         ])}
       />
 
-      <div className="min-h-svh">
+      <div className="min-h-svh **:[h2]:scroll-mt-[calc(var(--header-height)+(--spacing(8)))]">
         <PageHeading>
           <PageHeadingTagline>Font</PageHeadingTagline>
           <PageHeadingTitle className="font-handwritten text-6xl/tight font-normal tracking-tight">
@@ -104,14 +104,15 @@ export default function FontPage() {
 
         <section
           className="screen-line-top screen-line-bottom"
-          aria-labelledby="download"
+          aria-labelledby="get"
         >
-          <SectionTitle id="download">Download</SectionTitle>
-          <div className="flex flex-col items-start gap-4 p-4">
+          <SectionTitle id="get">Get the font</SectionTitle>
+          <div className="flex flex-col items-start gap-3 p-4 pt-3">
             <p className="text-balance text-muted-foreground">
               Free for personal and commercial use under the{" "}
               <TextLink href={FONT.license.url}>{FONT.license.name}</TextLink>.
             </p>
+
             <Button
               className="gap-2"
               size="sm"
@@ -119,7 +120,7 @@ export default function FontPage() {
               render={<a href={FONT.downloadUrl} download />}
             >
               <DownloadIcon />
-              Download
+              Download .zip
             </Button>
           </div>
         </section>
