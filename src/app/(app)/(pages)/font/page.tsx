@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { DownloadIcon } from "lucide-react"
+import { CircleArrowDownIcon } from "lucide-react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
@@ -62,9 +62,20 @@ export default function FontPage() {
       <div className="min-h-svh **:[h2]:scroll-mt-[calc(var(--header-height)+(--spacing(8)))]">
         <PageHeading>
           <PageHeadingTagline>Font</PageHeadingTagline>
-          <PageHeadingTitle className="font-handwritten text-6xl/tight font-normal tracking-tight">
-            {FONT.name}
-          </PageHeadingTitle>
+          <div className="flex items-center justify-between gap-4">
+            <PageHeadingTitle className="font-handwritten text-6xl/[4rem] font-normal tracking-tight">
+              {FONT.name}
+            </PageHeadingTitle>
+            <Button
+              className="mr-3.75 gap-2"
+              size="sm"
+              nativeButton={false}
+              render={<a href="#get" />}
+            >
+              Get it
+              <CircleArrowDownIcon />
+            </Button>
+          </div>
           <PageHeadingDescription>
             A casual, legible, slightly imperfect handwritten font. Free for
             personal and commercial use.
@@ -119,8 +130,8 @@ export default function FontPage() {
               nativeButton={false}
               render={<a href={FONT.downloadUrl} download />}
             >
-              <DownloadIcon />
               Download .zip
+              <CircleArrowDownIcon />
             </Button>
           </div>
         </section>
