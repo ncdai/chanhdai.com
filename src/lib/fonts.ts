@@ -9,7 +9,7 @@ const fontSans = GeistSans
 const fontSerif = GeistSerif
 
 const fontHandwritten = localFont({
-  src: "../assets/fonts/ChanhDaiNotes-Regular.woff2",
+  src: "../assets/fonts/DaiViet-Regular.woff2",
   weight: "400",
   display: "swap",
   variable: "--font-handwritten",
