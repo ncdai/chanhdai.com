@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { useRouter } from "@bprogress/next/app"
-import { PenTool03Icon } from "@hugeicons/core-free-icons"
+import { PenTool03Icon, TextFontIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { useTiks } from "@rexa-developer/tiks/react"
 import {
@@ -149,6 +149,13 @@ const MENU_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <QuoteIcon strokeWidth={1.5} />,
     shortcut: "GT",
+  },
+  {
+    title: "Font",
+    href: "/font",
+    kind: "page",
+    icon: <HugeiconsIcon icon={TextFontIcon} aria-hidden />,
+    shortcut: "GF",
   },
 ]
 
