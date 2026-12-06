@@ -63,7 +63,7 @@ export default function FontPage() {
         <PageHeading>
           <PageHeadingTagline>Font</PageHeadingTagline>
           <div className="flex items-center justify-between gap-4">
-            <PageHeadingTitle className="font-handwritten text-6xl/[4rem] font-normal tracking-tight">
+            <PageHeadingTitle className="font-handwritten text-6xl/[4rem] font-normal tracking-tighter">
               {FONT.name}
             </PageHeadingTitle>
             <Button
