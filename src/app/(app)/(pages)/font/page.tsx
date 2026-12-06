@@ -238,7 +238,9 @@ function FontField({
       <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
         {label}
       </dt>
-      <dd className="font-handwritten text-lg/none">{children}</dd>
+      <dd className="font-handwritten text-lg/none tracking-tighter">
+        {children}
+      </dd>
     </div>
   )
 }
