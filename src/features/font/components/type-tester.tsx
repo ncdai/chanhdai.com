@@ -1,15 +1,32 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import {
+  CheckIcon,
   TextAlignCenterIcon,
   TextAlignEndIcon,
   TextAlignStartIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import {
+  Command,
+  CommandGroup,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import {
   ElasticSlider,
   type ElasticSliderProps,
@@ -61,6 +78,27 @@ const PRESETS: Preset[] = [
   },
 ]
 
+type Color = {
+  name: string
+  paper: string
+  ink: string
+}
+
+const COLORS: Color[] = [
+  { name: "Carbon", paper: "#2b2fe0", ink: "#ffdf3d" },
+  { name: "Canary", paper: "#ffdf3d", ink: "#2b2fe0" },
+  { name: "Paper", paper: "#ffffff", ink: "#2b2fe0" },
+  { name: "Night", paper: "#111111", ink: "#ffffff" },
+  { name: "Blush", paper: "#ffc9dc", ink: "#2b2fe0" },
+  { name: "Evergreen", paper: "#0b5d3b", ink: "#ffc9dc" },
+  { name: "Cream", paper: "#f5ead2", ink: "#5c2e12" },
+  { name: "Cocoa", paper: "#3b2416", ink: "#f5ead2" },
+  { name: "Mint", paper: "#cfebd6", ink: "#0b5d3b" },
+  { name: "Scarlet", paper: "#a80f18", ink: "#ffdf3d" },
+  { name: "Airmail", paper: "#cfe4f7", ink: "#2b2fe0" },
+  { name: "Plum", paper: "#4a1d54", ink: "#ffc9dc" },
+]
+
 const ALIGN_OPTIONS = [
   { value: "left", label: "Align left", icon: TextAlignStartIcon },
   { value: "center", label: "Align center", icon: TextAlignCenterIcon },
@@ -74,6 +112,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
   const [lineHeight, setLineHeight] = useState(PRESETS[0].lineHeight)
   const [spacing, setSpacing] = useState(PRESETS[0].spacing)
   const [align, setAlign] = useState<Align>(PRESETS[0].align)
+  const [color, setColor] = useState<Color | null>(null)
 
   const applyPreset = (name: string) => {
     const next = PRESETS.find((item) => item.name === name)
@@ -115,16 +154,20 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
             </SegmentedItem>
           ))}
         </SegmentedGroup>
+
+        <ColorPicker value={color} onValueChange={setColor} />
       </div>
 
-      <div className="dot-grid bg-size-[10px_10px] bg-center p-px">
+      <div className="px-4">
         <textarea
-          className="block h-112 w-full resize-none content-center bg-transparent px-4 py-6 font-handwritten outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:h-80"
+          className="block h-112 w-full resize-none content-center rounded-lg border border-foreground/10 bg-transparent px-4 py-6 font-handwritten ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-foreground sm:h-80"
           style={{
             fontSize: size,
             lineHeight,
             letterSpacing: `${spacing}em`,
             textAlign: align,
+            backgroundColor: color?.paper,
+            color: color?.ink,
           }}
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -165,6 +208,98 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
 
       <div className="h-px" />
     </>
+  )
+}
+
+function ColorPicker({
+  value,
+  onValueChange,
+}: {
+  value: Color | null
+  onValueChange: (value: Color | null) => void
+}) {
+  const commandRef = useRef<HTMLDivElement>(null)
+
+  return (
+    <Popover modal>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              className="rounded-lg ring-offset-1 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              aria-label="Color"
+            >
+              <ColorSwatch className="size-8 rounded-lg" color={value} />
+            </PopoverTrigger>
+          }
+        />
+        <TooltipContent>{value?.name ?? "Default"}</TooltipContent>
+      </Tooltip>
+
+      <PopoverContent
+        className="rounded-2xl bg-surface p-0"
+        align="start"
+        alignOffset={-8}
+        initialFocus={commandRef}
+        finalFocus={(closeType) => closeType === "keyboard"}
+      >
+        <Command
+          ref={commandRef}
+          tabIndex={-1}
+          className={cn(
+            "p-1 outline-none",
+            "**:[[cmdk-group]]:px-1",
+            "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+            "[&_[cmdk-item]_svg]:size-5 **:[[cmdk-item]]:p-2"
+          )}
+        >
+          <div className="rounded-xl bg-background ring-1 ring-border">
+            <CommandList className="scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
+              <CommandGroup heading={`Colors (${COLORS.length})`}>
+                <CommandItem onSelect={() => onValueChange(null)}>
+                  <ColorSwatch className="size-4 rounded-full" color={null} />
+                  Default
+                  {!value && <CheckIcon className="ml-auto" strokeWidth={3} />}
+                </CommandItem>
+                {COLORS.map((item) => (
+                  <CommandItem
+                    key={item.name}
+                    onSelect={() => onValueChange(item)}
+                  >
+                    <ColorSwatch className="size-4 rounded-full" color={item} />
+                    {item.name}
+                    {value?.name === item.name && (
+                      <CheckIcon className="ml-auto" strokeWidth={3} />
+                    )}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </div>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function ColorSwatch({
+  color,
+  className,
+}: {
+  color: Color | null
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "grid shrink-0 place-items-center bg-background text-foreground inset-ring-1 inset-ring-foreground/15",
+        className
+      )}
+      style={{ backgroundColor: color?.paper, color: color?.ink }}
+      aria-hidden
+    >
+      <span className="size-[37.5%] rounded-full bg-current" />
+    </span>
   )
 }
 
