@@ -23,8 +23,10 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
     <>
       <GlyphCanvas char={hoveredChar ?? char} />
 
+      <div className="screen-line-bottom h-0.5" />
+
       <ToggleGroup
-        className="screen-line-top grid grid-cols-8 sm:grid-cols-13"
+        className="grid grid-cols-8 sm:grid-cols-13"
         value={[char]}
         onValueChange={(value) => {
           if (value.length > 0) {
@@ -62,7 +64,8 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
 function GlyphCanvas({ char }: { char: string }) {
   return (
     <>
-      <div className="screen-line-bottom h-4" aria-hidden />
+      <div className="h-4" />
+      <div className="screen-line-bottom h-px" />
 
       <p className="px-4 pt-3 font-mono text-xs/none text-muted-foreground tabular-nums">
         {toCodePoint(char)}
