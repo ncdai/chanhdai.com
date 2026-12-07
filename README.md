@@ -307,20 +307,7 @@ This project is proudly supported by:
       </td>
     </tr>
     <tr>
-      <td>
-        <a href="https://github.com/AnukarOP">
-          <picture>
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcset="https://assets.chanhdai.com/images/sponsors/anukar-dark.svg"
-            />
-            <img
-              src="https://assets.chanhdai.com/images/sponsors/anukar.svg"
-              alt="Anukar"
-            />
-          </picture>
-        </a>
-      </td>
+      <td align="center"><a href="https://github.com/AnukarOP">Anukar</a></td>
       <td align="center"><a href="https://github.com/raksalim">Raksa Lim</a></td>
       <td align="center"><a href="https://lndev.me?utm_source=chanhdai.com">Leonel Ngoya</a></td>
     </tr>
