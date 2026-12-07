@@ -236,8 +236,4 @@ export const SPONSORS: Sponsor[] = [
   },
 ]
 
-export const INDIVIDUAL_SPONSORS: IndividualSponsor[] = [
-  {
-    githubUsername: "fadymondy",
-  },
-]
+export const INDIVIDUAL_SPONSORS: IndividualSponsor[] = []
