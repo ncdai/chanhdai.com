@@ -34,9 +34,16 @@ import {
 
 type Align = "left" | "center" | "right"
 
+type Language = "en" | "vi"
+
+const LANGUAGES: { value: Language; label: string }[] = [
+  { value: "vi", label: "Tiếng Việt" },
+  { value: "en", label: "English" },
+]
+
 type Preset = {
   name: string
-  text: string
+  text: Record<Language, string>
   size: number
   lineHeight: number
   spacing: number
@@ -46,15 +53,21 @@ type Preset = {
 const PRESETS: Preset[] = [
   {
     name: "Headline",
-    text: "Good ideas\nstart messy.",
+    text: {
+      en: "Good ideas\nstart messy.",
+      vi: "Nét chữ\nnết người.",
+    },
     size: 64,
     lineHeight: 1.1,
     spacing: 0,
     align: "center",
   },
   {
-    name: "Pangram",
-    text: "The five boxing wizards jump quickly.",
+    name: "Sentence",
+    text: {
+      en: "The five boxing wizards jump quickly.",
+      vi: "Đi một ngày đàng,\nhọc một sàng khôn.",
+    },
     size: 56,
     lineHeight: 1.1,
     spacing: 0,
@@ -62,7 +75,10 @@ const PRESETS: Preset[] = [
   },
   {
     name: "Numbers",
-    text: "0123456789\n$4.99 at 10:45, +12%",
+    text: {
+      en: "0123456789\n$4.99 at 10:45, +12%",
+      vi: "0123456789\n49.000đ lúc 10:45, +12%",
+    },
     size: 64,
     lineHeight: 1.2,
     spacing: 0.02,
@@ -70,7 +86,10 @@ const PRESETS: Preset[] = [
   },
   {
     name: "Note",
-    text: "feedback on the header:\n– logo feels too heavy\n– nav needs more air\n– love the new icons!\n– ship it?",
+    text: {
+      en: "feedback on the header:\n– logo feels too heavy\n– nav needs more air\n– love the new icons!\n– ship it?",
+      vi: "đi chợ chiều nay:\n– rau muống, đậu hũ\n– một ký thịt ba chỉ\n– nước mắm, trứng gà\n– cà phê sữa đá!",
+    },
     size: 28,
     lineHeight: 1.4,
     spacing: 0,
@@ -106,8 +125,10 @@ const ALIGN_OPTIONS = [
 ] as const
 
 export function TypeTester({ labelledBy }: { labelledBy: string }) {
+  // Vietnamese first, so visitors notice the font covers it.
+  const [language, setLanguage] = useState<Language>("vi")
   const [preset, setPreset] = useState(PRESETS[0].name)
-  const [text, setText] = useState(PRESETS[0].text)
+  const [text, setText] = useState(PRESETS[0].text[language])
   const [size, setSize] = useState(PRESETS[0].size)
   const [lineHeight, setLineHeight] = useState(PRESETS[0].lineHeight)
   const [spacing, setSpacing] = useState(PRESETS[0].spacing)
@@ -121,16 +142,39 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
     }
 
     setPreset(next.name)
-    setText(next.text)
+    setText(next.text[language])
     setSize(next.size)
     setLineHeight(next.lineHeight)
     setSpacing(next.spacing)
     setAlign(next.align)
   }
 
+  const applyLanguage = (value: Language) => {
+    const current = PRESETS.find((item) => item.name === preset)
+    setLanguage(value)
+    if (current) {
+      setText(current.text[value])
+    }
+  }
+
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 p-4">
+        <SegmentedGroup
+          value={language}
+          onValueChange={(value) => applyLanguage(value as Language)}
+        >
+          {LANGUAGES.map((item) => (
+            <SegmentedItem
+              key={item.value}
+              value={item.value}
+              lang={item.value}
+            >
+              {item.label}
+            </SegmentedItem>
+          ))}
+        </SegmentedGroup>
+
         <SegmentedGroup value={preset} onValueChange={applyPreset}>
           {PRESETS.map((item) => (
             <SegmentedItem key={item.name} value={item.name}>
@@ -171,6 +215,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           }}
           value={text}
           onChange={(event) => setText(event.target.value)}
+          lang={language}
           spellCheck={false}
           aria-labelledby={labelledBy}
         />

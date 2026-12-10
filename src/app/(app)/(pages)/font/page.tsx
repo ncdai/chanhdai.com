@@ -12,7 +12,7 @@ import {
 } from "@/components/page-heading"
 import { GlyphInspector } from "@/features/font/components/glyph-inspector"
 import { TypeTester } from "@/features/font/components/type-tester"
-import { FONT, FONT_CHARACTERS } from "@/features/font/data"
+import { FONT, FONT_CHARACTERS, FONT_LANGUAGES } from "@/features/font/data"
 
 const title = "Font"
 const description = `${FONT.name} is a casual, legible, slightly imperfect handwritten font. Free for personal and commercial use.`
@@ -158,10 +158,7 @@ export default function FontPage() {
               </p>
             </FaqItem>
             <FaqItem question="Which languages does it support?">
-              <p>
-                Anything written with plain A–Z, like English. Vietnamese is
-                next.
-              </p>
+              <p>{FONT_LANGUAGES.join(" • ")}</p>
             </FaqItem>
             <FaqItem question="How do I use it on a website?">
               <p>
@@ -176,7 +173,8 @@ export default function FontPage() {
                 <TextLink href={FONT.madeWith.url}>
                   {FONT.madeWith.name}
                 </TextLink>
-                .
+                . {FONT.madeWith.name} doesn’t support Vietnamese yet, so I
+                built a small tool to add the diacritics.
               </p>
             </FaqItem>
             <FaqItem question={`What does ${FONT.name} mean?`}>
