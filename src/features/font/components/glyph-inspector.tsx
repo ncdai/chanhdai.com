@@ -21,9 +21,10 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
 
   return (
     <>
-      <GlyphCanvas char={hoveredChar ?? char} />
-
-      <div className="screen-line-bottom h-0.5" />
+      <div className="bg-background sm:sticky sm:top-(--header-height) sm:z-10">
+        <GlyphCanvas char={hoveredChar ?? char} />
+        <div className="screen-line-bottom h-0.5" />
+      </div>
 
       <ToggleGroup
         className="grid grid-cols-8 sm:grid-cols-13"
