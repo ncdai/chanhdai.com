@@ -20,7 +20,9 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
     <header
       data-slot="panel-header"
       className={cn(
-        "screen-line-bottom px-4 has-data-[slot=panel-description]:*:data-[slot=panel-title]:screen-line-bottom",
+        // The canonical `*:` form compiles to a slow `:is(... > *)` :has() selector
+        // eslint-disable-next-line better-tailwindcss/enforce-canonical-classes
+        "screen-line-bottom px-4 has-data-[slot=panel-description]:[&>[data-slot=panel-title]]:screen-line-bottom",
         className
       )}
       {...props}
