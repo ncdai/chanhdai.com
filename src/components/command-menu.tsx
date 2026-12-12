@@ -116,6 +116,13 @@ const MENU_LINKS: CommandLinkItem[] = [
     shortcut: "GR",
   },
   {
+    title: "Font",
+    href: "/font",
+    kind: "page",
+    icon: <HugeiconsIcon icon={TextFontIcon} aria-hidden />,
+    shortcut: "GF",
+  },
+  {
     title: "Blog",
     href: "/blog",
     kind: "page",
@@ -149,13 +156,6 @@ const MENU_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <QuoteIcon strokeWidth={1.5} />,
     shortcut: "GT",
-  },
-  {
-    title: "Font",
-    href: "/font",
-    kind: "page",
-    icon: <HugeiconsIcon icon={TextFontIcon} aria-hidden />,
-    shortcut: "GF",
   },
 ]
 

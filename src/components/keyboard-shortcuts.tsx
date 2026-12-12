@@ -20,12 +20,12 @@ export function KeyboardShortcuts() {
   useHotkeys("g>c", () => navigate("/components", "g>c"))
   useHotkeys("g>b", () => navigate("/blocks", "g>b"))
   useHotkeys("g>r", () => navigate("/craft", "g>r"))
+  useHotkeys("g>f", () => navigate("/font", "g>f"))
   useHotkeys("g>l", () => navigate("/blog", "g>l"))
   useHotkeys("g>s", () => navigate("/sponsors", "g>s"))
   useHotkeys("g>m", () => navigate("/bookmarks", "g>m"))
   useHotkeys("g>i", () => navigate("/insights", "g>i"))
   useHotkeys("g>t", () => navigate("/testimonials", "g>t"))
-  useHotkeys("g>f", () => navigate("/font", "g>f"))
 
   return null
 }
