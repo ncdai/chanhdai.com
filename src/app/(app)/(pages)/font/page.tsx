@@ -10,11 +10,13 @@ import {
   PageHeadingTagline,
   PageHeadingTitle,
 } from "@/components/page-heading"
+import { FontLanguages } from "@/features/font/components/font-languages"
 import { GlyphInspector } from "@/features/font/components/glyph-inspector"
 import { TypeTester } from "@/features/font/components/type-tester"
-import { FONT, FONT_CHARACTERS, FONT_LANGUAGES } from "@/features/font/data"
+import { WebfontPrompt } from "@/features/font/components/webfont-prompt"
+import { FONT, FONT_CHARACTERS } from "@/features/font/data"
 
-const title = "Dai Viet – Handwritten font"
+const title = `${FONT.name} – Handwritten font`
 const description = `${FONT.name} is a casual, legible, slightly imperfect handwritten font. Free for personal and commercial use.`
 
 const ogImage = {
@@ -93,56 +95,45 @@ export default function FontPage() {
 
         <div className="stripe-divider" />
 
-        <section
-          className="screen-line-top screen-line-bottom"
-          aria-labelledby="type-tester"
-        >
-          <SectionTitle id="type-tester">Type tester</SectionTitle>
+        <Section id="type-tester" title="Type tester">
           <TypeTester labelledBy="type-tester" />
-        </section>
+        </Section>
 
         <div className="stripe-divider" />
 
-        <section
-          className="screen-line-top screen-line-bottom"
-          aria-labelledby="glyphs"
-        >
-          <SectionTitle id="glyphs">Glyphs</SectionTitle>
+        <Section id="glyphs" title="Glyphs">
           <GlyphInspector labelledBy="glyphs" />
-        </section>
+        </Section>
 
         <div className="stripe-divider" />
 
-        <section
-          className="screen-line-top screen-line-bottom"
-          aria-labelledby="get"
-        >
-          <SectionTitle id="get">Get the font</SectionTitle>
-          <div className="flex flex-col items-start gap-3 p-4 pt-3">
-            <p className="text-balance text-muted-foreground">
+        <Section id="get" title="Get the font">
+          <div className="flex flex-col items-start gap-4 p-4">
+            <p className="text-pretty">
               Free for personal and commercial use under the{" "}
               <TextLink href={FONT.license.url}>{FONT.license.name}</TextLink>.
             </p>
-
             <Button
-              className="gap-2"
+              className="gap-2 border-none"
               size="sm"
               nativeButton={false}
               render={<a href={FONT.downloadUrl} download />}
             >
-              Download .zip
+              Download font
               <CircleArrowDownIcon />
             </Button>
+            <p className="text-xs text-pretty text-muted-foreground">
+              ZIP, {FONT.downloadSize}. OTF for desktop apps, WOFF2 for
+              websites, plus the license.
+            </p>
           </div>
-        </section>
+
+          <WebfontPrompt />
+        </Section>
 
         <div className="stripe-divider" />
 
-        <section
-          className="screen-line-top screen-line-bottom"
-          aria-labelledby="faq"
-        >
-          <SectionTitle id="faq">Common questions</SectionTitle>
+        <Section id="faq" title="Common questions">
           <dl>
             <FaqItem question={`Can I use ${FONT.name} for commercial work?`}>
               <p>
@@ -152,20 +143,8 @@ export default function FontPage() {
                 print. You just can’t sell the font files on their own.
               </p>
             </FaqItem>
-            <FaqItem question="What’s in the download?">
-              <p>
-                One zip with {FONT.name} in OTF and WOFF2, plus the license.
-              </p>
-            </FaqItem>
             <FaqItem question="Which languages does it support?">
-              <p>{FONT_LANGUAGES.join(" • ")}</p>
-            </FaqItem>
-            <FaqItem question="How do I use it on a website?">
-              <p>
-                Put the WOFF2 file from the zip on your site, declare it with
-                @font-face, then set font-family: &quot;{FONT.name}&quot;
-                wherever you want it.
-              </p>
+              <FontLanguages />
             </FaqItem>
             <FaqItem question="Who made it?">
               <p>
@@ -181,7 +160,7 @@ export default function FontPage() {
               <p>Đại Viết is Vietnamese for “Đại writes”.</p>
             </FaqItem>
           </dl>
-        </section>
+        </Section>
 
         <div className="h-4" />
       </div>
@@ -189,12 +168,28 @@ export default function FontPage() {
   )
 }
 
-function SectionTitle(props: React.ComponentProps<"h2">) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string
+  title: string
+  children: React.ReactNode
+}) {
   return (
-    <h2
-      className="screen-line-bottom px-4 font-heading text-3xl font-medium tracking-tight text-balance"
-      {...props}
-    />
+    <section
+      className="screen-line-top screen-line-bottom"
+      aria-labelledby={id}
+    >
+      <h2
+        id={id}
+        className="screen-line-bottom px-4 font-heading text-3xl font-medium tracking-tight text-balance"
+      >
+        {title}
+      </h2>
+      {children}
+    </section>
   )
 }
 
