@@ -6,10 +6,8 @@ import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
-// Imported here rather than through `@/config/site`, which client components
-// pull in, to keep the manifest out of client bundles.
+// Keep package.json out of client bundles that import @/config/site.
 import packageJson from "../../package.json"
-// Precomputed by `pnpm registry:build`, so the count costs no registry import.
 import registryStats from "../../registry-stats.json"
 import { ChanhDaiSignature } from "./chanhdai-signature"
 
@@ -28,8 +26,7 @@ const INSPIRED_BY = [
 const OPENPANEL_URL =
   "https://openpanel.dev?utm_source=chanhdai.com&utm_medium=referral&utm_campaign=footer"
 
-// Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `ncdai.localhost` in dev.
+// Show the production domain even in local and preview builds.
 const SITE_TITLE = "chanhdai.com"
 
 const SITE_SUBTITLE = packageJson.description
@@ -50,32 +47,21 @@ export function SiteFooterCad() {
         </div>
 
         <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <span className="text-3xl/none font-medium text-background [-webkit-text-stroke:1px_var(--foreground)] [paint-order:stroke_fill]">
-              {SITE_TITLE}
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {SITE_SUBTITLE}
-            </span>
+          <div className="screen-line-bottom flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-3 text-sm">
+            <span className="font-medium">{SITE_TITLE}</span>
+            <span className="text-muted-foreground">{SITE_SUBTITLE}</span>
           </div>
 
           <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
             <Field label="Crafted by">
-              <a
-                className="link-underline"
-                href={xLink.href}
-                target="_blank"
-                rel="noopener"
-              >
-                {xLink.handle}
-              </a>
+              <FooterLink href={xLink.href}>{xLink.handle}</FooterLink>
             </Field>
 
             <Field label="Build">
               <BuildValue build={build} />
             </Field>
 
-            <Field label="Date">
+            <Field label="Build date">
               <time dateTime={build.date}>{build.date}</time>
             </Field>
 
@@ -89,36 +75,15 @@ export function SiteFooterCad() {
             </Field>
 
             <Field label="Source code">
-              <a
-                className="link-underline"
-                href={SOURCE_CODE_GITHUB_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub
-              </a>
+              <FooterLink href={SOURCE_CODE_GITHUB_URL}>GitHub</FooterLink>
             </Field>
 
             <Field label="License">
-              <a
-                className="link-underline"
-                href={LICENSE.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {LICENSE.name}
-              </a>
+              <FooterLink href={LICENSE.url}>{LICENSE.name}</FooterLink>
             </Field>
 
             <Field label="Typeface">
-              <a
-                className="link-underline"
-                href="https://vercel.com/font"
-                target="_blank"
-                rel="noopener"
-              >
-                Geist
-              </a>
+              <FooterLink href="https://vercel.com/font">Geist</FooterLink>
             </Field>
 
             <Field className="col-span-2" label="Stack">
@@ -132,82 +97,40 @@ export function SiteFooterCad() {
             </Field>
 
             <Field label="Analytics">
-              <a
-                className="link-underline"
-                href={OPENPANEL_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                OpenPanel
-              </a>
+              <FooterLink href={OPENPANEL_URL}>OpenPanel</FooterLink>
             </Field>
 
             <Field label="For agents">
               <ul className="flex flex-col gap-1">
                 <li>
-                  <a
-                    className="link-underline"
-                    href="/llms.txt"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    llms.txt
-                  </a>
+                  <FooterLink href="/llms.txt">llms.txt</FooterLink>
                 </li>
                 <li>
-                  <a
-                    className="link-underline"
-                    href="/index.md"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    index.md
-                  </a>
+                  <FooterLink href="/index.md">index.md</FooterLink>
                 </li>
               </ul>
             </Field>
 
             <Field className="col-span-2" label="Inspired by">
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-1">
+              <ul className="-mx-4 grid grid-cols-2 gap-x-px gap-y-1">
                 {INSPIRED_BY.map((name) => (
                   <li className="px-4" key={name}>
                     {name}
                   </li>
                 ))}
-              </ol>
+              </ul>
             </Field>
 
-            <Field label="Links">
+            <Field label="Social">
               <ul className="flex flex-col gap-1">
                 <li>
-                  <a
-                    className="link-underline"
-                    href={xLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    X
-                  </a>
+                  <FooterLink href={xLink.href}>X</FooterLink>
                 </li>
                 <li>
-                  <a
-                    className="link-underline"
-                    href={githubLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    GitHub
-                  </a>
+                  <FooterLink href={githubLink.href}>GitHub</FooterLink>
                 </li>
                 <li>
-                  <a
-                    className="link-underline"
-                    href={linkedinLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    LinkedIn
-                  </a>
+                  <FooterLink href={linkedinLink.href}>LinkedIn</FooterLink>
                 </li>
               </ul>
             </Field>
@@ -232,6 +155,20 @@ export function SiteFooterCad() {
   )
 }
 
+function FooterLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <a className="link-underline" href={href} target="_blank" rel="noopener">
+      {children}
+    </a>
+  )
+}
+
 function BuildValue({ build }: { build: BuildInfo }) {
   if (!build.commitShortSha) {
     return <span className="text-muted-foreground">unavailable</span>
@@ -240,14 +177,7 @@ function BuildValue({ build }: { build: BuildInfo }) {
   return (
     <>
       {build.commitUrl ? (
-        <a
-          className="link-underline"
-          href={build.commitUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          {build.commitShortSha}
-        </a>
+        <FooterLink href={build.commitUrl}>{build.commitShortSha}</FooterLink>
       ) : (
         build.commitShortSha
       )}
