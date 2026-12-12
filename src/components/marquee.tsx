@@ -22,230 +22,64 @@ type Direction = "ltr" | "rtl"
 type RootElement = HTMLDivElement
 type ContentElement = HTMLDivElement
 
-interface Dimensions {
-  width: number
-  height: number
-}
-
-interface ElementDimensions {
-  rootSize: number
-  contentSize: number
-}
-
-function createResizeObserverStore() {
-  const listeners = new Set<() => void>()
-  let observer: ResizeObserver | null = null
-  const elements = new Map<Element, Dimensions>()
-  const refCounts = new Map<Element, number>()
-  const isSupported = typeof ResizeObserver !== "undefined"
-  let notificationScheduled = false
-
-  const snapshotCache = new WeakMap<
-    Element,
-    WeakMap<
-      Element,
-      { horizontal: ElementDimensions; vertical: ElementDimensions }
-    >
-  >()
-
-  function notify() {
-    if (notificationScheduled) return
-    notificationScheduled = true
-    queueMicrotask(() => {
-      notificationScheduled = false
-      for (const callback of listeners) {
-        callback()
-      }
-    })
-  }
-
-  function cleanup() {
-    if (observer) {
-      observer.disconnect()
-      observer = null
-    }
-    elements.clear()
-    refCounts.clear()
-  }
-
-  function subscribe(callback: () => void) {
-    listeners.add(callback)
-    return () => {
-      listeners.delete(callback)
-      if (listeners.size === 0) {
-        cleanup()
-      }
-    }
-  }
-
-  function getSnapshot(
-    rootElement: RootElement | null,
-    contentElement: ContentElement | null,
-    orientation: Orientation
-  ): ElementDimensions | null {
-    if (!rootElement || !contentElement) return null
-
-    const rootDims = elements.get(rootElement)
-    const contentDims = elements.get(contentElement)
-
-    if (!rootDims || !contentDims) return null
-
-    const rootSize =
-      orientation === "vertical" ? rootDims.height : rootDims.width
-    const contentSize =
-      orientation === "vertical" ? contentDims.height : contentDims.width
-
-    let rootCache = snapshotCache.get(rootElement)
-    if (!rootCache) {
-      rootCache = new WeakMap()
-      snapshotCache.set(rootElement, rootCache)
-    }
-
-    let contentCache = rootCache.get(contentElement)
-    if (!contentCache) {
-      contentCache = {
-        horizontal: { rootSize: -1, contentSize: -1 },
-        vertical: { rootSize: -1, contentSize: -1 },
-      }
-      rootCache.set(contentElement, contentCache)
-    }
-
-    const cached = contentCache[orientation]
-    if (cached.rootSize === rootSize && cached.contentSize === contentSize) {
-      return cached
-    }
-
-    const snapshot = { rootSize, contentSize }
-    contentCache[orientation] = snapshot
-    return snapshot
-  }
-
-  function observe(
-    rootElement: RootElement | null,
-    contentElement: Element | null
-  ) {
-    if (!isSupported || !rootElement || !contentElement) return
-
-    if (!observer) {
-      observer = new ResizeObserver((entries) => {
-        let hasChanged = false
-
-        for (const entry of entries) {
-          const element = entry.target
-          const { width, height } = entry.contentRect
-
-          const currentData = elements.get(element)
-
-          if (
-            !currentData ||
-            currentData.width !== width ||
-            currentData.height !== height
-          ) {
-            elements.set(element, { width, height })
-            hasChanged = true
-          }
-        }
-
-        if (hasChanged) {
-          notify()
-        }
-      })
-    }
-
-    refCounts.set(rootElement, (refCounts.get(rootElement) ?? 0) + 1)
-    refCounts.set(contentElement, (refCounts.get(contentElement) ?? 0) + 1)
-
-    observer.observe(rootElement)
-    observer.observe(contentElement)
-
-    const rootRect = rootElement.getBoundingClientRect()
-    const contentRect = contentElement.getBoundingClientRect()
-
-    const rootData = { width: rootRect.width, height: rootRect.height }
-    const contentData = {
-      width: contentRect.width,
-      height: contentRect.height,
-    }
-
-    elements.set(rootElement, rootData)
-    elements.set(contentElement, contentData)
-
-    if (
-      rootData.width > 0 &&
-      rootData.height > 0 &&
-      contentData.width > 0 &&
-      contentData.height > 0
-    ) {
-      notify()
-    }
-  }
-
-  function unobserve(
-    rootElement: RootElement | null,
-    contentElement: Element | null
-  ) {
-    if (!observer || !rootElement || !contentElement) return
-
-    const rootCount = (refCounts.get(rootElement) ?? 1) - 1
-    const contentCount = (refCounts.get(contentElement) ?? 1) - 1
-
-    if (rootCount <= 0) {
-      observer.unobserve(rootElement)
-      elements.delete(rootElement)
-      refCounts.delete(rootElement)
-    } else {
-      refCounts.set(rootElement, rootCount)
-    }
-
-    if (contentCount <= 0) {
-      observer.unobserve(contentElement)
-      elements.delete(contentElement)
-      refCounts.delete(contentElement)
-    } else {
-      refCounts.set(contentElement, contentCount)
-    }
-  }
-
-  return {
-    subscribe,
-    getSnapshot,
-    observe,
-    unobserve,
-  }
-}
-
-const resizeObserverStore = createResizeObserverStore()
-
-function useResizeObserverStore(
+function useMarqueeLayout(
   rootRef: React.RefObject<RootElement | null>,
-  contentRef: React.RefObject<ContentElement | null>,
-  orientation: Orientation
-): ElementDimensions | null {
-  const onSubscribe = React.useCallback(
-    (callback: () => void) => resizeObserverStore.subscribe(callback),
-    []
-  )
+  content: ContentElement | null,
+  orientation: Orientation,
+  autoFill: boolean,
+  gap: string | number
+) {
+  const [layout, setLayout] = React.useState({ copies: 1, distance: 0 })
 
-  const getSnapshot = React.useCallback(
-    () =>
-      resizeObserverStore.getSnapshot(
-        rootRef.current,
-        contentRef.current,
-        orientation
-      ),
-    [rootRef, contentRef, orientation]
-  )
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    const track = content?.parentElement
+    if (!root || !content || !track) return
 
-  return React.useSyncExternalStore(onSubscribe, getSnapshot, getSnapshot)
+    const vertical = orientation === "vertical"
+    const axis = vertical ? "height" : "width"
+
+    const measure = () => {
+      const viewport = root.getBoundingClientRect()[axis]
+      const size = content.getBoundingClientRect()[axis]
+      if (viewport <= 0 || size <= 0) return
+
+      // The trailing margin resolves CSS lengths (rem, calc, etc.) to pixels.
+      const style = getComputedStyle(track)
+      const spacing =
+        parseFloat(vertical ? style.marginBottom : style.marginInlineEnd) || 0
+      const stride = size + spacing
+      if (stride <= 0) return
+
+      const copies = autoFill
+        ? Math.max(1, Math.ceil((viewport + spacing) / stride))
+        : 1
+      const distance = Math.max(viewport + spacing, copies * stride)
+      setLayout((prev) =>
+        prev.copies === copies && prev.distance === distance
+          ? prev
+          : { copies, distance }
+      )
+    }
+
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    observer.observe(content)
+    return () => observer.disconnect()
+  }, [rootRef, content, orientation, autoFill, gap])
+
+  return layout
 }
 
 interface MarqueeContextValue {
   side: Side
   orientation: Orientation
   dir: Direction
-  contentRef: React.RefObject<ContentElement | null>
+  setContent: React.RefCallback<ContentElement>
   rootRef: React.RefObject<RootElement | null>
-  autoFill: boolean
+  copies: number
   pauseOnHover: boolean
   reverse: boolean
 }
@@ -300,16 +134,30 @@ function Marquee(props: MarqueeProps) {
   const dir = dirProp ?? contextDir
 
   const rootRef = React.useRef<RootElement>(null)
-  const contentRef = React.useRef<ContentElement>(null)
+  const [content, setContent] = React.useState<ContentElement | null>(null)
   const composedRef = useMergedRefs(ref, rootRef)
+
+  const { copies, distance } = useMarqueeLayout(
+    rootRef,
+    content,
+    orientation,
+    autoFill,
+    gap
+  )
+  const duration = distance / Math.max(0.001, speed)
 
   const [paused, setPaused] = React.useState(false)
 
   const onKeyDown = React.useCallback(
     (event: React.KeyboardEvent) => {
-      if (pauseOnKeyboard && event.key === " ") {
+      if (
+        pauseOnKeyboard &&
+        event.target === event.currentTarget &&
+        event.key === " " &&
+        !event.defaultPrevented
+      ) {
         event.preventDefault()
-        setPaused((prev) => !prev)
+        if (!event.repeat) setPaused((prev) => !prev)
       }
     },
     [pauseOnKeyboard]
@@ -368,18 +216,19 @@ function Marquee(props: MarqueeProps) {
       )
 
       for (const track of tracks) {
-        // Only the loop is seeked, not transitions added to the track
+        // Only the loop is seeked, not other animations or transitions on the track
         const animation = track
           .getAnimations()
-          .find((item) => item instanceof CSSAnimation)
+          .find(
+            (item) =>
+              item instanceof CSSAnimation &&
+              item.animationName.startsWith("marquee-")
+          )
         if (!animation?.effect) continue
 
         const { delay = 0, duration } = animation.effect.getComputedTiming()
         const cycle = Number(duration)
-        const trackStyle = getComputedStyle(track)
-        const distance = isVertical
-          ? track.offsetHeight + (parseFloat(trackStyle.rowGap) || 0)
-          : track.offsetWidth + (parseFloat(trackStyle.columnGap) || 0)
+        if (cycle <= 0 || distance <= 0) continue
 
         const local = Math.max(0, Number(animation.currentTime) - delay)
         const iteration = Math.floor(local / cycle) * cycle
@@ -388,41 +237,18 @@ function Marquee(props: MarqueeProps) {
         // of the track stop at the closest position they can reach
         const next = Math.min(
           Math.max(progress + (travel * shift * cycle) / distance, 0),
-          cycle - 1
+          Math.max(0, cycle - 1)
         )
         animation.currentTime = delay + iteration + next
       }
     },
-    [orientation, side, dir, reverse]
+    [orientation, side, dir, reverse, distance]
   )
-
-  const dimensions = useResizeObserverStore(rootRef, contentRef, orientation)
-
-  const duration = React.useMemo(() => {
-    const safeSpeed = Math.max(0.001, speed)
-
-    if (!dimensions) {
-      const defaultDistance = autoFill ? 1000 : 2000
-      return defaultDistance / safeSpeed
-    }
-
-    const { rootSize, contentSize } = dimensions
-
-    if (autoFill) {
-      const multiplier =
-        contentSize < rootSize ? Math.ceil(rootSize / contentSize) : 1
-      return (contentSize * multiplier) / safeSpeed
-    } else {
-      return contentSize < rootSize
-        ? rootSize / safeSpeed
-        : contentSize / safeSpeed
-    }
-  }, [dimensions, speed, autoFill])
 
   const style = React.useMemo<React.CSSProperties>(
     () => ({
       "--marquee-duration": `${duration}s`,
-      "--marquee-gap": gap,
+      "--marquee-gap": typeof gap === "number" ? `${gap}px` : gap,
       "--marquee-delay": `${delay}s`,
       "--marquee-loop-count":
         loopCount === 0 || loopCount === Infinity
@@ -438,13 +264,13 @@ function Marquee(props: MarqueeProps) {
       side,
       orientation,
       dir,
-      contentRef,
+      setContent,
       rootRef,
-      autoFill,
+      copies,
       pauseOnHover,
       reverse,
     }),
-    [side, orientation, dir, autoFill, pauseOnHover, reverse]
+    [side, orientation, dir, copies, pauseOnHover, reverse]
   )
 
   const element = useRender({
@@ -462,7 +288,6 @@ function Marquee(props: MarqueeProps) {
           orientation === "horizontal" && "w-full",
           paused && "**:paused",
           "group/marquee",
-          pauseOnHover && "group",
           pauseOnKeyboard &&
             "rounded-md focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
           className
@@ -505,7 +330,7 @@ const marqueeContentVariants = cva(
         rtl: "",
       },
       pauseOnHover: {
-        true: "group-hover:paused",
+        true: "group-hover/marquee:paused",
         false: "",
       },
     },
@@ -543,38 +368,10 @@ function MarqueeContent(props: MarqueeContentProps) {
   } = props
 
   const context = useMarqueeContext(CONTENT_NAME)
-  const composedRef = useMergedRefs(ref, context.contentRef)
+  const composedRef = useMergedRefs(ref, context.setContent)
 
   const isVertical = context.orientation === "vertical"
   const isRtl = context.dir === "rtl"
-
-  const dimensions = useResizeObserverStore(
-    context.rootRef,
-    context.contentRef,
-    context.orientation
-  )
-
-  React.useEffect(() => {
-    const rootElement = context.rootRef.current
-    const contentElement = context.contentRef.current
-
-    if (rootElement && contentElement) {
-      resizeObserverStore.observe(rootElement, contentElement)
-
-      return () => {
-        resizeObserverStore.unobserve(rootElement, contentElement)
-      }
-    }
-  }, [context.rootRef, context.contentRef])
-
-  const multiplier = React.useMemo(() => {
-    if (!context.autoFill || !dimensions) return 1
-
-    const { rootSize, contentSize } = dimensions
-    if (contentSize === 0) return 1
-
-    return contentSize < rootSize ? Math.ceil(rootSize / contentSize) : 1
-  }, [context.autoFill, dimensions])
 
   // Clones stay clickable but must not add a second tab stop per item
   React.useEffect(() => {
@@ -583,7 +380,7 @@ function MarqueeContent(props: MarqueeContentProps) {
         `[data-slot="marquee-clone"] :is(${FOCUSABLE_SELECTOR}):not([tabindex="-1"])`
       )
       .forEach((element) => element.setAttribute("tabindex", "-1"))
-  })
+  }, [children, context.copies, context.rootRef])
 
   const style = React.useMemo(
     () => ({
@@ -621,7 +418,7 @@ function MarqueeContent(props: MarqueeContentProps) {
       <div ref={composedRef} className={copyClassName}>
         {children}
       </div>
-      {Array.from({ length: multiplier - 1 }, (_, i) => (
+      {Array.from({ length: context.copies - 1 }, (_, i) => (
         <div
           key={i}
           data-slot="marquee-clone"
@@ -655,21 +452,17 @@ function MarqueeContent(props: MarqueeContentProps) {
     <>
       {visibleElement}
       <div
-        aria-hidden="true"
         {...contentProps}
+        id={undefined}
+        aria-hidden="true"
         data-slot="marquee-clone"
         style={style}
-        className={cn(
-          marqueeContentVariants({
-            side: context.side,
-            dir: context.dir,
-            pauseOnHover: context.pauseOnHover,
-          }),
-          isVertical && "flex-col"
-        )}
+        className={contentClassName}
       >
-        {Array.from({ length: multiplier }, (_, i) => (
-          <React.Fragment key={i}>{children}</React.Fragment>
+        {Array.from({ length: context.copies }, (_, i) => (
+          <div key={i} className={copyClassName}>
+            {children}
+          </div>
         ))}
       </div>
     </>
