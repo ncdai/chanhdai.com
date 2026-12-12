@@ -109,7 +109,7 @@ export default function FontPage() {
 
         <Section id="get" title="Get the font">
           <div className="flex flex-col items-start gap-4 p-4">
-            <p className="text-pretty">
+            <p>
               Free for personal and commercial use under the{" "}
               <TextLink href={FONT.license.url}>{FONT.license.name}</TextLink>.
             </p>
@@ -122,7 +122,7 @@ export default function FontPage() {
               Download font
               <CircleArrowDownIcon />
             </Button>
-            <p className="text-xs text-pretty text-muted-foreground">
+            <p className="text-[0.8125rem] text-muted-foreground">
               ZIP, {FONT.downloadSize}. OTF for desktop apps, WOFF2 for
               websites, plus the license.
             </p>
@@ -184,7 +184,7 @@ function Section({
     >
       <h2
         id={id}
-        className="screen-line-bottom px-4 font-heading text-3xl font-medium tracking-tight text-balance"
+        className="screen-line-bottom -translate-x-px px-4 font-heading text-3xl font-medium tracking-tight text-balance"
       >
         {title}
       </h2>
@@ -231,9 +231,7 @@ function FontField({
       <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
         {label}
       </dt>
-      <dd className="font-handwritten text-lg/none tracking-tighter">
-        {children}
-      </dd>
+      <dd className="font-mono text-sm/none">{children}</dd>
     </div>
   )
 }
