@@ -17,7 +17,12 @@ import { FONT, FONT_CHARACTERS, FONT_LANGUAGES } from "@/features/font/data"
 const title = "Font"
 const description = `${FONT.name} is a casual, legible, slightly imperfect handwritten font. Free for personal and commercial use.`
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const ogImage = {
+  url: "https://assets.chanhdai.com/images/font.png",
+  width: 1200,
+  height: 630,
+  alt: `${FONT.name} handwritten font showing “Nét chữ nết người.”`,
+}
 
 export const metadata: Metadata = {
   title,
@@ -28,12 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/font",
     type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
+    images: ogImage,
   },
   twitter: {
     card: "summary_large_image",
@@ -95,20 +95,20 @@ export default function FontPage() {
 
         <section
           className="screen-line-top screen-line-bottom"
-          aria-labelledby="glyphs"
+          aria-labelledby="type-tester"
         >
-          <SectionTitle id="glyphs">Glyphs</SectionTitle>
-          <GlyphInspector labelledBy="glyphs" />
+          <SectionTitle id="type-tester">Type tester</SectionTitle>
+          <TypeTester labelledBy="type-tester" />
         </section>
 
         <div className="stripe-divider" />
 
         <section
           className="screen-line-top screen-line-bottom"
-          aria-labelledby="type-tester"
+          aria-labelledby="glyphs"
         >
-          <SectionTitle id="type-tester">Type tester</SectionTitle>
-          <TypeTester labelledBy="type-tester" />
+          <SectionTitle id="glyphs">Glyphs</SectionTitle>
+          <GlyphInspector labelledBy="glyphs" />
         </section>
 
         <div className="stripe-divider" />

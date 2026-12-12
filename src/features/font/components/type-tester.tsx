@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import {
   Command,
   CommandGroup,
@@ -44,7 +45,7 @@ const LANGUAGES: { value: Language; label: string }[] = [
 type Preset = {
   name: string
   text: Record<Language, string>
-  size: number
+  size: number | { narrow: number; small: number; default: number }
   lineHeight: number
   spacing: number
   align: Align
@@ -57,7 +58,7 @@ const PRESETS: Preset[] = [
       en: "Good ideas\nstart messy.",
       vi: "Nét chữ\nnết người.",
     },
-    size: 64,
+    size: { narrow: 40, small: 48, default: 64 },
     lineHeight: 1.1,
     spacing: 0,
     align: "center",
@@ -124,16 +125,28 @@ const ALIGN_OPTIONS = [
   { value: "right", label: "Align right", icon: TextAlignEndIcon },
 ] as const
 
+function usePresetSize(size: Preset["size"]) {
+  const isNarrow = useMediaQuery("(width < 370px)")
+  const isSmall = useMediaQuery("(width < 480px)")
+
+  if (typeof size === "number") return size
+  if (isNarrow) return size.narrow
+  return isSmall ? size.small : size.default
+}
+
 export function TypeTester({ labelledBy }: { labelledBy: string }) {
   // Vietnamese first, so visitors notice the font covers it.
   const [language, setLanguage] = useState<Language>("vi")
-  const [preset, setPreset] = useState(PRESETS[0].name)
-  const [text, setText] = useState(PRESETS[0].text[language])
-  const [size, setSize] = useState(PRESETS[0].size)
-  const [lineHeight, setLineHeight] = useState(PRESETS[0].lineHeight)
-  const [spacing, setSpacing] = useState(PRESETS[0].spacing)
-  const [align, setAlign] = useState<Align>(PRESETS[0].align)
+  const [preset, setPreset] = useState(PRESETS[0])
+  const [text, setText] = useState(preset.text[language])
+  const [customSize, setCustomSize] = useState<number | null>(null)
+  const [lineHeight, setLineHeight] = useState(preset.lineHeight)
+  const [spacing, setSpacing] = useState(preset.spacing)
+  const [align, setAlign] = useState(preset.align)
   const [color, setColor] = useState<Color | null>(null)
+
+  const presetSize = usePresetSize(preset.size)
+  const size = customSize ?? presetSize
 
   const applyPreset = (name: string) => {
     const next = PRESETS.find((item) => item.name === name)
@@ -141,20 +154,17 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
       return
     }
 
-    setPreset(next.name)
+    setPreset(next)
     setText(next.text[language])
-    setSize(next.size)
+    setCustomSize(null)
     setLineHeight(next.lineHeight)
     setSpacing(next.spacing)
     setAlign(next.align)
   }
 
   const applyLanguage = (value: Language) => {
-    const current = PRESETS.find((item) => item.name === preset)
     setLanguage(value)
-    if (current) {
-      setText(current.text[value])
-    }
+    setText(preset.text[value])
   }
 
   return (
@@ -175,7 +185,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           ))}
         </SegmentedGroup>
 
-        <SegmentedGroup value={preset} onValueChange={applyPreset}>
+        <SegmentedGroup value={preset.name} onValueChange={applyPreset}>
           {PRESETS.map((item) => (
             <SegmentedItem key={item.name} value={item.name}>
               {item.name}
@@ -228,7 +238,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           max={128}
           step={1}
           value={size}
-          onValueChange={setSize}
+          onValueChange={setCustomSize}
           formatValue={(value) => `${value}px`}
         />
         <ControlSlider
