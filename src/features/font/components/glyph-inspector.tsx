@@ -21,7 +21,7 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
 
   return (
     <>
-      <div className="bg-background sm:sticky sm:top-(--header-height) sm:z-10">
+      <div className="sticky top-(--header-height) z-10 bg-background">
         <GlyphCanvas char={hoveredChar ?? char} />
         <div className="screen-line-bottom h-0.5" />
       </div>
@@ -72,7 +72,7 @@ function GlyphCanvas({ char }: { char: string }) {
         {toCodePoint(char)}
       </p>
 
-      <div className="relative mt-8 mb-4 h-[1.2em] text-[10rem] sm:text-[12rem]">
+      <div className="relative mt-6 mb-4 h-[1.2em] text-[7rem] sm:mt-8 sm:text-[12rem]">
         {FONT_METRICS.map((metric) => (
           <div
             key={metric.name}
