@@ -15,7 +15,7 @@ export function InstallPrompt({ name }: { name: string }) {
       </CodeBlockCaption>
 
       <CodeBlockFrame code={prompt} hasTitle copyEvent="copy_install_prompt">
-        <pre className="px-4 text-sm wrap-break-word whitespace-pre-wrap">
+        <pre className="px-4 leading-5 wrap-break-word whitespace-pre-wrap">
           <code>{prompt}</code>
         </pre>
       </CodeBlockFrame>
