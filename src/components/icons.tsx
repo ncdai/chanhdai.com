@@ -1,4 +1,6 @@
-import { FileIcon, TerminalSquareIcon } from "lucide-react"
+import { FileText } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { TerminalSquareIcon } from "lucide-react"
 
 type IconProps = React.ComponentProps<"svg">
 
@@ -723,7 +725,7 @@ export function getIconForLanguageExtension(language: string) {
     case "tsx":
       return <ReactIcon />
     default:
-      return <FileIcon />
+      return <HugeiconsIcon icon={FileText} />
   }
 }
 

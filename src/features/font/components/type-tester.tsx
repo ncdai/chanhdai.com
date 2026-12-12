@@ -38,8 +38,8 @@ type Align = "left" | "center" | "right"
 type Language = "en" | "vi"
 
 const LANGUAGES: { value: Language; label: string }[] = [
-  { value: "vi", label: "Tiếng Việt" },
   { value: "en", label: "English" },
+  { value: "vi", label: "Vietnamese" },
 ]
 
 type Preset = {

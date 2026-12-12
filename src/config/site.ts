@@ -56,6 +56,10 @@ export const MAIN_NAV: NavItem<Route>[] = [
     title: "Craft",
     href: "/craft",
   },
+  {
+    title: "Font",
+    href: "/font",
+  },
   // {
   //   title: "Blog",
   //   href: "/blog",
