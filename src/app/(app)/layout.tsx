@@ -4,6 +4,8 @@ import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
 
+import { AppLayoutRoot } from "./app-layout-root"
+
 const ScrollToTop = dynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop)
 )
@@ -13,7 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // References:
     // - https://base-ui.com/react/overview/quick-start#portals
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
-    <div className="group/layout relative isolate">
+    <AppLayoutRoot>
       <SiteHeader />
       <main className="max-w-screen overflow-x-clip px-2">{children}</main>
       <SiteFooterCad />
@@ -26,6 +28,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
       <SiteBottomNav />
       <ScrollToTop />
-    </div>
+    </AppLayoutRoot>
   )
 }

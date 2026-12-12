@@ -25,7 +25,7 @@ export function Sponsors() {
   return (
     <Panel id={ID} className="screen-line-bottom-none">
       <PanelHeader>
-        <PanelTitle>
+        <PanelTitle className="screen-line-bottom">
           Backed by
           <span className="block sm:hidden" /> the community
         </PanelTitle>

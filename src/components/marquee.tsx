@@ -461,7 +461,7 @@ function Marquee(props: MarqueeProps) {
           orientation === "vertical" && "h-full flex-col",
           orientation === "horizontal" && "w-full",
           paused && "**:paused",
-          "group/marquee has-focus-visible:**:paused",
+          "group/marquee",
           pauseOnHover && "group",
           pauseOnKeyboard &&
             "rounded-md focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
@@ -491,7 +491,7 @@ function Marquee(props: MarqueeProps) {
 
 const marqueeContentVariants = cva(
   // Paused rather than removed so focus can still seek hidden items into view
-  "flex min-w-full shrink-0 gap-(--marquee-gap) motion-reduce:paused",
+  "flex min-w-full shrink-0 gap-(--marquee-gap) group-has-focus-visible/marquee:paused motion-reduce:paused",
   {
     variants: {
       side: {
