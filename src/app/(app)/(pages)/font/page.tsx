@@ -14,7 +14,7 @@ import { GlyphInspector } from "@/features/font/components/glyph-inspector"
 import { TypeTester } from "@/features/font/components/type-tester"
 import { FONT, FONT_CHARACTERS, FONT_LANGUAGES } from "@/features/font/data"
 
-const title = "Font"
+const title = "Dai Viet – Handwritten font"
 const description = `${FONT.name} is a casual, legible, slightly imperfect handwritten font. Free for personal and commercial use.`
 
 const ogImage = {
