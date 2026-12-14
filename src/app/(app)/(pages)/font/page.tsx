@@ -69,7 +69,7 @@ export default function FontPage() {
               {FONT.name}
             </PageHeadingTitle>
             <Button
-              className="mr-3.75 gap-2"
+              className="mr-3.75 gap-2 border-none"
               size="sm"
               nativeButton={false}
               render={<a href="#get" />}
