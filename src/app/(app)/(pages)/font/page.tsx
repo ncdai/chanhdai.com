@@ -122,9 +122,8 @@ export default function FontPage() {
               Download font
               <CircleArrowDownIcon />
             </Button>
-            <p className="text-[0.8125rem] text-muted-foreground">
-              ZIP, {FONT.downloadSize}. OTF for desktop apps, WOFF2 for
-              websites, plus the license.
+            <p className="text-sm text-muted-foreground">
+              Includes OTF for desktop, WOFF2 for web, and the license.
             </p>
           </div>
 
