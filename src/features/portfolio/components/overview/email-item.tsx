@@ -3,8 +3,9 @@
 import { useId } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodeEmail } from "@/utils/string"
+import { Mail01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useTiks } from "@rexa-developer/tiks/react"
-import { MailIcon } from "lucide-react"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -46,7 +47,7 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
   return (
     <IntroItem className="group">
       <IntroItemIcon>
-        <MailIcon />
+        <HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} />
       </IntroItemIcon>
 
       <IntroItemContent className="flex">

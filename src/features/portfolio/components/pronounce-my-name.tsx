@@ -40,7 +40,7 @@ export function PronounceMyName({
       aria-label="Pronounce my name"
     >
       <span className="absolute size-12 pointer-fine:hidden" aria-hidden />
-      <VolumeIcon ref={volumeIconRef} className="size-4.5" aria-hidden />
+      <VolumeIcon ref={volumeIconRef} className="size-5" aria-hidden />
     </button>
   )
 }

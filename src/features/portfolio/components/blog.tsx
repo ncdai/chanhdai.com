@@ -58,7 +58,7 @@ export function Blog() {
           render={<Link href="/blog" />}
         >
           All posts
-          <ArrowRightIcon />
+          <ArrowRightIcon strokeWidth={1.75} />
         </Button>
       </div>
     </Panel>

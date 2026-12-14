@@ -171,7 +171,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               nativeButton={false}
               render={
                 <Link href="/blog">
-                  <ArrowLeftIcon />
+                  <ArrowLeftIcon strokeWidth={1.75} />
                   Blog
                 </Link>
               }
@@ -201,7 +201,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                             href={`/blog/${previous.slug}`}
                             aria-label="Previous post"
                           >
-                            <ArrowLeftIcon />
+                            <ArrowLeftIcon strokeWidth={1.75} />
                           </Link>
                         }
                       />
@@ -232,7 +232,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                             href={`/blog/${next.slug}`}
                             aria-label="Next post"
                           >
-                            <ArrowRightIcon />
+                            <ArrowRightIcon strokeWidth={1.75} />
                           </Link>
                         }
                       />

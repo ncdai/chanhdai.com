@@ -3,8 +3,9 @@
 import { useId } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodePhoneNumber, formatPhoneNumber } from "@/utils/string"
+import { Call02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useTiks } from "@rexa-developer/tiks/react"
-import { PhoneIcon } from "lucide-react"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -47,7 +48,7 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
   return (
     <IntroItem className="group">
       <IntroItemIcon>
-        <PhoneIcon />
+        <HugeiconsIcon icon={Call02Icon} strokeWidth={1.75} />
       </IntroItemIcon>
 
       <IntroItemContent className="flex">

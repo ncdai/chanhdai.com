@@ -1,4 +1,5 @@
-import { GraduationCapIcon, InfinityIcon } from "lucide-react"
+import { GraduationCapIcon, Infinity01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -39,13 +40,16 @@ export function EducationItem({ item }: { item: Education }) {
         >
           <div className="relative z-1 mb-1 flex items-start gap-3 text-base">
             <IconTile>
-              <GraduationCapIcon />
+              <HugeiconsIcon icon={GraduationCapIcon} strokeWidth={1.75} />
             </IconTile>
 
             <h3 className="flex-1 font-medium text-balance">{item.school}</h3>
 
             <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
-              <CollapsibleChevronsUpDownIcon duration={0.15} />
+              <CollapsibleChevronsUpDownIcon
+                duration={0.15}
+                strokeWidth={1.75}
+              />
             </div>
           </div>
 
@@ -56,7 +60,8 @@ export function EducationItem({ item }: { item: Education }) {
                 <span>{start}</span>
                 <span className="font-mono">—</span>
                 {isOngoing ? (
-                  <InfinityIcon
+                  <HugeiconsIcon
+                    icon={Infinity01Icon}
                     className="size-4.5 translate-y-[0.5px]"
                     aria-label="Present"
                     strokeWidth={1.5}

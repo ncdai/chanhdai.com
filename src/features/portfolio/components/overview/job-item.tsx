@@ -1,5 +1,10 @@
 import { addQueryParams } from "@/utils/url"
-import { BriefcaseBusinessIcon, CodeXmlIcon, LightbulbIcon } from "lucide-react"
+import {
+  Briefcase08Icon,
+  BulbIcon,
+  CodeXmlFreeIcons,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { UTM_PARAMS } from "@/config/site"
 
@@ -50,12 +55,12 @@ export function JobItem({
 
 function getJobIcon(title: string) {
   if (/(developer|engineer)/i.test(title)) {
-    return <CodeXmlIcon />
+    return <HugeiconsIcon icon={CodeXmlFreeIcons} strokeWidth={1.75} />
   }
 
   if (/(founder|co-founder)/i.test(title)) {
-    return <LightbulbIcon />
+    return <HugeiconsIcon icon={BulbIcon} strokeWidth={1.75} />
   }
 
-  return <BriefcaseBusinessIcon />
+  return <HugeiconsIcon icon={Briefcase08Icon} strokeWidth={1.75} />
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { CircleArrowDownIcon } from "lucide-react"
+import { DownloadCircle01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
@@ -75,7 +76,7 @@ export default function FontPage() {
               render={<a href="#get" />}
             >
               Get it
-              <CircleArrowDownIcon />
+              <HugeiconsIcon icon={DownloadCircle01Icon} strokeWidth={1.75} />
             </Button>
           </div>
           <PageHeadingDescription>
@@ -120,7 +121,7 @@ export default function FontPage() {
               render={<a href={FONT.downloadUrl} download />}
             >
               Download font
-              <CircleArrowDownIcon />
+              <HugeiconsIcon icon={DownloadCircle01Icon} strokeWidth={1.75} />
             </Button>
             <p className="text-sm text-muted-foreground">
               Includes OTF for desktop, WOFF2 for web, and the license.

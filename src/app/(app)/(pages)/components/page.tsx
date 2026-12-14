@@ -1,7 +1,8 @@
 import type { Metadata, Route } from "next"
 import Link from "next/link"
 import { addQueryParams } from "@/utils/url"
-import { Grip, LayoutDashboard } from "lucide-react"
+import { DashboardSquare02Icon, More01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import type { CollectionPage, WithContext } from "schema-dts"
 
 import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
@@ -164,7 +165,7 @@ export default function Page() {
                   size="icon-sm"
                   aria-label="List"
                 >
-                  <Grip />
+                  <HugeiconsIcon icon={More01Icon} strokeWidth={1.75} />
                 </Button>
               }
             />
@@ -184,7 +185,10 @@ export default function Page() {
                   render={<Link href="/components/showcase" />}
                   aria-label="Showcase"
                 >
-                  <LayoutDashboard />
+                  <HugeiconsIcon
+                    icon={DashboardSquare02Icon}
+                    strokeWidth={1.75}
+                  />
                 </Button>
               }
             />

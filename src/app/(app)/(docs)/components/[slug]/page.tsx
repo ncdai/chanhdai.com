@@ -223,7 +223,7 @@ export default async function Page({
                           href={`/components/${previous.slug}`}
                           aria-label="Previous Component"
                         >
-                          <ArrowLeftIcon />
+                          <ArrowLeftIcon strokeWidth={1.75} />
                         </Link>
                       }
                     />
@@ -254,7 +254,7 @@ export default async function Page({
                           href={`/components/${next.slug}`}
                           aria-label="Next component"
                         >
-                          <ArrowRightIcon />
+                          <ArrowRightIcon strokeWidth={1.75} />
                         </Link>
                       }
                     />

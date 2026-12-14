@@ -80,7 +80,7 @@ export function Components() {
           render={<Link href="/components" />}
         >
           All components
-          <ArrowRightIcon />
+          <ArrowRightIcon strokeWidth={1.75} />
         </Button>
       </div>
     </Panel>
