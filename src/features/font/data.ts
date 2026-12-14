@@ -3,7 +3,6 @@ export const FONT = {
   version: "1.100",
   /** Built by .ncdai/fonts/release-font.py and uploaded to R2 by hand. */
   downloadUrl: "https://assets.chanhdai.com/fonts/DaiViet.zip?v=1.100",
-  downloadSize: "118 KB",
   license: {
     name: "SIL Open Font License 1.1",
     url: "https://openfontlicense.org",
