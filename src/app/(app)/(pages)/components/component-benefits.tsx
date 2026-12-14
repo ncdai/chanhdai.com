@@ -1,4 +1,10 @@
-import { AstroidIcon, CodeXmlIcon, HeartIcon, TerminalIcon } from "lucide-react"
+import {
+  AiMagicIcon,
+  CodeXmlIcon,
+  HeartIcon,
+  TerminalIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { IconTile } from "@/components/ui/icon-tile"
 
@@ -11,22 +17,22 @@ export function ComponentBenefits() {
 
       <ul className="grid grid-cols-1 sm:grid-cols-2">
         <Benefit
-          icon={<HeartIcon />}
+          icon={<HugeiconsIcon icon={HeartIcon} strokeWidth={1.75} />}
           title="Built with care"
           description="Every pixel and interaction carefully refined."
         />
         <Benefit
-          icon={<TerminalIcon />}
+          icon={<HugeiconsIcon icon={TerminalIcon} strokeWidth={1.75} />}
           title="One-command install"
           description="Add components with one shadcn command."
         />
         <Benefit
-          icon={<CodeXmlIcon />}
+          icon={<HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />}
           title="Yours to own"
           description="The source is in your repo. Make it your own."
         />
         <Benefit
-          icon={<AstroidIcon />}
+          icon={<HugeiconsIcon icon={AiMagicIcon} strokeWidth={1.75} />}
           title="Agent-ready"
           description="Markdown docs help agents use each one."
         />

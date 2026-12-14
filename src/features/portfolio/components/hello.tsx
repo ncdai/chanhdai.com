@@ -18,7 +18,7 @@ export function Hello() {
       </PanelHeader>
 
       <PanelContent>
-        <div className="typeset typeset-description [&_li]:ps-0.5 [&_ul]:ps-3.5">
+        <div className="typeset [--typeset-flow:1em] [--typeset-leading:1.75] [--typeset-size:1em] [&_li]:ps-0.5 [&_ul]:ps-3.5">
           <Markdown>{USER.about}</Markdown>
         </div>
       </PanelContent>

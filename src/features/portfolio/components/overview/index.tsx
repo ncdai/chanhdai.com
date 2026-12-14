@@ -1,4 +1,5 @@
-import { MapPinIcon } from "lucide-react"
+import { Location01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { USER } from "@/features/portfolio/data/user"
 
@@ -34,7 +35,7 @@ export function Overview() {
 
         <IntroItem>
           <IntroItemIcon>
-            <MapPinIcon />
+            <HugeiconsIcon icon={Location01Icon} strokeWidth={1.75} />
           </IntroItemIcon>
           <IntroItemContent>
             <IntroItemLink

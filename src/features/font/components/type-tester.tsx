@@ -4,11 +4,12 @@ import { useRef, useState } from "react"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import {
-  CheckIcon,
   TextAlignCenterIcon,
-  TextAlignEndIcon,
-  TextAlignStartIcon,
-} from "lucide-react"
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -120,9 +121,9 @@ const COLORS: Color[] = [
 ]
 
 const ALIGN_OPTIONS = [
-  { value: "left", label: "Align left", icon: TextAlignStartIcon },
+  { value: "left", label: "Align left", icon: TextAlignLeftIcon },
   { value: "center", label: "Align center", icon: TextAlignCenterIcon },
-  { value: "right", label: "Align right", icon: TextAlignEndIcon },
+  { value: "right", label: "Align right", icon: TextAlignRightIcon },
 ] as const
 
 function usePresetSize(size: Preset["size"]) {
@@ -197,14 +198,14 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           value={align}
           onValueChange={(value) => setAlign(value as Align)}
         >
-          {ALIGN_OPTIONS.map(({ value, label, icon: Icon }) => (
+          {ALIGN_OPTIONS.map(({ value, label, icon }) => (
             <SegmentedItem
               key={value}
               className="px-0"
               value={value}
               aria-label={label}
             >
-              <Icon />
+              <HugeiconsIcon icon={icon} strokeWidth={1.75} />
             </SegmentedItem>
           ))}
         </SegmentedGroup>
@@ -314,7 +315,7 @@ function ColorPicker({
                 <CommandItem onSelect={() => onValueChange(null)}>
                   <ColorSwatch className="size-4 rounded-full" color={null} />
                   Default
-                  {!value && <CheckIcon className="ml-auto" strokeWidth={3} />}
+                  {!value && <CheckIcon className="ml-auto" />}
                 </CommandItem>
                 {COLORS.map((item) => (
                   <CommandItem
@@ -324,7 +325,7 @@ function ColorPicker({
                     <ColorSwatch className="size-4 rounded-full" color={item} />
                     {item.name}
                     {value?.name === item.name && (
-                      <CheckIcon className="ml-auto" strokeWidth={3} />
+                      <CheckIcon className="ml-auto" />
                     )}
                   </CommandItem>
                 ))}

@@ -1,5 +1,6 @@
 import { addQueryParams } from "@/utils/url"
-import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react"
+import { BoxIcon, Infinity01Icon, Link04Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { UTM_PARAMS } from "@/config/site"
 import {
@@ -37,7 +38,9 @@ export function ProjectItem({
       {/* Only the title is the trigger (accordion pattern); its overlay keeps
           the whole row clickable, while the project link sits above it. */}
       <div className="relative flex items-center hover:bg-accent-muted">
-        <IconTile className="mx-4">{project.icon ?? <BoxIcon />}</IconTile>
+        <IconTile className="mx-4">
+          {project.icon ?? <HugeiconsIcon icon={BoxIcon} strokeWidth={1.75} />}
+        </IconTile>
 
         <div className="flex flex-1 items-center gap-2 border-l border-dashed border-line p-4">
           <div className="flex-1">
@@ -56,9 +59,11 @@ export function ProjectItem({
                   <>
                     <span className="font-mono">—</span>
                     {isOngoing ? (
-                      <InfinityIcon
+                      <HugeiconsIcon
+                        icon={Infinity01Icon}
                         className="size-4.5 translate-y-[0.5px]"
                         aria-label="Present"
+                        strokeWidth={1.5}
                       />
                     ) : (
                       <span>{end}</span>
@@ -79,7 +84,11 @@ export function ProjectItem({
                   rel="noopener"
                   aria-label="Open project"
                 >
-                  <LinkIcon className="pointer-events-none size-4" />
+                  <HugeiconsIcon
+                    icon={Link04Icon}
+                    className="pointer-events-none size-4"
+                    strokeWidth={1.75}
+                  />
                 </a>
               }
             />
@@ -89,7 +98,7 @@ export function ProjectItem({
           </Tooltip>
 
           <div className="shrink-0 text-muted-foreground [&_svg]:size-4">
-            <CollapsibleChevronsUpDownIcon duration={0.15} />
+            <CollapsibleChevronsUpDownIcon duration={0.15} strokeWidth={1.75} />
           </div>
         </div>
       </div>

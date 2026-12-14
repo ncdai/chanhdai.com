@@ -8,10 +8,11 @@ import {
   useRef,
   useState,
 } from "react"
+import { ThumbsDownIcon, ThumbsUpIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { useAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
-import { CheckIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
 import { Button } from "@/components/ui/button"
@@ -27,8 +28,16 @@ import {
 } from "@/features/doc/lib/doc-feedback"
 
 const VOTE_OPTIONS = [
-  { value: "yes", label: "Yes", icon: <ThumbsUpIcon className="-mr-0.5" /> },
-  { value: "no", label: "No", icon: <ThumbsDownIcon /> },
+  {
+    value: "yes",
+    label: "Yes",
+    icon: <HugeiconsIcon icon={ThumbsUpIcon} strokeWidth={1.75} />,
+  },
+  {
+    value: "no",
+    label: "No",
+    icon: <HugeiconsIcon icon={ThumbsDownIcon} strokeWidth={1.75} />,
+  },
 ] as const satisfies ReadonlyArray<{
   value: DocFeedbackVote
   label: string
@@ -151,12 +160,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
 
         {vote && justVoted && (
           <>
-            <Callout
-              ref={alertRef}
-              className="outline-none has-[>svg]:gap-x-3"
-              icon={<CheckIcon />}
-              tabIndex={-1}
-            >
+            <Callout ref={alertRef} className="outline-none" tabIndex={-1}>
               {noteSent
                 ? "Your note has been sent. Thanks for taking the time to write."
                 : "Thanks for your feedback!"}

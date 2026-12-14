@@ -1,9 +1,12 @@
 import {
-  BriefcaseBusinessIcon,
+  Briefcase08Icon,
+  BulbIcon,
   CodeXmlIcon,
-  DraftingCompassIcon,
-  LightbulbIcon,
-} from "lucide-react"
+  ComputerIcon,
+  PenTool03Icon,
+  SmartPhone01Icon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
@@ -23,7 +26,7 @@ export const EXPERIENCES: Experience[] = [
           start: "01.2026",
         },
         employmentType: "Full-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description: `- Design and build Pro components/blocks, from Figma to production-ready React.
 - Build and maintain the @shadcncraft registry.
 - Build and enhance features for the marketing website.
@@ -59,7 +62,7 @@ export const EXPERIENCES: Experience[] = [
           start: "03.2024",
         },
         employmentType: "Part-time",
-        icon: <LightbulbIcon />,
+        icon: <HugeiconsIcon icon={BulbIcon} strokeWidth={1.75} />,
         skills: ["Business Ownership", "Business Law", "Business Tax"],
       },
       {
@@ -70,7 +73,7 @@ export const EXPERIENCES: Experience[] = [
           end: "07.2025",
         },
         employmentType: "Part-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description: `- Created Quaric Brand Identity.
 - Created the Quaric Design System to standardize design practices and accelerate development.
 
@@ -118,7 +121,7 @@ In-house Project: [ZaDark](https://zadark.com)
           end: "01.2026",
         },
         employmentType: "Full-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description: `- Built Tree & Gantt views features to improve goal organization, visibility, and progress tracking.
 - Developed [AI Chat](https://help.simplamo.com/features/simplamo-ai/ai-chat/guide_simplamo_ai_chat?ref=IN-926722) and [AI Assistant](https://help.simplamo.com/features/simplamo-ai/ai-expert/aiexpert-rockdiscribe?ref=IN-926722) features.
 - Developed [Whiteboards](https://help.simplamo.com/features/whiteboard/overview?ref=IN-926722) with real-time collaboration.
@@ -148,7 +151,7 @@ In-house Project: [ZaDark](https://zadark.com)
           end: "01.2026",
         },
         employmentType: "Full-time",
-        icon: <DraftingCompassIcon />,
+        icon: <HugeiconsIcon icon={PenTool03Icon} strokeWidth={1.75} />,
         description: `- Ensured UI/UX consistency and high-quality standards.
 - Designed intuitive, user-focused interfaces aligned with business goals.
 - Defined and established a cohesive UI style for Simplamo.`,
@@ -174,7 +177,7 @@ In-house Project: [ZaDark](https://zadark.com)
         description: `- Built a scalable design system for consistency and efficiency.
 - Built a complex rich-text editor based on ProseMirror and Slate for customizable content creation.
 - Integrated APIs with the Backend Team to enhance functionality.`,
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={ComputerIcon} strokeWidth={1.75} />,
         skills: ["React", "Redux", "Storybook", "Lerna", "Agile"],
       },
       {
@@ -189,7 +192,7 @@ In-house Project: [ZaDark](https://zadark.com)
 - Integrated MoMo and in-app purchases for seamless payments.
 - Optimized deployment for staging and production.
 - Published on App Store and Google Play, ensuring compliance.`,
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={SmartPhone01Icon} strokeWidth={1.75} />,
         skills: [
           "React Native",
           "Redux",
@@ -212,7 +215,7 @@ In-house Project: [ZaDark](https://zadark.com)
 - Redesigned the Online Quiz Platform for a modern look on web and mobile.
 - Redesigned the Pricing interface for individual customers.
 - Enhanced UX by improving usability, navigation, and user flow.`,
-        icon: <DraftingCompassIcon />,
+        icon: <HugeiconsIcon icon={PenTool03Icon} strokeWidth={1.75} />,
         skills: ["UI/UX Design", "Sketch"],
       },
     ],
@@ -220,7 +223,7 @@ In-house Project: [ZaDark](https://zadark.com)
   {
     id: "freelance",
     companyName: "Freelance",
-    companyIcon: <BriefcaseBusinessIcon strokeWidth={1.8} />,
+    companyIcon: <HugeiconsIcon icon={Briefcase08Icon} strokeWidth={1.75} />,
     positions: [
       {
         id: "2",
@@ -234,7 +237,7 @@ In-house Project: [ZaDark](https://zadark.com)
 - Developed an e-commerce site for bird’s nest products.
 - Created a map to display monitoring station data.
 - Designed a customizable WordPress landing page.`,
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         skills: [
           "Laravel",
           "React",
@@ -256,7 +259,7 @@ In-house Project: [ZaDark](https://zadark.com)
         },
         employmentType: "Part-time",
         description: "Designed logos, posters, ads, and UI.",
-        icon: <DraftingCompassIcon />,
+        icon: <HugeiconsIcon icon={PenTool03Icon} strokeWidth={1.75} />,
         skills: [
           "Creativity",
           "UI/UX Design",

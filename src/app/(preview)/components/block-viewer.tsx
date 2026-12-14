@@ -354,7 +354,7 @@ function BlockViewerToolbar() {
           <CopyStateIcon
             state={state}
             idleIcon={<TerminalIcon />}
-            doneIcon={<CheckIcon />}
+            doneIcon={<IconCheck />}
           />
           <span>
             <span className="text-muted-foreground">npx shadcn add</span>{" "}
@@ -557,7 +557,7 @@ function Tree({ item, index }: { item: FileTree; index: number }) {
           isActive={item.path === activeFile}
           onClick={() => item.path && setActiveFile(item.path)}
         >
-          <ChevronRightIcon className="invisible" />
+          <ChevronRightIcon className="invisible" strokeWidth={1.75} />
           {getIconForLanguageExtension(language)}
           {item.name}
         </SidebarMenuButton>
@@ -586,7 +586,10 @@ function Tree({ item, index }: { item: FileTree; index: number }) {
             />
           }
         >
-          <ChevronRightIcon className="transition-transform" />
+          <ChevronRightIcon
+            className="transition-transform"
+            strokeWidth={1.75}
+          />
           <FolderIcon data-slot="folder" className="hidden" />
           <FolderOpenIcon data-slot="folder-open" className="hidden" />
           {item.name}
@@ -623,9 +626,9 @@ function BlockCopyCodeButton() {
       variant="ghost"
       size="icon-xs"
       text={content}
-      idleIcon={<IconCopy />}
-      doneIcon={<IconCheck />}
-      errorIcon={<IconX />}
+      idleIcon={<IconCopy strokeWidth={1.75} />}
+      doneIcon={<IconCheck strokeWidth={1.75} />}
+      errorIcon={<IconX strokeWidth={1.75} />}
       onCopySuccess={() => {
         trackEvent({
           name: "copy_block_code",

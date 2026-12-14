@@ -87,9 +87,9 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
     >
       <CopyStateIcon
         state={state}
-        idleIcon={<IconCopy />}
-        doneIcon={<IconCheck />}
-        errorIcon={<IconX />}
+        idleIcon={<IconCopy strokeWidth={1.75} />}
+        doneIcon={<IconCheck strokeWidth={1.75} />}
+        errorIcon={<IconX strokeWidth={1.75} />}
       />
       <span className="max-[28rem]:hidden">Copy page</span>
     </Button>
@@ -197,7 +197,7 @@ export function ViewOptions({
           />
         }
       >
-        <ChevronDownIcon className="mt-0.5 size-4" />
+        <ChevronDownIcon className="mt-0.5 size-4" strokeWidth={1.75} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent

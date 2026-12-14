@@ -1,12 +1,13 @@
-import { CopyrightIcon, Stamp01Icon } from "@hugeicons/core-free-icons"
+import {
+  ChampionIcon,
+  CheckmarkBadge02Icon,
+  CopyrightIcon,
+  PaperclipIcon,
+  Stamp01Icon,
+} from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { format } from "date-fns"
-import {
-  ArrowUpRightIcon,
-  CircleCheckBigIcon,
-  CrownIcon,
-  PaperclipIcon,
-} from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import {
   CollapsibleContent,
@@ -77,7 +78,11 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
       {/* Only the title is the trigger (accordion pattern); its overlay keeps
           the whole row clickable, while the paperclip link sits above it. */}
       <div className="relative flex items-center hover:bg-accent-muted">
-        <IconTile className="mx-4">{award.icon ?? <CrownIcon />}</IconTile>
+        <IconTile className="mx-4">
+          {award.icon ?? (
+            <HugeiconsIcon icon={ChampionIcon} strokeWidth={1.75} />
+          )}
+        </IconTile>
 
         <div className="flex flex-1 items-center gap-2 border-l border-dashed border-line p-4">
           <div className="flex-1">
@@ -126,7 +131,7 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
                     rel="noopener"
                     aria-label="Open reference attachment"
                   >
-                    <PaperclipIcon />
+                    <HugeiconsIcon icon={PaperclipIcon} strokeWidth={1.75} />
                   </a>
                 }
               />
@@ -138,7 +143,10 @@ function AwardRow({ entry }: { entry: AwardRecognition }) {
 
           {canExpand && (
             <div className="shrink-0 text-muted-foreground [&_svg]:size-4">
-              <CollapsibleChevronsUpDownIcon duration={0.15} />
+              <CollapsibleChevronsUpDownIcon
+                duration={0.15}
+                strokeWidth={1.75}
+              />
             </div>
           )}
         </div>
@@ -163,7 +171,9 @@ function CredentialRow({ entry }: { entry: CredentialRecognition }) {
       <IconTile className="mx-4">
         {(credential.issuerIconName
           ? ISSUER_ICONS[credential.issuerIconName]
-          : null) ?? <CircleCheckBigIcon />}
+          : null) ?? (
+          <HugeiconsIcon icon={CheckmarkBadge02Icon} strokeWidth={1.75} />
+        )}
       </IconTile>
 
       <div className="flex-1 space-y-1 border-l border-dashed border-line p-4">
@@ -193,7 +203,10 @@ function CredentialRow({ entry }: { entry: CredentialRecognition }) {
         </dl>
       </div>
 
-      <ArrowUpRightIcon className="size-4 text-muted-foreground" />
+      <ArrowUpRightIcon
+        className="size-4 text-muted-foreground"
+        strokeWidth={1.75}
+      />
     </div>
   )
 }

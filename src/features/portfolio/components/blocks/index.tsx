@@ -67,7 +67,7 @@ export function Blocks() {
           render={<Link href="/blocks" />}
         >
           All blocks
-          <ArrowRightIcon />
+          <ArrowRightIcon strokeWidth={1.75} />
         </Button>
       </div>
     </Panel>

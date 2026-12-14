@@ -132,7 +132,7 @@ function Item({
         )}
 
         <div className="ml-auto shrink-0 text-muted-foreground">
-          <CollapsibleChevronDownIcon duration={0.15} />
+          <CollapsibleChevronDownIcon duration={0.15} strokeWidth={1.75} />
         </div>
       </CollapsibleTrigger>
 

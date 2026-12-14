@@ -86,18 +86,6 @@ export function FloatingCarbonAds() {
       {shownAt !== null && (
         // Outside the ad box: Carbon forbids covering any part of the ad.
         <div className="flex items-end justify-end gap-2">
-          {/* <HandwrittenNote
-            className="relative ml-auto flex items-end text-base/none"
-            aria-hidden
-          >
-            <span className="translate-x-3 -translate-y-4 -rotate-6 text-right">
-              this ad pays
-              <span className="block" />
-              my AI bill
-            </span>
-            <HandwrittenArrow className="size-6" />
-          </HandwrittenNote> */}
-
           <Button
             className="size-7 translate-x-2 rounded-lg border-none text-muted-foreground"
             variant="ghost"
@@ -105,7 +93,7 @@ export function FloatingCarbonAds() {
             aria-label="Close ad"
             onClick={() => close(shownAt)}
           >
-            <XIcon />
+            <XIcon strokeWidth={1.75} />
           </Button>
         </div>
       )}

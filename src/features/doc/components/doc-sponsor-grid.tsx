@@ -39,7 +39,7 @@ export function DocSponsorGridHeading({
         href="/sponsors"
       >
         Sponsors
-        <ArrowRightIcon className="size-3.5" />
+        <ArrowRightIcon className="size-3.5" strokeWidth={2} />
       </Link>
     </h2>
   )

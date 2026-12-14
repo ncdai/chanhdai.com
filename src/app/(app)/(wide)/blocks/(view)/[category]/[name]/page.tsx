@@ -175,7 +175,7 @@ export default async function BlockViewPage({
           nativeButton={false}
           render={
             <Link href={`/blocks/${category}`}>
-              <ArrowLeftIcon />
+              <ArrowLeftIcon strokeWidth={1.75} />
               {categoryItem?.title || "Blocks"}
             </Link>
           }
@@ -196,7 +196,7 @@ export default async function BlockViewPage({
                         href={`/blocks/${previous}`}
                         aria-label="Previous Block"
                       >
-                        <ArrowLeftIcon />
+                        <ArrowLeftIcon strokeWidth={1.75} />
                       </Link>
                     }
                   />
@@ -224,7 +224,7 @@ export default async function BlockViewPage({
                     nativeButton={false}
                     render={
                       <Link href={`/blocks/${next}`} aria-label="Next Block">
-                        <ArrowRightIcon />
+                        <ArrowRightIcon strokeWidth={1.75} />
                       </Link>
                     }
                   />

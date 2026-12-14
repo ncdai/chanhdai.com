@@ -1,7 +1,12 @@
 "use client"
 
 import { copyText } from "@/utils/copy"
-import { EllipsisIcon, LinkIcon, ShareIcon } from "lucide-react"
+import {
+  EllipsisIcon,
+  Link04Icon,
+  Share03Icon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -33,7 +38,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
           />
         }
       >
-        <ShareIcon />
+        <HugeiconsIcon icon={Share03Icon} strokeWidth={1.75} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -49,7 +54,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
             toast.add({ type: "success", title: "Link copied" })
           }}
         >
-          <LinkIcon />
+          <HugeiconsIcon icon={Link04Icon} strokeWidth={1.75} />
           Copy link
         </DropdownMenuItem>
 
@@ -86,7 +91,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
               navigator.share({ title, url: absoluteUrl }).catch(() => {})
             }}
           >
-            <EllipsisIcon />
+            <HugeiconsIcon icon={EllipsisIcon} strokeWidth={1.75} />
             Other app
           </DropdownMenuItem>
         )}

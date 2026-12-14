@@ -32,7 +32,10 @@ export function FontLanguages() {
               Show less
             </span>
 
-            <ChevronDownIcon className="group-data-open/collapsible:rotate-180" />
+            <ChevronDownIcon
+              className="group-data-open/collapsible:rotate-180"
+              strokeWidth={1.75}
+            />
           </Button>
         }
       />
