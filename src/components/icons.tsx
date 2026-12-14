@@ -709,7 +709,7 @@ export function getIconForLanguageExtension(language: string) {
     case "tsx":
       return <ReactIcon />
     default:
-      return <HugeiconsIcon icon={FileText} />
+      return <HugeiconsIcon icon={FileText} strokeWidth={1.75} />
   }
 }
 
