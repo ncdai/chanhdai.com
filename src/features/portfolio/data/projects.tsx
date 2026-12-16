@@ -1,9 +1,5 @@
 import { ChanhDaiMark } from "@/components/chanhdai-mark"
-import {
-  QuaricIcon,
-  ReactWheelPickerIcon,
-  ZaDarkIcon,
-} from "@/components/icons"
+import { ReactWheelPickerIcon, ZaDarkIcon } from "@/components/icons"
 
 import type { Project } from "../types/projects"
 
@@ -55,27 +51,6 @@ export const PROJECTS: Project[] = [
     ],
     description: "A pixel-perfect dev portfolio and shadcn registry.",
     icon: <ChanhDaiMark />,
-  },
-  {
-    id: "quaricdotcom",
-    title: "quaric.com",
-    period: {
-      start: "03.2024",
-      end: "07.2025",
-    },
-    link: "https://quaric.com",
-    skills: [
-      "Company Project",
-      "Next.js 15",
-      "Tailwind CSS v3",
-      "shadcn/ui",
-      "Strapi 5",
-      "VNPAY-QR",
-      "Docker",
-      "Docker Compose",
-      "NGINX",
-    ],
-    icon: <QuaricIcon />,
   },
   {
     id: "zadark",
