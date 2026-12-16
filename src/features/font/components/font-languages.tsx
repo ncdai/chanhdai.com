@@ -20,7 +20,7 @@ export function FontLanguages() {
       <CollapsibleTrigger
         render={
           <Button
-            className="mt-4 gap-2 pr-2.5 pl-3 text-foreground"
+            className="mt-2 mb-1 gap-2 pr-2.5 pl-3 text-foreground"
             variant="outline"
             size="sm"
           >
@@ -42,7 +42,7 @@ export function FontLanguages() {
 
       {/* Stays in the DOM so find-in-page can reveal a language */}
       <CollapsibleContent hiddenUntilFound>
-        <ul className="mt-4 columns-2 gap-4 wrap-break-word sm:columns-3">
+        <ul className="mt-1 columns-2 gap-4 wrap-break-word sm:columns-3">
           {FONT_LANGUAGES.map((language) => (
             <li key={language} className="break-inside-avoid">
               {language}

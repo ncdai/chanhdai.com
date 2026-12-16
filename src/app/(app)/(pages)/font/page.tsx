@@ -4,7 +4,9 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
+import { Message, MessageContent } from "@/components/ui/message"
 import {
   PageHeading,
   PageHeadingDescription,
@@ -134,30 +136,38 @@ export default function FontPage() {
         <div className="stripe-divider" />
 
         <Section id="faq" title="Common questions">
-          <dl>
+          <dl className="flex flex-col gap-6 p-4">
             <FaqItem question={`Can I use ${FONT.name} for commercial work?`}>
-              <p>
+              <FaqReply>
                 Yes. It’s licensed under the{" "}
                 <TextLink href={FONT.license.url}>{FONT.license.name}</TextLink>
                 , so you can use it in client work, products, logos, apps and
-                print. You just can’t sell the font files on their own.
-              </p>
+                print.
+              </FaqReply>
+              <FaqReply>
+                You just can’t sell the font files on their own.
+              </FaqReply>
             </FaqItem>
             <FaqItem question="Which languages does it support?">
-              <FontLanguages />
+              <FaqReply>
+                <FontLanguages />
+              </FaqReply>
             </FaqItem>
             <FaqItem question="Who made it?">
-              <p>
+              <FaqReply>
                 Me, Dai. It’s my own handwriting, drawn letter by letter in{" "}
                 <TextLink href={FONT.madeWith.url}>
                   {FONT.madeWith.name}
                 </TextLink>
-                . {FONT.madeWith.name} doesn’t support Vietnamese yet, so I
-                built a small tool to add the diacritics.
-              </p>
+                .
+              </FaqReply>
+              <FaqReply>
+                {FONT.madeWith.name} doesn’t support Vietnamese yet, so I built
+                a small tool to add the diacritics.
+              </FaqReply>
             </FaqItem>
             <FaqItem question={`What does ${FONT.name} mean?`}>
-              <p>Đại Viết is Vietnamese for “Đại writes”.</p>
+              <FaqReply>Đại Viết is Vietnamese for “Đại writes”.</FaqReply>
             </FaqItem>
           </dl>
         </Section>
@@ -212,10 +222,32 @@ function FaqItem({
   children: React.ReactNode
 }) {
   return (
-    <div className="border-line p-4 not-last:border-b">
-      <dt className="font-medium">{question}</dt>
-      <dd className="mt-1 text-muted-foreground">{children}</dd>
+    <div className="flex flex-col gap-2">
+      <dt>
+        <Message align="end">
+          <MessageContent>
+            <Bubble>
+              <BubbleContent>{question}</BubbleContent>
+            </Bubble>
+          </MessageContent>
+        </Message>
+      </dt>
+      <dd>
+        <Message>
+          <MessageContent>
+            <BubbleGroup>{children}</BubbleGroup>
+          </MessageContent>
+        </Message>
+      </dd>
     </div>
+  )
+}
+
+function FaqReply({ children }: { children: React.ReactNode }) {
+  return (
+    <Bubble variant="outline">
+      <BubbleContent>{children}</BubbleContent>
+    </Bubble>
   )
 }
 
