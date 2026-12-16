@@ -20,7 +20,7 @@ export function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
           <li key={page.path} className="flex items-baseline gap-2">
             <Link
               href={page.path as Route}
-              className="flex min-w-0 font-mono text-[0.8125rem]/4"
+              className="flex min-w-0 font-mono text-sm/4"
               title={page.path}
             >
               <MiddleTruncatedPath path={page.path} />
