@@ -83,10 +83,7 @@ export function MetricValue({
   return (
     <dd
       data-slot="metric-value"
-      className={cn(
-        "text-lg leading-none font-semibold tabular-nums",
-        className
-      )}
+      className={cn("text-lg/none font-semibold tabular-nums", className)}
       {...props}
     />
   )
