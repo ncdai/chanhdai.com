@@ -17,13 +17,10 @@ export function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
 
       <ol className="grid grid-cols-1 gap-4 p-4">
         {pages.map((page) => (
-          <li
-            key={page.path}
-            className="flex items-baseline gap-2 font-mono text-sm/4"
-          >
+          <li key={page.path} className="flex items-baseline gap-2">
             <Link
               href={page.path as Route}
-              className="flex min-w-0"
+              className="flex min-w-0 font-mono text-[0.8125rem]/4"
               title={page.path}
             >
               <MiddleTruncatedPath path={page.path} />
@@ -32,7 +29,7 @@ export function InsightsTopPages({ pages }: { pages: InsightsPage[] }) {
               className="flex-1 translate-y-0.75 border-b border-dashed border-line"
               aria-hidden
             />
-            <span className="font-medium">
+            <span className="font-sans text-sm/4 font-medium tabular-nums">
               {formatNumber(page.pageviews)}
               <span className="sr-only"> views</span>
             </span>

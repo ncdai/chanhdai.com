@@ -25,7 +25,7 @@ export function Recognition() {
 
       <CollapsibleList
         items={RECOGNITION}
-        max={4}
+        max={3}
         keyExtractor={(entry) => entry.key}
         renderItem={(entry) => <RecognitionItem entry={entry} />}
       />
