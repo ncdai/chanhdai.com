@@ -1,71 +1,49 @@
-<!-- # [chanhdai.com](https://chanhdai.com) -->
-
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/grid.svg?title=chanhdai.com&amp;subtitle=A+pixel-perfect+dev+portfolio+and+shadcn+registry.&amp;logo=data%3Aimage%2Fsvg%2Bxml%2C%3Csvg+xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27+fill%3D%27none%27+viewBox%3D%270+0+24+24%27%3E%3Cpath+fill%3D%27%2523000%27+d%3D%27M9+18H3v-3h6zm12-9h-6v6h6v3h-9V6h9zM3+15H0V9h3zm21+0h-3V9h3zM9+9H3V6h6z%27%2F%3E%3C%2Fsvg%3E&amp;size=wide&amp;mode=dark&amp;theme=zinc&amp;font=geist" /><img alt="header" src="https://shieldcn.dev/header/grid.svg?title=chanhdai.com&amp;subtitle=A+pixel-perfect+dev+portfolio+and+shadcn+registry.&amp;logo=data%3Aimage%2Fsvg%2Bxml%2C%3Csvg+xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27+fill%3D%27none%27+viewBox%3D%270+0+24+24%27%3E%3Cpath+fill%3D%27%2523000%27+d%3D%27M9+18H3v-3h6zm12-9h-6v6h6v3h-9V6h9zM3+15H0V9h3zm21+0h-3V9h3zM9+9H3V6h6z%27%2F%3E%3C%2Fsvg%3E&amp;size=wide&amp;mode=light&amp;theme=zinc&amp;font=geist" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/grid.svg?title=chanhdai.com&amp;subtitle=A+pixel-perfect+dev+portfolio+and+shadcn+registry.&amp;logo=data%3Aimage%2Fsvg%2Bxml%2C%3Csvg+xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27+fill%3D%27none%27+viewBox%3D%270+0+24+24%27%3E%3Cpath+fill%3D%27%2523000%27+d%3D%27M9+18H3v-3h6zm12-9h-6v6h6v3h-9V6h9zM3+15H0V9h3zm21+0h-3V9h3zM9+9H3V6h6z%27%2F%3E%3C%2Fsvg%3E&amp;size=wide&amp;mode=dark&amp;theme=zinc&amp;font=geist" /><img alt="chanhdai.com" src="https://shieldcn.dev/header/grid.svg?title=chanhdai.com&amp;subtitle=A+pixel-perfect+dev+portfolio+and+shadcn+registry.&amp;logo=data%3Aimage%2Fsvg%2Bxml%2C%3Csvg+xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27+fill%3D%27none%27+viewBox%3D%270+0+24+24%27%3E%3Cpath+fill%3D%27%2523000%27+d%3D%27M9+18H3v-3h6zm12-9h-6v6h6v3h-9V6h9zM3+15H0V9h3zm21+0h-3V9h3zM9+9H3V6h6z%27%2F%3E%3C%2Fsvg%3E&amp;size=wide&amp;mode=light&amp;theme=zinc&amp;font=geist" /></picture>
 </p>
 
 <p>
-  <a href="https://github.com/ncdai/chanhdai.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ncdai/chanhdai.com/license.svg?variant=outline&amp;font=geist" /><img alt="license" src="https://shieldcn.dev/github/ncdai/chanhdai.com/license.svg?variant=outline&amp;mode=light&amp;font=geist" /></picture></a>
+  <a href="./LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ncdai/chanhdai.com/license.svg?variant=outline&amp;font=geist" /><img alt="license" src="https://shieldcn.dev/github/ncdai/chanhdai.com/license.svg?variant=outline&amp;mode=light&amp;font=geist" /></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/github/stars/ncdai/chanhdai.com.svg?variant=outline&amp;mode=dark&amp;font=geist"><img alt="GitHub Stars" src="https://www.shieldcn.dev/github/stars/ncdai/chanhdai.com.svg?variant=outline&amp;mode=light&amp;font=geist"></picture>
   <a href="https://github.com/ncdai/chanhdai.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/views/repo/ncdai/chanhdai.com.svg?base=8541&amp;variant=outline&amp;font=geist" /><img alt="repo views" src="https://shieldcn.dev/views/repo/ncdai/chanhdai.com.svg?base=43218&amp;variant=outline&amp;mode=light&amp;font=geist" /></picture></a>
 </p>
 
-A pixel-perfect dev portfolio and shadcn registry showcasing my work as a Design Engineer.
+I’m Chánh Đại, a design engineer. This is the source for my portfolio, blog, and the `@ncdai` shadcn registry. You can explore how I built the site or install individual components in your own project.
 
-→ Live site: [chanhdai.com](https://chanhdai.com)
+[Visit my portfolio](https://chanhdai.com) · [Read the blog](https://chanhdai.com/blog) · [Browse components](https://chanhdai.com/components) · [Browse blocks](https://chanhdai.com/blocks)
 
-[![screenshot-dark](https://assets.chanhdai.com/images/screenshot-desktop-dark.webp?t=1778602757#gh-dark-mode-only)](https://chanhdai.com#gh-dark-mode-only)
-[![screenshot-light](https://assets.chanhdai.com/images/screenshot-desktop-light.webp?t=1778602757#gh-light-mode-only)](https://chanhdai.com#gh-light-mode-only)
+[![Portfolio in dark mode](https://assets.chanhdai.com/images/screenshot-desktop-dark.webp?t=1778602757#gh-dark-mode-only)](https://chanhdai.com#gh-dark-mode-only)
+[![Portfolio in light mode](https://assets.chanhdai.com/images/screenshot-desktop-light.webp?t=1778602757#gh-light-mode-only)](https://chanhdai.com#gh-light-mode-only)
 
-## Overview
+## Install a component
 
-### Stack
+[React Wheel Picker](https://chanhdai.com/components/react-wheel-picker) lets users scroll through options on an iOS-style wheel with smooth inertia and optional infinite looping. To add it to a Next.js project with shadcn/ui configured, run
 
-- Next.js 16
-- Tailwind CSS v4
-- shadcn/ui
+```bash
+npx shadcn@latest add @ncdai/wheel-picker
+```
 
-### Featured
+See the [React Wheel Picker docs](https://chanhdai.com/components/react-wheel-picker) for dependencies and usage. You can also [explore the registry source](./src/registry).
 
-- Clean & modern design
-- Light/Dark themes
-- vCard integration
-- SEO optimized ([JSON-LD schema](https://json-ld.org), sitemap, robots)
-- AI-ready with [/llms.txt](https://llmstxt.org)
-- Spam-protected email
-- Installable as PWA
-- Analytics with [OpenPanel](https://openpanel.dev)
+## Explore the site
 
-### Content
+I built the site with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and shadcn/ui.
 
-Centralized document system powered by MDX:
+- **Portfolio** — [Profile, projects, and experience](./src/features/portfolio/data) live in TypeScript files. Start with [user.ts](./src/features/portfolio/data/user.ts) to update the profile.
+- **Blog and component docs** — [Blog posts](./src/features/doc/content/blog) and [component docs](./src/features/doc/content/components) share an MDX pipeline. The folder determines the category.
+- **Feeds and Markdown** — Subscribe to [blog posts](https://chanhdai.com/blog/rss), [components](https://chanhdai.com/components/rss), or [blocks](https://chanhdai.com/blocks/rss) via RSS. Browse the [Markdown index](https://chanhdai.com/llms.txt) for plain-text versions of the content.
 
-- Unified content layer for blog posts and component docs
-- Category-based content organization
-- Raw `.md` endpoints for AI readability
-- Syntax highlighting with code blocks
-- Dynamic OG images for rich link previews
-- RSS feed for content distribution
+## Run locally
 
-### Registry
+Follow the [development guide](./DEVELOPMENT.md#setup) to install Portless and project dependencies, then configure `.env.local`. Run `pnpm dev` and open [ncdai.localhost](https://ncdai.localhost).
 
-Easily build and distribute reusable components, hooks, and pages using a custom registry powered by the [shadcn CLI](https://ui.shadcn.com/docs/cli).
+You’ll also need Bun for `pnpm registry:build`, which runs as part of `pnpm build`.
 
-Each entry is well-documented and includes:
+## License and branding
 
-- Live preview & code snippets
-- Beautiful, readable code blocks
-- One-click command blocks (pnpm, npm, yarn, bun)
+You can reuse my code and writing under the [MIT license](./LICENSE). Keep the copyright and permission notices in copies or substantial portions of the work.
 
-## Development
-
-Please refer to the [Development Guide](./DEVELOPMENT.md) for more details.
-
-## License
-
-Everything in this repository is licensed under the [MIT license](./LICENSE), with one exception: my name and my logo, which are covered by the [trademark and brand policy](./TRADEMARK.md).
-
-So the code and the writing are yours. Fork it, copy it, quote it, translate it. Just make sure to <ins>remove all my personal information</ins> and swap the branding before publishing your website. It's awesome to see my code being useful to someone!
+If you fork this site, replace my personal details, names, logos, and portraits before publishing. The [trademark and brand policy](./TRADEMARK.md) explains when you can use my name and brand assets and when you need permission.
 
 ## Contributors
 
@@ -75,7 +53,7 @@ So the code and the writing are yours. Fork it, copy it, quote it, translate it.
 
 ## Sponsors
 
-This project is proudly supported by:
+Thank you to everyone who supports this project.
 
 <table>
   <tbody>

@@ -1,42 +1,34 @@
 # Trademark and brand policy
 
-The [MIT license](./LICENSE) covers the contents of this repository. It does not grant any right to use my name or my brand assets. Those identify me personally rather than the software, and this page marks where the line is.
+You can reuse my code and writing under the [MIT license](./LICENSE). Keep the copyright and permission notices in copies or substantial portions of the work.
 
 ## Brand assets
 
-The following are excluded from the license grant, including where the files live in this repository:
+The MIT license doesn’t cover the following brand assets, even when they appear in this repository.
 
-- The names `chanhdai`, `ncdai`, and `chanhdai.com`
-- The `chanhdai` wordmark and mark, in any form, including their SVG source
-- Avatars, portraits, and other likenesses of me
-- Any presentation close enough to make a reader mistake your site for mine
+- My name, handles, and domain, including `chanhdai`, `ncdai`, and `chanhdai.com`
+- The `chanhdai` mark and wordmark in any form, including their SVG source
+- My avatars, portraits, and other likenesses
 
-## You do not need permission to
+## Uses that don’t require permission
 
-- Use the code and the writing under the MIT license
-- Say in plain text that your work is based on, forked from, or inspired by chanhdai.com
-- Link to chanhdai.com
-- Show screenshots of the site in articles, reviews, videos, and talks
+You can link to [chanhdai.com](https://chanhdai.com) and describe how my work relates to yours. For example, you can write “Based on [chanhdai.com](https://chanhdai.com)” or “Inspired by [chanhdai.com](https://chanhdai.com)”.
 
-## You do need permission to
+You can also show screenshots of the site in articles, reviews, videos, and talks.
 
-- Use the name or the wordmark as the identity of your own site, product, or organization
-- Put either in a domain name, app name, social handle, or logo
-- Present them so as to suggest that I built, endorse, or maintain your project
-- Sell merchandise carrying them
+## Uses that require permission
+
+Please get my permission before using my name or brand assets in any of the following ways.
+
+- As the identity of your site, product, or organization
+- As part of a domain name, app name, social handle, or logo
+- In a way that suggests I built, endorse, or maintain your project
+- On merchandise you sell
 
 ## If you fork this repository
 
-Swap the branding before you publish:
+Before publishing, replace my personal details and branding with your own. Make sure visitors can tell your site apart from mine.
 
-- `src/components/chanhdai-wordmark.tsx` and `src/components/chanhdai-mark.tsx`
-- The logotype paths in `src/components/site-footer-brand.tsx`
-- `src/features/portfolio/data/`, which holds my personal details
-- `src/config/site.ts`
-- `src/app/manifest.webmanifest`, whose icons point at my CDN
+## Questions and permission requests
 
-It is great to see the code being useful. Ship it as yours, not as mine.
-
-## Questions
-
-Open an issue, or reach me on X at [@iamncdai](https://x.com/iamncdai).
+[Open an issue](https://github.com/ncdai/chanhdai.com/issues/new) or reach me on X at [@iamncdai](https://x.com/iamncdai).
