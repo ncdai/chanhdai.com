@@ -5,7 +5,7 @@ import { AD_PLACEMENTS, CARBON_ADS } from "@/config/ads"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { SITE_INFO, SITE_OPEN_GRAPH } from "@/config/site"
 import { JsonLdScript } from "@/lib/json-ld"
-import { absoluteUrl, cn } from "@/lib/utils"
+import { absoluteUrl } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
 import { Blocks } from "@/features/portfolio/components/blocks"
 import { Blog } from "@/features/portfolio/components/blog"
@@ -20,7 +20,6 @@ import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
 import { Recognition } from "@/features/portfolio/components/recognition"
-import { SeparatorHeightDimension } from "@/features/portfolio/components/separator-height-dimension"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { SponsorsCarousel } from "@/features/portfolio/components/sponsors-carousel"
@@ -57,9 +56,7 @@ export default function HomePage() {
         <div className="mx-auto md:max-w-3xl">
           <FrameWidthDimension />
           <ProfileHeader />
-          <Separator>
-            <SeparatorHeightDimension className="hidden lg:block" height={32} />
-          </Separator>
+          <Separator />
 
           <Overview />
           <SocialLinks />
@@ -116,23 +113,8 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
   }
 }
 
-function Separator({ className, children }: React.ComponentProps<"div">) {
+function Separator() {
   return (
-    <div
-      className={cn(
-        "stripe-divider h-(--separator-height) w-full border-x border-x-line",
-        className
-      )}
-    >
-      {children}
-      {/* <div
-        className="absolute -top-1.25 -left-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      />
-      <div
-        className="absolute -top-1.25 -right-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      /> */}
-    </div>
+    <div className="stripe-divider h-(--separator-height) w-full border-x border-x-line" />
   )
 }
