@@ -72,7 +72,7 @@ export default function InsightsPage() {
         ])}
       />
 
-      <div className="min-h-svh">
+      <div className="min-h-svh **:[section]:scroll-mt-[calc(var(--header-height)+(--spacing(8)))]">
         <PageHeading>
           <PageHeadingTagline>Insights</PageHeadingTagline>
           <PageHeadingTitle>
