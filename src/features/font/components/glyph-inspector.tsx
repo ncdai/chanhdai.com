@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { memo, useState } from "react"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 
@@ -26,41 +26,60 @@ export function GlyphInspector({ labelledBy }: { labelledBy: string }) {
         <div className="screen-line-bottom h-0.5" />
       </div>
 
-      <ToggleGroup
-        className="grid grid-cols-8 sm:grid-cols-13"
-        value={[char]}
-        onValueChange={(value) => {
-          if (value.length > 0) {
-            setChar(value[0])
-          }
-        }}
-        onPointerLeave={() => setHoveredChar(null)}
-        aria-labelledby={labelledBy}
-      >
-        {FONT_CHARACTERS.map((item) => (
-          <Toggle
-            key={item}
-            value={item}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") {
-                setHoveredChar(item)
-              }
-            }}
-            className={cn(
-              "flex aspect-square cursor-crosshair items-center justify-center border-r border-b border-line font-handwritten text-2xl/none outline-none",
-              "max-sm:nth-[8n]:border-r-0 sm:nth-[13n]:border-r-0",
-              "transition-[background-color] ease-out hover:bg-accent-muted",
-              "focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50",
-              "data-pressed:bg-foreground data-pressed:text-background"
-            )}
-          >
-            {item}
-          </Toggle>
-        ))}
-      </ToggleGroup>
+      <GlyphGrid
+        labelledBy={labelledBy}
+        value={char}
+        onValueChange={setChar}
+        onPreview={setHoveredChar}
+      />
     </>
   )
 }
+
+// Hover changes only the preview, so keep the grid out of those renders.
+const GlyphGrid = memo(function GlyphGrid({
+  labelledBy,
+  value,
+  onValueChange,
+  onPreview,
+}: {
+  labelledBy: string
+  value: string
+  onValueChange: (char: string) => void
+  onPreview: (char: string | null) => void
+}) {
+  return (
+    <ToggleGroup
+      className={cn(
+        "grid grid-cols-8 sm:grid-cols-13",
+        "*:flex *:aspect-square *:cursor-crosshair *:items-center *:justify-center *:border-r *:border-b *:border-line *:font-handwritten *:text-2xl/none *:outline-none",
+        "max-sm:*:nth-[8n]:border-r-0 sm:*:nth-[13n]:border-r-0",
+        "*:transition-[background-color] *:ease-out *:hover:bg-accent-muted",
+        "*:focus-visible:inset-ring-2 *:focus-visible:inset-ring-ring/50",
+        "*:data-pressed:bg-foreground *:data-pressed:text-background"
+      )}
+      value={[value]}
+      onValueChange={([next]) => {
+        onPreview(null)
+        if (next) onValueChange(next)
+      }}
+      onPointerLeave={() => onPreview(null)}
+      aria-labelledby={labelledBy}
+    >
+      {FONT_CHARACTERS.map((char) => (
+        <Toggle
+          key={char}
+          value={char}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") onPreview(char)
+          }}
+        >
+          {char}
+        </Toggle>
+      ))}
+    </ToggleGroup>
+  )
+})
 
 function GlyphCanvas({ char }: { char: string }) {
   return (
