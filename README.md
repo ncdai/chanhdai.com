@@ -76,6 +76,20 @@ Thank you to everyone who supports this project.
         </a>
       </td>
       <td>
+        <a href="https://openai.com/codex?utm_source=chanhdai.com">
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="https://assets.chanhdai.com/images/sponsors/codex-dark.svg"
+            />
+            <img
+              src="https://assets.chanhdai.com/images/sponsors/codex.svg"
+              alt="Codex"
+            />
+          </picture>
+        </a>
+      </td>
+      <td>
         <a href="https://openpanel.dev/open-source?utm_source=chanhdai.com">
           <picture>
             <source
@@ -89,6 +103,8 @@ Thank you to everyone who supports this project.
           </picture>
         </a>
       </td>
+    </tr>
+    <tr>
       <td>
         <a href="https://posthog.com/startups?utm_source=chanhdai.com">
           <picture>
@@ -103,6 +119,8 @@ Thank you to everyone who supports this project.
           </picture>
         </a>
       </td>
+      <td></td>
+      <td></td>
     </tr>
     <tr>
       <td colspan="3"><strong>Platinum Sponsors</strong></td>
