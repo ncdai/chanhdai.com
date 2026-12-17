@@ -301,11 +301,11 @@ export const AWARDS: Award[] = [
   {
     id: "999d33ad-627f-4a2e-ae7a-de53b0c35fb0",
     prize: "ChatGPT Pro",
-    title: "Codex for Open Source Program",
+    title: "Codex for Open Source",
     date: "2026-12",
     grade: "Open source project",
     icon: <OpenAIIcon />,
     description:
-      "- Selected for [Codex for Open Source Program](https://openai.com/form/codex-for-oss/)\n- Received 6 months of ChatGPT Pro, including access to Codex, in support of my open source work\n- Projects: [chanhdai.com](https://github.com/ncdai/chanhdai.com) and [React Wheel Picker](https://github.com/ncdai/react-wheel-picker)",
+      "- Selected for [Codex for Open Source](https://openai.com/form/codex-for-oss/)\n- Received 6 months of ChatGPT Pro, including access to Codex, in support of my open source work\n- Projects: [chanhdai.com](https://github.com/ncdai/chanhdai.com) and [React Wheel Picker](https://github.com/ncdai/react-wheel-picker)",
   },
 ]
