@@ -44,7 +44,7 @@ export function TOCMinimap({
             delay={0.1}
             closeDelay={0.1}
             render={
-              <div className="flex max-h-[calc(100dvh-var(--doc-cols-top,0)+(--spacing(-24)))] flex-col gap-3 overflow-hidden py-3 pl-6 opacity-100 transition-opacity duration-200 data-popup-open:opacity-0">
+              <div className="flex max-h-[calc(100dvh-var(--doc-cols-top,0)+(--spacing(-24)))] flex-col gap-2 overflow-hidden py-2 pl-6 opacity-100 transition-opacity duration-200 data-popup-open:opacity-0">
                 <Minimap />
               </div>
             }
@@ -84,7 +84,7 @@ function Minimap() {
           data-depth={item.original.depth}
           data-active={item.active}
           className={cn(
-            "pointer-events-none h-0.5 w-6 shrink-0 rounded-xs bg-ring/50 transition-[background-color] duration-200 ease-out",
+            "pointer-events-none h-0.5 w-6 shrink-0 bg-ring/50 transition-[background-color] duration-200 ease-out",
             "data-[depth=3]:ml-2 data-[depth=3]:w-4",
             "data-[depth=4]:ml-4 data-[depth=4]:w-2",
             "data-active:bg-foreground"
