@@ -10,6 +10,7 @@ import { INTELLECTUAL_PROPERTY } from "./intellectual-property"
  * the fold instead of sinking under newer but lesser entries.
  */
 export const RECOGNITION_PINNED_KEYS = [
+  "999d33ad-627f-4a2e-ae7a-de53b0c35fb0", // Codex for Open Source
   "1b4db7eb-4057-5ddf-91e0-36dec72071f5", // Claude for Open Source Program
   "05e1c61b-6dc1-11f0-8000-679dd01e0504", // Vercel OSS Program
 ]
