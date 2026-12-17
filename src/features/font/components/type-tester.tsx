@@ -160,7 +160,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         <SegmentedGroup
           label="Language"
           value={language}
-          onValueChange={(value) => setLanguage(value as Language)}
+          onValueChange={setLanguage}
         >
           {LANGUAGES.map((item) => (
             <SegmentedItem key={item.value} value={item.value}>
@@ -184,7 +184,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         <SegmentedGroup
           label="Text alignment"
           value={align}
-          onValueChange={(value) => setAlign(value as Align)}
+          onValueChange={setAlign}
         >
           {ALIGN_OPTIONS.map(({ value, label, icon }) => (
             <SegmentedItem
@@ -404,15 +404,15 @@ const ControlSlider = memo(function ControlSlider(props: ElasticSliderProps) {
   )
 })
 
-function SegmentedGroup({
+function SegmentedGroup<Value extends string>({
   label,
   value,
   onValueChange,
   children,
 }: {
   label: string
-  value: string
-  onValueChange: (value: string) => void
+  value: Value
+  onValueChange: (value: Value) => void
   children: React.ReactNode
 }) {
   return (
