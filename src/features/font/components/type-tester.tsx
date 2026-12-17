@@ -158,21 +158,22 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
     <>
       <div className="flex flex-wrap items-center gap-2 p-4">
         <SegmentedGroup
+          label="Language"
           value={language}
           onValueChange={(value) => setLanguage(value as Language)}
         >
           {LANGUAGES.map((item) => (
-            <SegmentedItem
-              key={item.value}
-              value={item.value}
-              lang={item.value}
-            >
+            <SegmentedItem key={item.value} value={item.value}>
               {item.label}
             </SegmentedItem>
           ))}
         </SegmentedGroup>
 
-        <SegmentedGroup value={preset.name} onValueChange={applyPreset}>
+        <SegmentedGroup
+          label="Preset"
+          value={preset.name}
+          onValueChange={applyPreset}
+        >
           {PRESETS.map((item) => (
             <SegmentedItem key={item.name} value={item.name}>
               {item.name}
@@ -181,6 +182,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         </SegmentedGroup>
 
         <SegmentedGroup
+          label="Text alignment"
           value={align}
           onValueChange={(value) => setAlign(value as Align)}
         >
@@ -403,16 +405,19 @@ const ControlSlider = memo(function ControlSlider(props: ElasticSliderProps) {
 })
 
 function SegmentedGroup({
+  label,
   value,
   onValueChange,
   children,
 }: {
+  label: string
   value: string
   onValueChange: (value: string) => void
   children: React.ReactNode
 }) {
   return (
     <ToggleGroup
+      aria-label={label}
       className="flex h-8 w-fit items-center rounded-lg bg-zinc-50 p-0.5 text-muted-foreground inset-ring-1 inset-ring-border/64 dark:bg-zinc-900"
       value={[value]}
       onValueChange={(next) => {
