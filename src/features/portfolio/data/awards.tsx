@@ -1,4 +1,4 @@
-import { ClaudeIcon, VercelIcon } from "@/components/icons"
+import { ClaudeIcon, OpenAIIcon, VercelIcon } from "@/components/icons"
 
 import type { Award } from "../types/awards"
 
@@ -297,5 +297,15 @@ export const AWARDS: Award[] = [
     icon: <ClaudeIcon />,
     description:
       "- Selected for [Claude for Open Source Program](https://claude.com/contact-sales/claude-for-oss)\n- Received 6 months of Claude Max 20x in support of my open source work\n- Projects: [chanhdai.com](https://github.com/ncdai/chanhdai.com) and [React Wheel Picker](https://github.com/ncdai/react-wheel-picker)",
+  },
+  {
+    id: "999d33ad-627f-4a2e-ae7a-de53b0c35fb0",
+    prize: "ChatGPT Pro",
+    title: "Codex for Open Source Program",
+    date: "2026-12",
+    grade: "Open source project",
+    icon: <OpenAIIcon />,
+    description:
+      "- Selected for [Codex for Open Source Program](https://openai.com/form/codex-for-oss/)\n- Received 6 months of ChatGPT Pro, including access to Codex, in support of my open source work\n- Projects: [chanhdai.com](https://github.com/ncdai/chanhdai.com) and [React Wheel Picker](https://github.com/ncdai/react-wheel-picker)",
   },
 ]
