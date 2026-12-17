@@ -4,9 +4,13 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
-import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { Message, MessageContent } from "@/components/ui/message"
 import {
   PageHeading,
   PageHeadingDescription,
@@ -136,40 +140,35 @@ export default function FontPage() {
         <div className="stripe-divider" />
 
         <Section id="faq" title="Common questions">
-          <dl className="flex flex-col gap-6 p-4">
+          <div className="h-4" />
+          <div className="screen-line-bottom h-px" />
+
+          <Accordion hiddenUntilFound>
             <FaqItem question={`Can I use ${FONT.name} for commercial work?`}>
-              <FaqReply>
+              <p>
                 Yes. It’s licensed under the{" "}
                 <TextLink href={FONT.license.url}>{FONT.license.name}</TextLink>
                 , so you can use it in client work, products, logos, apps and
-                print.
-              </FaqReply>
-              <FaqReply>
-                You just can’t sell the font files on their own.
-              </FaqReply>
+                print. You just can’t sell the font files on their own.
+              </p>
             </FaqItem>
             <FaqItem question="Which languages does it support?">
-              <FaqReply>
-                <FontLanguages />
-              </FaqReply>
+              <FontLanguages />
             </FaqItem>
             <FaqItem question="Who made it?">
-              <FaqReply>
+              <p>
                 Me, Dai. It’s my own handwriting, drawn letter by letter in{" "}
                 <TextLink href={FONT.madeWith.url}>
                   {FONT.madeWith.name}
                 </TextLink>
-                .
-              </FaqReply>
-              <FaqReply>
-                {FONT.madeWith.name} doesn’t support Vietnamese yet, so I built
-                a small tool to add the diacritics.
-              </FaqReply>
+                . {FONT.madeWith.name} doesn’t support Vietnamese yet, so I
+                built a small tool to add the diacritics.
+              </p>
             </FaqItem>
             <FaqItem question={`What does ${FONT.name} mean?`}>
-              <FaqReply>Đại Viết is Vietnamese for “Đại writes”.</FaqReply>
+              <p>Đại Viết is Vietnamese for “Đại writes”.</p>
             </FaqItem>
-          </dl>
+          </Accordion>
         </Section>
 
         <div className="h-4" />
@@ -222,32 +221,14 @@ function FaqItem({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <dt>
-        <Message align="end">
-          <MessageContent>
-            <Bubble>
-              <BubbleContent>{question}</BubbleContent>
-            </Bubble>
-          </MessageContent>
-        </Message>
-      </dt>
-      <dd>
-        <Message>
-          <MessageContent>
-            <BubbleGroup>{children}</BubbleGroup>
-          </MessageContent>
-        </Message>
-      </dd>
-    </div>
-  )
-}
-
-function FaqReply({ children }: { children: React.ReactNode }) {
-  return (
-    <Bubble variant="outline">
-      <BubbleContent>{children}</BubbleContent>
-    </Bubble>
+    <AccordionItem className="border-line">
+      <AccordionTrigger className="rounded-none px-4 py-3 text-base transition-[background-color] ease-out hover:bg-accent-muted **:data-[slot=accordion-trigger-icon]:mt-1">
+        {question}
+      </AccordionTrigger>
+      <AccordionContent className="border-t border-line p-4 text-base text-muted-foreground">
+        {children}
+      </AccordionContent>
+    </AccordionItem>
   )
 }
 
