@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { memo, useRef, useState } from "react"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import {
@@ -139,15 +139,10 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
   // Vietnamese first, so visitors notice the font covers it.
   const [language, setLanguage] = useState<Language>("vi")
   const [preset, setPreset] = useState(PRESETS[0])
-  const [text, setText] = useState(preset.text[language])
-  const [customSize, setCustomSize] = useState<number | null>(null)
-  const [lineHeight, setLineHeight] = useState(preset.lineHeight)
-  const [spacing, setSpacing] = useState(preset.spacing)
   const [align, setAlign] = useState(preset.align)
   const [color, setColor] = useState<Color | null>(null)
 
   const presetSize = usePresetSize(preset.size)
-  const size = customSize ?? presetSize
 
   const applyPreset = (name: string) => {
     const next = PRESETS.find((item) => item.name === name)
@@ -156,37 +151,29 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
     }
 
     setPreset(next)
-    setText(next.text[language])
-    setCustomSize(null)
-    setLineHeight(next.lineHeight)
-    setSpacing(next.spacing)
     setAlign(next.align)
-  }
-
-  const applyLanguage = (value: Language) => {
-    setLanguage(value)
-    setText(preset.text[value])
   }
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 p-4">
         <SegmentedGroup
+          label="Language"
           value={language}
-          onValueChange={(value) => applyLanguage(value as Language)}
+          onValueChange={setLanguage}
         >
           {LANGUAGES.map((item) => (
-            <SegmentedItem
-              key={item.value}
-              value={item.value}
-              lang={item.value}
-            >
+            <SegmentedItem key={item.value} value={item.value}>
               {item.label}
             </SegmentedItem>
           ))}
         </SegmentedGroup>
 
-        <SegmentedGroup value={preset.name} onValueChange={applyPreset}>
+        <SegmentedGroup
+          label="Preset"
+          value={preset.name}
+          onValueChange={applyPreset}
+        >
           {PRESETS.map((item) => (
             <SegmentedItem key={item.name} value={item.name}>
               {item.name}
@@ -195,8 +182,9 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         </SegmentedGroup>
 
         <SegmentedGroup
+          label="Text alignment"
           value={align}
-          onValueChange={(value) => setAlign(value as Align)}
+          onValueChange={setAlign}
         >
           {ALIGN_OPTIONS.map(({ value, label, icon }) => (
             <SegmentedItem
@@ -213,8 +201,45 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
         <ColorPicker value={color} onValueChange={setColor} />
       </div>
 
+      <TypePreview
+        key={preset.name}
+        labelledBy={labelledBy}
+        preset={preset}
+        presetSize={presetSize}
+        language={language}
+        align={align}
+        color={color}
+      />
+    </>
+  )
+}
+
+function TypePreview({
+  labelledBy,
+  preset,
+  presetSize,
+  language,
+  align,
+  color,
+}: {
+  labelledBy: string
+  preset: Preset
+  presetSize: number
+  language: Language
+  align: Align
+  color: Color | null
+}) {
+  const [customSize, setCustomSize] = useState<number | null>(null)
+  const [lineHeight, setLineHeight] = useState(preset.lineHeight)
+  const [spacing, setSpacing] = useState(preset.spacing)
+  const size = customSize ?? presetSize
+
+  return (
+    <>
       <div className="px-4">
+        {/* A language change resets the sample but keeps the slider values. */}
         <textarea
+          key={language}
           className="block h-112 w-full resize-none content-center rounded-lg border border-foreground/10 bg-transparent px-4 py-6 font-handwritten ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-foreground sm:h-80"
           style={{
             fontSize: size,
@@ -224,8 +249,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
             backgroundColor: color?.paper,
             color: color?.ink,
           }}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
+          defaultValue={preset.text[language]}
           lang={language}
           spellCheck={false}
           aria-labelledby={labelledBy}
@@ -240,7 +264,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           step={1}
           value={size}
           onValueChange={setCustomSize}
-          formatValue={(value) => `${value}px`}
+          formatValue={formatSize}
         />
         <ControlSlider
           label="Line height"
@@ -249,7 +273,6 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           step={0.05}
           value={lineHeight}
           onValueChange={setLineHeight}
-          formatValue={(value) => value.toFixed(2)}
         />
         <ControlSlider
           label="Spacing"
@@ -258,7 +281,7 @@ export function TypeTester({ labelledBy }: { labelledBy: string }) {
           step={0.01}
           value={spacing}
           onValueChange={setSpacing}
-          formatValue={(value) => `${value.toFixed(2)}em`}
+          formatValue={formatSpacing}
         />
       </div>
 
@@ -359,7 +382,15 @@ function ColorSwatch({
   )
 }
 
-function ControlSlider(props: ElasticSliderProps) {
+function formatSize(value: number) {
+  return `${value}px`
+}
+
+function formatSpacing(value: number) {
+  return `${value.toFixed(2)}em`
+}
+
+const ControlSlider = memo(function ControlSlider(props: ElasticSliderProps) {
   return (
     <ElasticSlider
       className={cn(
@@ -371,19 +402,22 @@ function ControlSlider(props: ElasticSliderProps) {
       {...props}
     />
   )
-}
+})
 
-function SegmentedGroup({
+function SegmentedGroup<Value extends string>({
+  label,
   value,
   onValueChange,
   children,
 }: {
-  value: string
-  onValueChange: (value: string) => void
+  label: string
+  value: Value
+  onValueChange: (value: Value) => void
   children: React.ReactNode
 }) {
   return (
     <ToggleGroup
+      aria-label={label}
       className="flex h-8 w-fit items-center rounded-lg bg-zinc-50 p-0.5 text-muted-foreground inset-ring-1 inset-ring-border/64 dark:bg-zinc-900"
       value={[value]}
       onValueChange={(next) => {
