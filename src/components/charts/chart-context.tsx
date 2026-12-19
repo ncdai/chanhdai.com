@@ -106,6 +106,14 @@ export interface LineConfig {
   strokeWidth: number
   /** Scale group id (Recharts `yAxisId`). Default: `"left"`. */
   yAxisId?: string | number
+  /**
+   * Key the series is plotted at when it differs from `dataKey` — e.g. the
+   * cumulative top of a stacked area. Drives the y-domain, tooltip dots and
+   * markers; `dataKey` stays the value shown in tooltips and labels.
+   */
+  plotKey?: string
+  /** Key of the series' lower edge (stacked areas). Default: the zero line. */
+  baseKey?: string
 }
 
 /** Y-domain and tooltip inputs collected from a `<Band>` child. */

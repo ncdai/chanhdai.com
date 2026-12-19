@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import Grid from "@/components/charts/grid"
 import LineChart, { Line } from "@/components/charts/line-chart"
 import { ChartTooltip } from "@/components/charts/tooltip"
+import { InsightsChartShaderReveal } from "@/features/portfolio/components/insights/insights-chart-shader-reveal"
 import { PanelHeader, PanelTitle } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import type { InsightsSeriesItem } from "@/features/portfolio/data/insights"
@@ -29,6 +30,7 @@ export function InsightsChart({ series }: { series: InsightsSeriesItem[] }) {
             strokeWidth={2}
           />
           <ChartTooltip rowLabels={{ total_screen_views: "Page views" }} />
+          <InsightsChartShaderReveal />
         </LineChart>
       ) : (
         <div className="grid aspect-2/1 w-full place-content-center sm:aspect-3/1">
