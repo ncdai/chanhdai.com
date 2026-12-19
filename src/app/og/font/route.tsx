@@ -30,18 +30,16 @@ function readDaiVietForOg() {
 export function GET() {
   return new ImageResponse(
     <div
-      tw="flex h-full w-full flex-col items-center justify-center"
+      tw="flex h-full w-full flex-col items-center justify-center bg-black text-zinc-50"
       style={{
-        backgroundColor: "#2b2fe0",
-        color: "#ffdf3d",
         fontFamily: FONT.name,
       }}
     >
-      <div tw="absolute inset-y-0 left-12 flex w-px border border-current opacity-20" />
-      <div tw="absolute inset-y-0 right-12 flex w-px border border-current opacity-20" />
-      <div tw="absolute inset-x-0 top-12 flex h-px border border-current opacity-20" />
-      <div tw="absolute inset-x-0 bottom-12 flex h-px border border-current opacity-20" />
-      <div tw="absolute inset-x-0 top-36 bottom-36 flex border-t-2 border-b-2 border-current opacity-20" />
+      <div tw="absolute inset-y-0 left-12 flex w-px border border-zinc-800" />
+      <div tw="absolute inset-y-0 right-12 flex w-px border border-zinc-800" />
+      <div tw="absolute inset-x-0 top-12 flex h-px border border-zinc-800" />
+      <div tw="absolute inset-x-0 bottom-12 flex h-px border border-zinc-800" />
+      <div tw="absolute inset-x-0 top-36 bottom-36 flex border-t-2 border-b-2 border-zinc-800" />
       <div tw="absolute inset-x-18 top-12 flex h-24 items-center justify-between">
         <ChanhDaiMark width={88} height={44} />
         <div style={{ fontFamily: "Geist Mono", fontSize: 28 }}>

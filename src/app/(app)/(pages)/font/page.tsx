@@ -27,7 +27,7 @@ const title = `${FONT.name} – Handwritten font`
 const description = `${FONT.name} is a casual, legible, slightly imperfect handwritten font. Free for personal and commercial use.`
 
 const ogImage = {
-  url: "https://assets.chanhdai.com/images/font.png",
+  url: "https://assets.chanhdai.com/images/font.png?v=2",
   width: 1200,
   height: 630,
   alt: `${FONT.name} handwritten font showing “Nét chữ nết người.”`,
