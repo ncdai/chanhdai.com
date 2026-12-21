@@ -13,7 +13,11 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { SponsorItem } from "@/features/sponsor/components/sponsor-item"
-import { INDIVIDUAL_SPONSORS, SPONSORS } from "@/features/sponsor/data"
+import {
+  INDIVIDUAL_SPONSORS,
+  PAST_SPONSORS,
+  SPONSORS,
+} from "@/features/sponsor/data"
 import type {
   IndividualSponsor,
   Sponsor,
@@ -89,7 +93,6 @@ export default function Page() {
         </PageHeading>
 
         <div className="h-4" />
-
         <div className="screen-line-bottom h-px" />
 
         {SPONSOR_TIERS.map((tier) => (
@@ -103,6 +106,9 @@ export default function Page() {
 
         <IndividualSponsorsGroup sponsors={INDIVIDUAL_SPONSORS} />
 
+        <div className="h-4" />
+        <div className="screen-line-bottom h-px" />
+
         <div className="flex justify-center py-4">
           <Button
             className="gap-2 border-none pr-2.5 pl-3"
@@ -115,7 +121,10 @@ export default function Page() {
           </Button>
         </div>
 
-        <div className="screen-line-top h-4" />
+        <PastSponsorsGroup sponsors={PAST_SPONSORS} />
+
+        <div className="screen-line-bottom h-px" />
+        <div className="h-4" />
       </div>
     </>
   )
@@ -207,6 +216,28 @@ function IndividualSponsorsGroup({
   )
 }
 
+function PastSponsorsGroup({ sponsors }: { sponsors: string[] }) {
+  if (sponsors.length === 0) {
+    return null
+  }
+
+  return (
+    <>
+      <div className="screen-line-bottom h-px" />
+
+      <div className="flex flex-col gap-2 p-4 text-sm/none text-muted-foreground">
+        <h2 className="font-heading font-medium">Past Sponsors</h2>
+
+        <ul className="flex flex-wrap gap-x-1.5 gap-y-1 *:not-last:after:content-[',']">
+          {sponsors.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
+
 function SponsorsGrid({
   layout,
   children,
@@ -237,7 +268,7 @@ function SponsorsGrid({
 function SponsorsGroupTitle(props: React.ComponentProps<"h2">) {
   return (
     <h2
-      className="p-4 font-heading text-sm/none font-medium tracking-wider text-muted-foreground"
+      className="p-4 font-heading text-sm/none font-medium text-foreground"
       {...props}
     />
   )
