@@ -239,3 +239,11 @@ export const SPONSORS: Sponsor[] = [
 ]
 
 export const INDIVIDUAL_SPONSORS: IndividualSponsor[] = []
+
+export const PAST_SPONSORS: string[] = [
+  "Fonttrio",
+  "Obelinf",
+  "shadcncraft",
+  "Shoogle",
+  "UI Rules",
+]
