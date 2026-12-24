@@ -47,6 +47,8 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
               )}
               variant="ghost"
               size="icon-sm"
+              aria-label="Toggle sidebar"
+              aria-expanded={isOpen}
               onClick={toggleSidebar}
             >
               <SidebarIcon />
@@ -75,10 +77,10 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
         )}
         tabIndex={isOpen ? 0 : -1}
         aria-hidden={!isOpen}
-        suppressHydrationWarning
       >
         <div
           data-sidebar-scroll-area=""
+          inert={!isOpen}
           className="no-scrollbar grow scroll-fade overflow-x-clip overflow-y-auto overscroll-contain pt-10.25"
         >
           {children}
@@ -115,21 +117,39 @@ export function SidebarContent({ items }: { items: MenuItem<Route>[] }) {
   const pathname = usePathname()
 
   const itemActiveRef = useRef<HTMLAnchorElement | null>(null)
+  const hasCentered = useRef(false)
 
-  // Center the active item manually; scrollIntoView would scroll the page too.
   useEffect(() => {
     const item = itemActiveRef.current
     const scrollArea = item?.closest("[data-sidebar-scroll-area]")
     if (!item || !scrollArea) return
 
-    const scrollAreaRect = scrollArea.getBoundingClientRect()
-    const itemRect = item.getBoundingClientRect()
+    const revealItem = () => {
+      const area = scrollArea.getBoundingClientRect()
+      if (!area.height) return
 
-    scrollArea.scrollTop +=
-      itemRect.top -
-      scrollAreaRect.top -
-      (scrollAreaRect.height - itemRect.height) / 2
-  }, [])
+      const link = item.getBoundingClientRect()
+      // Keep visible links under the pointer when navigating via the sidebar.
+      const inset = parseFloat(getComputedStyle(scrollArea).paddingTop)
+      if (
+        hasCentered.current &&
+        link.top >= area.top + inset &&
+        link.bottom <= area.bottom - inset
+      ) {
+        return
+      }
+
+      // scrollIntoView would also move the page.
+      scrollArea.scrollTop +=
+        link.top - area.top - (area.height - link.height) / 2
+      hasCentered.current = true
+    }
+
+    // The sidebar may first become visible after crossing the xl breakpoint.
+    const observer = new ResizeObserver(revealItem)
+    observer.observe(scrollArea)
+    return () => observer.disconnect()
+  }, [pathname])
 
   return (
     <div

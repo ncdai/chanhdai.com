@@ -37,7 +37,13 @@ export default async function ComponentPreviewPage({
   const { component: Component, meta } = Index[name]
 
   return (
-    <div className={cn("style-preview", meta?.previewClassName)}>
+    <div
+      className={cn(
+        "style-preview",
+        meta?.previewClassName ??
+          "grid min-h-svh grid-cols-1 place-items-center-safe content-center-safe"
+      )}
+    >
       <Component />
     </div>
   )

@@ -26,7 +26,6 @@ import {
 } from "@/components/ui/table"
 import { Code } from "@/components/ui/typography"
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
-import { ComponentSource } from "@/components/component-source"
 import {
   Tabs,
   TabsContent,
@@ -35,7 +34,9 @@ import {
   TabsTrigger,
 } from "@/components/ds/ui/tabs"
 import { AutoTypeTable } from "@/features/doc/components/auto-type-table"
-import { ComponentPreviewIframe } from "@/features/doc/components/component-preview-iframe"
+import { ComponentPreview } from "@/features/doc/components/component-preview/component-preview"
+import { ComponentPreviewIframe } from "@/features/doc/components/component-preview/component-preview-iframe"
+import { ComponentSource } from "@/features/doc/components/component-source"
 import { DocDependencies } from "@/features/doc/components/doc-dependencies"
 import { DocPullQuote } from "@/features/doc/components/doc-pull-quote"
 import { DocTestimonial } from "@/features/doc/components/doc-testimonial"
@@ -43,7 +44,6 @@ import { InstallPrompt } from "@/features/doc/components/install-prompt"
 
 import { Callout } from "./callout"
 import { CodeTabs } from "./code-tabs"
-import { ComponentPreview } from "./component-preview"
 import { FramedImage, IframeEmbed, YouTubeEmbed } from "./embed"
 import { Heading } from "./heading"
 import { mdxCodeBlockComponents } from "./mdx-code-block"

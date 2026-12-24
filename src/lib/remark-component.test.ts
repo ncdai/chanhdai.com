@@ -27,3 +27,31 @@ describe("remarkComponent DocDependencies", () => {
     )
   })
 })
+
+describe("remarkComponent sources", () => {
+  it("preserves source order across dependency replacements and preview types", async () => {
+    const output = await processMdx(
+      [
+        '<ComponentPreview name="elastic-slider-demo" />',
+        '<DocDependencies name="alpha" />',
+        '<ComponentSource src="src/registry/lib/utils.ts" title="lib/utils.ts" />',
+        '<DocDependencies name="none" />',
+        '<ComponentPreviewIframe name="elastic-slider-demo" />',
+      ].join("\n\n")
+    )
+
+    const blocks = output.split("Dependencies: motion")
+    expect(blocks).toHaveLength(2)
+    expect(blocks[0]).toContain("export default function ElasticSliderDemo")
+    expect(blocks[1]).toContain('ts title="lib/utils.ts"')
+    expect(blocks[1]).toContain("export default function ElasticSliderDemo")
+    expect(output).not.toContain("@/registry/")
+    expect(output).not.toContain("<Component")
+  })
+
+  it("fails when a preview has no name", async () => {
+    await expect(processMdx("<ComponentPreview />")).rejects.toThrow(
+      "ComponentPreview"
+    )
+  })
+})
