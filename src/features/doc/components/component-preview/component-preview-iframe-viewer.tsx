@@ -112,7 +112,7 @@ export function ComponentPreviewIframeViewer({
           </TabsContent>
 
           <TabsContent
-            className="h-full focus-visible:ring-2 focus-visible:ring-ring lg:pr-2 [&_pre:focus-visible]:inset-ring-2 [&_pre:focus-visible]:inset-ring-ring"
+            className="h-full focus-visible:ring-2 focus-visible:ring-ring lg:pr-2"
             value="code"
           >
             {code}

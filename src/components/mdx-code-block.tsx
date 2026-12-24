@@ -37,12 +37,14 @@ export function CodeBlockFrame({
   className,
   code,
   hasTitle = false,
+  copyLabel = "Copy",
   copyEvent = "copy_code_block",
   children,
 }: {
   className?: string
   code?: string
   hasTitle?: boolean
+  copyLabel?: string
   copyEvent?: Event["name"]
   children: React.ReactNode
 }) {
@@ -60,6 +62,7 @@ export function CodeBlockFrame({
         <>
           <CopyButton
             data-slot="copy-button"
+            aria-label={copyLabel}
             className={cn(
               "absolute top-1 right-1 z-10 size-7 rounded-none border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
               !hasTitle && "opacity-0 group-hover/pre:opacity-100"
