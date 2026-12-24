@@ -90,7 +90,7 @@ const components: MDXRemoteProps["components"] = {
   TabsListInstallType: () => (
     <TabsList>
       <TabsTrigger value="cli">Command</TabsTrigger>
-      <TabsTrigger value="prompt">Prompt</TabsTrigger>
+      <TabsTrigger value="prompt">Agent</TabsTrigger>
       <TabsTrigger value="manual">Manual</TabsTrigger>
       <TabsIndicator />
     </TabsList>
