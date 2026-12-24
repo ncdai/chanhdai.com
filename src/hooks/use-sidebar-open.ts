@@ -3,16 +3,9 @@
 import { useAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 
-// getOnInit makes the first client render match the value the blocking
-// script in the root layout already applied to <html> before first paint.
-const sidebarOpenAtom = atomWithStorage<boolean>(
-  "sidebarOpen",
-  true,
-  undefined,
-  {
-    getOnInit: true,
-  }
-)
+// Hydrate with the server default, then apply the stored ARIA and focus state.
+// The root layout's blocking script handles the visual state before first paint.
+const sidebarOpenAtom = atomWithStorage("sidebarOpen", true)
 
 export function useSidebarOpen() {
   const [isOpen, setIsOpen] = useAtom(sidebarOpenAtom)

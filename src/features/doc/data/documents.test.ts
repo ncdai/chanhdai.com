@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest"
 
-import { findNeighbour } from "@/features/doc/data/documents"
-import type { Doc } from "@/features/doc/types/document"
+import {
+  findNeighbour,
+  getComponentDocs,
+  getComponentDocsByTitle,
+  getDocBySlug,
+} from "@/features/doc/data/documents"
 
-const docs = [{ slug: "a" }, { slug: "b" }, { slug: "c" }] as unknown as Doc[]
+const docs = [{ slug: "a" }, { slug: "b" }, { slug: "c" }]
 
 describe("findNeighbour", () => {
   it("returns previous and next for a middle item", () => {
@@ -25,7 +29,7 @@ describe("findNeighbour", () => {
   })
 
   it("returns both null for a single-element list", () => {
-    const single = [{ slug: "only" }] as unknown as Doc[]
+    const single = [{ slug: "only" }]
     const result = findNeighbour(single, "only")
     expect(result.previous).toBeNull()
     expect(result.next).toBeNull()
@@ -35,5 +39,25 @@ describe("findNeighbour", () => {
     const result = findNeighbour(docs, "missing")
     expect(result.previous).toBeNull()
     expect(result.next).toBeNull()
+  })
+})
+
+describe("doc navigation", () => {
+  it("looks up a slug within the requested category", () => {
+    expect(getDocBySlug("haptic", "components")?.slug).toBe("haptic")
+    expect(getDocBySlug("haptic", "blog")).toBeUndefined()
+    expect(getDocBySlug("awesome-terminal", "components")).toBeUndefined()
+  })
+
+  it("orders every component by title without changing the feed order", () => {
+    const feed = getComponentDocs()
+    const titles = feed.map((doc) => doc.metadata.title)
+    const navigation = getComponentDocsByTitle()
+    const collator = new Intl.Collator("en", { sensitivity: "base" })
+
+    expect(navigation.map((doc) => doc.metadata.title)).toEqual(
+      titles.toSorted(collator.compare)
+    )
+    expect(getComponentDocs().map((doc) => doc.metadata.title)).toEqual(titles)
   })
 })

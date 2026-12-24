@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { TOCMinimap } from "@/components/toc-minimap"
 
 export function DocContainer({
   className,
@@ -58,5 +59,15 @@ export function DocRightCol({
       className={cn("max-lg:hidden", className)}
       {...props}
     />
+  )
+}
+
+export function DocStickyMinimap(
+  props: React.ComponentProps<typeof TOCMinimap>
+) {
+  return (
+    <div className="sticky top-[calc(var(--doc-cols-top,0px)+(--spacing(3)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
+      <TOCMinimap {...props} />
+    </div>
   )
 }
