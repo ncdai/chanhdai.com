@@ -35,6 +35,7 @@ import {
   TabsTrigger,
 } from "@/components/ds/ui/tabs"
 import { AutoTypeTable } from "@/features/doc/components/auto-type-table"
+import { ComponentPreviewIframe } from "@/features/doc/components/component-preview-iframe"
 import { DocDependencies } from "@/features/doc/components/doc-dependencies"
 import { DocPullQuote } from "@/features/doc/components/doc-pull-quote"
 import { DocTestimonial } from "@/features/doc/components/doc-testimonial"
@@ -63,6 +64,7 @@ const components: MDXRemoteProps["components"] = {
   ...mdxCodeBlockComponents,
   code: Code,
   ComponentPreview,
+  ComponentPreviewIframe,
   ComponentSource,
   DocDependencies,
   InstallPrompt,

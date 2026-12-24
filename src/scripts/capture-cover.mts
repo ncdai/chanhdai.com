@@ -49,9 +49,10 @@ async function main() {
       { name: "prefers-color-scheme", value: theme },
     ])
 
-    const response = await page.goto(`${baseUrl}/preview/${example}`, {
-      waitUntil: "networkidle0",
-    })
+    const response = await page.goto(
+      `${baseUrl}/preview/components/${example}`,
+      { waitUntil: "networkidle0" }
+    )
 
     if (!response?.ok()) {
       throw new Error(

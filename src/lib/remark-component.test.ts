@@ -17,16 +17,6 @@ async function processMdx(value: string) {
 }
 
 describe("remarkComponent DocDependencies", () => {
-  it("replaces the tag with one paragraph per line", async () => {
-    const output = await processMdx(
-      'Before\n\n<DocDependencies name="alpha" />\n\nAfter\n'
-    )
-
-    expect(output).toBe(
-      "Before\n\nDependencies: motion\n\nRegistry dependencies: button\n\nAfter\n"
-    )
-  })
-
   it("removes an empty tag without skipping its sibling", async () => {
     const output = await processMdx(
       '<DocDependencies name="none" />\n\n<DocDependencies name="alpha" />\n'

@@ -34,11 +34,13 @@ export function CodeBlockCaption({
 }
 
 export function CodeBlockFrame({
+  className,
   code,
   hasTitle = false,
   copyEvent = "copy_code_block",
   children,
 }: {
+  className?: string
   code?: string
   hasTitle?: boolean
   copyEvent?: Event["name"]
@@ -48,7 +50,8 @@ export function CodeBlockFrame({
     <div
       className={cn(
         "group/pre bg-code",
-        code && !hasTitle && "[--code-padding-right:6rem]"
+        code && !hasTitle && "[--code-padding-right:6rem]",
+        className
       )}
     >
       {children}

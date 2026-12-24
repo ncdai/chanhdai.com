@@ -2,7 +2,7 @@ import "dialkit/styles.css"
 
 import { DialRoot } from "dialkit"
 
-export default function PreviewLayout({
+export default function ComponentPreviewLayout({
   children,
 }: {
   children: React.ReactNode

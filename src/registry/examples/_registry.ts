@@ -72,6 +72,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe place-items-center-safe",
+    },
   },
   {
     name: "theme-switcher-demo",
@@ -109,6 +112,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "p-4",
+    },
   },
   {
     name: "swipe-actions-minimal-demo",
@@ -120,6 +126,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "p-4",
+    },
   },
   {
     name: "wheel-picker-demo",
@@ -233,6 +242,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "testimonials-marquee-demo-02",
@@ -244,6 +256,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "github-stars-demo",
@@ -444,6 +459,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "github-contributions-default-theme",
@@ -455,6 +473,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "github-contributions-winter-theme",
@@ -466,6 +487,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "github-contributions-halloween-theme",
@@ -477,6 +501,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "toc-minimap-demo",
@@ -499,6 +526,9 @@ export const examples: Registry["items"] = [
         type: "registry:example",
       },
     ],
+    meta: {
+      previewClassName: "min-h-svh content-center-safe",
+    },
   },
   {
     name: "fluid-gradient-text-dialkit",
@@ -618,7 +648,7 @@ export const examples: Registry["items"] = [
     ],
     meta: {
       previewClassName:
-        "container mx-auto min-h-svh place-items-center-safe content-center-safe",
+        "container mx-auto min-h-svh place-items-center-safe content-center-safe px-2",
     },
   },
   {
@@ -826,7 +856,7 @@ export const examples: Registry["items"] = [
       },
     ],
     meta: {
-      previewClassName: "flex min-h-svh items-center justify-center",
+      previewClassName: "flex min-h-svh items-center justify-center py-4",
     },
   },
   {
