@@ -1,4 +1,10 @@
+import { remark } from "remark"
+import remarkMdx from "remark-mdx"
+import { visit } from "unist-util-visit"
 import { describe, expect, it } from "vitest"
+
+import { Index } from "@/registry/__index__"
+import { getComponentDocs } from "@/features/doc/data/documents"
 
 import { getDocSource } from "./doc-source"
 
@@ -28,4 +34,37 @@ describe("getDocSource", () => {
       "missing-example"
     )
   })
+})
+
+it("links every inline and iframe preview to a standalone example", () => {
+  const parser = remark().use(remarkMdx)
+  const invalid: string[] = []
+
+  for (const { slug, content } of getComponentDocs()) {
+    visit(parser.parse(content), (node) => {
+      if (
+        node.type !== "mdxJsxFlowElement" &&
+        node.type !== "mdxJsxTextElement"
+      )
+        return
+      if (
+        node.name !== "ComponentPreview" &&
+        node.name !== "ComponentPreviewIframe"
+      ) {
+        return
+      }
+
+      const name = node.attributes.find(
+        (attr) => attr.type === "mdxJsxAttribute" && attr.name === "name"
+      )?.value
+      if (
+        typeof name !== "string" ||
+        Index[name]?.type !== "registry:example"
+      ) {
+        invalid.push(`${slug}: ${String(name)}`)
+      }
+    })
+  }
+
+  expect(invalid).toEqual([])
 })

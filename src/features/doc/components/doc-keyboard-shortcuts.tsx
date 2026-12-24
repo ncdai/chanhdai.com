@@ -16,34 +16,34 @@ export function DocKeyboardShortcuts({
   const router = useRouter()
 
   const navigate = (
+    event: KeyboardEvent,
     href: Route | null,
-    direction: "previous" | "next",
-    keys: string
+    direction: "previous" | "next"
   ) => {
-    if (href) {
-      trackEvent({
-        name: "keyboard_shortcut_navigate",
-        properties: { path: href, keys, direction },
-      })
-      router.push(href)
+    // Demos, tab lists and horizontally scrollable code own their arrow keys.
+    if (
+      !href ||
+      event.defaultPrevented ||
+      (event.target instanceof Element &&
+        event.target.closest(
+          '[data-slot="component-viewer"], [role="tablist"], pre'
+        ))
+    ) {
+      return
     }
+
+    trackEvent({
+      name: "keyboard_shortcut_navigate",
+      properties: { path: href, keys: event.key, direction },
+    })
+    router.push(href)
   }
 
   useHotkeys("ArrowRight", (event) => {
-    // A native interaction was prevented on this event, someone else took ownership of it, ignore.
-    if (event.defaultPrevented) {
-      return
-    }
-
-    navigate(next, "next", "ArrowRight")
+    navigate(event, next, "next")
   })
   useHotkeys("ArrowLeft", (event) => {
-    // A native interaction was prevented on this event, someone else took ownership of it, ignore.
-    if (event.defaultPrevented) {
-      return
-    }
-
-    navigate(previous, "previous", "ArrowLeft")
+    navigate(event, previous, "previous")
   })
 
   return null

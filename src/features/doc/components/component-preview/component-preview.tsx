@@ -1,6 +1,6 @@
+import { ComponentSource } from "../component-source"
 import type { ComponentPreviewTabsProps } from "./component-preview-tabs"
 import { ComponentPreviewTabs } from "./component-preview-tabs"
-import { ComponentSource } from "./component-source"
 
 export function ComponentPreview({
   name,
