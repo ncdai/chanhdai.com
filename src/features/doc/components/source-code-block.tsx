@@ -39,7 +39,6 @@ export async function SourceCodeBlock({
     >
       {title && (
         <CodeBlockCaption
-          className="pointer-coarse:min-h-12 pointer-coarse:pr-12"
           data-rehype-pretty-code-title=""
           data-language={language}
         >
@@ -52,7 +51,7 @@ export async function SourceCodeBlock({
         hasTitle={!!title}
         copyLabel={`Copy ${regionLabel}`}
         className={cn(
-          "*:data-[slot=copy-button]:opacity-100 *:data-[slot=copy-button]:focus-visible:ring-ring *:data-[slot=copy-button]:pointer-coarse:size-10",
+          "*:data-[slot=copy-button]:opacity-100 *:data-[slot=copy-button]:focus-visible:ring-ring",
           !title && "*:data-fade-overlay:opacity-100",
           fillHeight && "flex-1 overflow-hidden"
         )}
