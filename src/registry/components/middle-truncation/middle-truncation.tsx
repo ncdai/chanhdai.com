@@ -217,6 +217,9 @@ export function MiddleTruncation({
     if (!el) return
 
     const recalculate = (width: number) => {
+      // Hidden, e.g. in an inactive tab. The observer fires again once shown.
+      if (width === 0) return
+
       const font = getComputedFont(el)
       setDisplayed(
         computeTruncated(children, end, minEnd, width, font, ellipsis)

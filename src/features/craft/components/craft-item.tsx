@@ -28,15 +28,14 @@ export function CraftItem({
     <figure className={cn("flex flex-col", className)}>
       <div className="p-2">
         {media.type === "video" ? (
-          <div className="relative rounded-xl">
+          <div className="relative">
             <CraftVideo
-              className="rounded-[inherit]"
               src={media.src}
               poster={media.poster}
               width={media.width}
               height={media.height}
             />
-            <div className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring-1 inset-ring-foreground/10" />
+            <div className="pointer-events-none absolute inset-0 inset-ring-1 inset-ring-foreground/10" />
           </div>
         ) : (
           <CraftGallery

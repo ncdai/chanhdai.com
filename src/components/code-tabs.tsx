@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils"
 import type { InstallationType } from "@/hooks/use-config"
 import { useConfig } from "@/hooks/use-config"
-import { Tabs } from "@/components/ui/tabs"
+import { Tabs } from "@/components/ds/ui/tabs"
 
 export function CodeTabs({
   className,

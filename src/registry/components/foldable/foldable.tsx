@@ -674,17 +674,21 @@ function CoverSide({
             opacity: dimOpacity,
           }}
         />
-        <motion.div
-          className={cn(
-            "absolute -inset-y-px w-full will-change-transform",
-            freeSide === "right" ? "left-0 origin-left" : "right-0 origin-right"
-          )}
-          style={{
-            backgroundImage: FADE_GRADIENT[freeSide],
-            x: fadeX,
-            scaleX: fadeScaleX,
-          }}
-        />
+        {/* The fade waits pages away while unused, and a clip-path still counts
+            what it hides as scrollable, so its overflow is clipped here. */}
+        <div className="absolute inset-x-0 -inset-y-px overflow-clip">
+          <motion.div
+            className={cn(
+              "absolute inset-0 will-change-transform",
+              freeSide === "right" ? "origin-left" : "origin-right"
+            )}
+            style={{
+              backgroundImage: FADE_GRADIENT[freeSide],
+              x: fadeX,
+              scaleX: fadeScaleX,
+            }}
+          />
+        </div>
         {isInside && (
           <motion.div
             className="absolute inset-x-0 -inset-y-px bg-black"

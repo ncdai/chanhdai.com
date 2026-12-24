@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 
   for (const itemName in Index) {
     const item = Index[itemName]
-    if (["registry:block", "registry:example"].includes(item.type)) {
+    if (item.type === "registry:block") {
       params.push({
         name: item.name,
       })

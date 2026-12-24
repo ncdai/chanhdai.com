@@ -7,7 +7,7 @@ import { z } from "zod"
 import { registryConfig } from "@/config/registry"
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ds/ui/button"
 import {
   Popover,
   PopoverContent,
@@ -15,7 +15,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ds/ui/popover"
 
 const REGISTRIES_URL = "https://ui.shadcn.com/r/registries.json"
 const DOCS_URL = "https://ui.shadcn.com/docs/registry/health"
@@ -124,7 +124,7 @@ export async function RegistryHealth({ className }: { className?: string }) {
         render={
           <Button
             className={cn(
-              "h-7 gap-1.5 rounded-full px-2.5 aria-expanded:bg-muted/80",
+              "h-7 gap-1.5 px-2.5 aria-expanded:bg-muted/80",
               className
             )}
             variant="outline"
@@ -144,7 +144,7 @@ export async function RegistryHealth({ className }: { className?: string }) {
         }
       />
 
-      <PopoverContent className="gap-0 rounded-2xl bg-surface p-0" side="top">
+      <PopoverContent className="gap-0 bg-surface p-0" side="top">
         <PopoverHeader className="px-4 pt-4 pb-3">
           <PopoverTitle>Registry health</PopoverTitle>
           <PopoverDescription className="text-pretty">
@@ -152,7 +152,7 @@ export async function RegistryHealth({ className }: { className?: string }) {
           </PopoverDescription>
         </PopoverHeader>
 
-        <dl className="mx-1 grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 rounded-xl bg-background p-3 tabular-nums ring-1 ring-border">
+        <dl className="mx-1 grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 bg-background p-3 tabular-nums ring-1 ring-border">
           {BREAKDOWN.map(({ key, label, max }) => (
             <div key={key} className="contents">
               <dt className="text-muted-foreground">{label}</dt>

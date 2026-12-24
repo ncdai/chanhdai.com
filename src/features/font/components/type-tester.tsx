@@ -18,17 +18,17 @@ import {
   CommandGroup,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ds/ui/command"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ds/ui/popover"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 import {
   ElasticSlider,
   type ElasticSliderProps,
@@ -240,7 +240,7 @@ function TypePreview({
         {/* A language change resets the sample but keeps the slider values. */}
         <textarea
           key={language}
-          className="block h-112 w-full resize-none content-center rounded-lg border border-foreground/10 bg-transparent px-4 py-6 font-handwritten ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-foreground sm:h-80"
+          className="block h-112 w-full resize-none content-center border border-foreground/10 bg-transparent px-4 py-6 font-handwritten ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-foreground sm:h-80"
           style={{
             fontSize: size,
             lineHeight,
@@ -305,10 +305,10 @@ function ColorPicker({
         <TooltipTrigger
           render={
             <PopoverTrigger
-              className="rounded-lg ring-offset-1 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="border p-1 ring-offset-1 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               aria-label="Color"
             >
-              <ColorSwatch className="size-8 rounded-lg" color={value} />
+              <ColorSwatch className="size-7" color={value} />
             </PopoverTrigger>
           }
         />
@@ -316,9 +316,7 @@ function ColorPicker({
       </Tooltip>
 
       <PopoverContent
-        className="rounded-2xl bg-surface p-0"
-        align="start"
-        alignOffset={-8}
+        className="w-48 p-0"
         initialFocus={commandRef}
         finalFocus={(closeType) => closeType === "keyboard"}
       >
@@ -326,35 +324,34 @@ function ColorPicker({
           ref={commandRef}
           tabIndex={-1}
           className={cn(
-            "p-1 outline-none",
+            "outline-none",
             "**:[[cmdk-group]]:px-1",
             "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
             "[&_[cmdk-item]_svg]:size-5 **:[[cmdk-item]]:p-2"
           )}
         >
-          <div className="rounded-xl bg-background ring-1 ring-border">
-            <CommandList className="scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
-              <CommandGroup heading={`Colors (${COLORS.length})`}>
-                <CommandItem onSelect={() => onValueChange(null)}>
-                  <ColorSwatch className="size-4 rounded-full" color={null} />
-                  Default
-                  {!value && <CheckIcon className="ml-auto" />}
+          <CommandList className="scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
+            <CommandGroup className="mt-1">
+              <CommandItem onSelect={() => onValueChange(null)}>
+                <ColorSwatch className="size-4 rounded-full" color={null} />
+                Default
+                {!value && <CheckIcon className="ml-auto" />}
+              </CommandItem>
+
+              {COLORS.map((item) => (
+                <CommandItem
+                  key={item.name}
+                  onSelect={() => onValueChange(item)}
+                >
+                  <ColorSwatch className="size-4 rounded-full" color={item} />
+                  {item.name}
+                  {value?.name === item.name && (
+                    <CheckIcon className="ml-auto" />
+                  )}
                 </CommandItem>
-                {COLORS.map((item) => (
-                  <CommandItem
-                    key={item.name}
-                    onSelect={() => onValueChange(item)}
-                  >
-                    <ColorSwatch className="size-4 rounded-full" color={item} />
-                    {item.name}
-                    {value?.name === item.name && (
-                      <CheckIcon className="ml-auto" />
-                    )}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </div>
+              ))}
+            </CommandGroup>
+          </CommandList>
         </Command>
       </PopoverContent>
     </Popover>
@@ -394,10 +391,11 @@ const ControlSlider = memo(function ControlSlider(props: ElasticSliderProps) {
   return (
     <ElasticSlider
       className={cn(
+        "[--elastic-slider-radius:0]",
         "[--elastic-slider-height:--spacing(8)]",
-        "[--elastic-slider-bg:var(--color-zinc-50)] dark:[--elastic-slider-bg:var(--color-zinc-900)]",
-        "[--elastic-slider-fill:var(--color-zinc-100)] dark:[--elastic-slider-fill:var(--muted)]",
-        "[--elastic-slider-fill-active:var(--color-zinc-100)] dark:[--elastic-slider-fill-active:var(--muted)]"
+        "[--elastic-slider-bg:var(--color-zinc-100)] dark:[--elastic-slider-bg:var(--color-zinc-900)]",
+        "[--elastic-slider-fill:var(--color-zinc-200)] dark:[--elastic-slider-fill:var(--muted)]",
+        "[--elastic-slider-fill-active:var(--color-zinc-200)] dark:[--elastic-slider-fill-active:var(--muted)]"
       )}
       {...props}
     />
@@ -418,7 +416,7 @@ function SegmentedGroup<Value extends string>({
   return (
     <ToggleGroup
       aria-label={label}
-      className="flex h-8 w-fit items-center rounded-lg bg-zinc-50 p-0.5 text-muted-foreground inset-ring-1 inset-ring-border/64 dark:bg-zinc-900"
+      className="flex w-fit items-center border p-1"
       value={[value]}
       onValueChange={(next) => {
         if (next.length > 0) {
@@ -435,8 +433,8 @@ function SegmentedItem({ className, ...props }: Toggle.Props) {
   return (
     <Toggle
       className={cn(
-        "flex h-full min-w-7 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-[color,background-color] outline-none hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "data-pressed:bg-white data-pressed:text-foreground data-pressed:inset-ring-1 data-pressed:inset-ring-foreground/10 dark:data-pressed:bg-muted dark:data-pressed:inset-ring-foreground/6",
+        "flex h-7 min-w-7 items-center justify-center gap-2 px-3 text-sm font-medium whitespace-nowrap transition-[color,background-color] outline-none hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-pressed:bg-muted data-pressed:text-foreground",
         "focus-visible:inset-ring-1 focus-visible:inset-ring-ring data-pressed:focus-visible:inset-ring-ring",
         className
       )}

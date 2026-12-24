@@ -11,13 +11,13 @@ import { registryConfig } from "@/config/registry"
 import { UTM_PARAMS, X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { CarbonAds } from "@/components/carbon-ads"
+import { Button } from "@/components/ds/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { CarbonAds } from "@/components/carbon-ads"
+} from "@/components/ds/ui/tooltip"
 import { TrustedRegistryIcon } from "@/components/icons"
 import {
   PageHeading,
@@ -207,7 +207,7 @@ export default function Page() {
 
         <div className="screen-line-top flex flex-wrap justify-center gap-2 p-4 before:-top-px">
           <a
-            className="flex h-7 items-center gap-1 rounded-full border border-transparent bg-primary bg-clip-padding pr-2.5 pl-2 text-sm font-medium whitespace-nowrap text-primary-foreground select-none [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0"
+            className="flex h-7 items-center gap-1 border border-transparent bg-primary bg-clip-padding pr-2.5 pl-2 text-sm font-medium whitespace-nowrap text-primary-foreground select-none [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0"
             href={trustedRegistryUrl}
             target="_blank"
             rel="noopener"

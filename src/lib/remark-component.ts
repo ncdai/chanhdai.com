@@ -50,18 +50,6 @@ export function remarkComponent() {
               : component.files[0]?.path
           }
 
-          // Read the source file.
-          const filePath = src
-          let source = fs.readFileSync(
-            /*turbopackIgnore: true*/ filePath,
-            "utf8"
-          )
-
-          // Replace imports.
-          // TODO: Use @swc/core and a visitor to replace this.
-          // For now a simple regex should do.
-          source = fixImport(source)
-
           const title = getNodeAttributeByName(node, "title")
           const showLineNumbers = getNodeAttributeByName(
             node,
@@ -74,8 +62,8 @@ export function remarkComponent() {
               title ? `title="${title.value}"` : "",
               showLineNumbers ? "showLineNumbers" : "",
             ].join(" "),
-            lang: path.extname(filePath).slice(1),
-            value: source,
+            lang: path.extname(src).slice(1),
+            value: readSource(src),
           }
 
           if (parent && typeof index === "number") {
@@ -112,7 +100,10 @@ export function remarkComponent() {
         }
       }
 
-      if (node.name === "ComponentPreview") {
+      if (
+        node.name === "ComponentPreview" ||
+        node.name === "ComponentPreviewIframe"
+      ) {
         const name = getNodeAttributeByName(node, "name")?.value as string
 
         if (!name) {
@@ -120,26 +111,10 @@ export function remarkComponent() {
         }
 
         try {
-          const component = Index[name]
-
-          const src = component.files[0]?.path
-
-          // Read the source file.
-          const filePath = src
-          let source = fs.readFileSync(
-            /*turbopackIgnore: true*/ filePath,
-            "utf8"
-          )
-
-          // Replace imports.
-          // TODO: Use @swc/core and a visitor to replace this.
-          // For now a simple regex should do.
-          source = fixImport(source)
-
           const codeBlock = {
             type: "code",
             lang: "tsx",
-            value: source,
+            value: readSource(Index[name].files[0]?.path),
           }
 
           if (parent && typeof index === "number") {
@@ -151,6 +126,14 @@ export function remarkComponent() {
       }
     })
   }
+}
+
+function readSource(filePath: string) {
+  const source = fs.readFileSync(/*turbopackIgnore: true*/ filePath, "utf8")
+
+  // TODO: Use @swc/core and a visitor to replace this.
+  // For now a simple regex should do.
+  return fixImport(source)
 }
 
 function getNodeAttributeByName(node: UnistNode, name: string) {

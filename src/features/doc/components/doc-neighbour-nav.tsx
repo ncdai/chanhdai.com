@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ds/ui/button"
 import type { Doc } from "@/features/doc/types/document"
 
 export function DocNeighbourNav({

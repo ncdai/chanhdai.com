@@ -1528,7 +1528,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe place-items-center-safe"},
   },
   "theme-switcher-demo": {
     name: "theme-switcher-demo",
@@ -1579,7 +1579,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"p-4"},
   },
   "swipe-actions-minimal-demo": {
     name: "swipe-actions-minimal-demo",
@@ -1596,7 +1596,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"p-4"},
   },
   "wheel-picker-demo": {
     name: "wheel-picker-demo",
@@ -1766,7 +1766,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "testimonials-marquee-demo-02": {
     name: "testimonials-marquee-demo-02",
@@ -1783,7 +1783,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "github-stars-demo": {
     name: "github-stars-demo",
@@ -2072,7 +2072,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "github-contributions-default-theme": {
     name: "github-contributions-default-theme",
@@ -2089,7 +2089,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "github-contributions-winter-theme": {
     name: "github-contributions-winter-theme",
@@ -2106,7 +2106,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "github-contributions-halloween-theme": {
     name: "github-contributions-halloween-theme",
@@ -2123,7 +2123,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "toc-minimap-demo": {
     name: "toc-minimap-demo",
@@ -2157,7 +2157,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":"min-h-svh content-center-safe"},
   },
   "fluid-gradient-text-dialkit": {
     name: "fluid-gradient-text-dialkit",
@@ -2327,7 +2327,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: {"previewClassName":"container mx-auto min-h-svh place-items-center-safe content-center-safe"},
+    meta: {"previewClassName":"container mx-auto min-h-svh place-items-center-safe content-center-safe px-2"},
   },
   "logos-swap-demo": {
     name: "logos-swap-demo",
@@ -2599,7 +2599,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: {"previewClassName":"flex min-h-svh items-center justify-center"},
+    meta: {"previewClassName":"flex min-h-svh items-center justify-center py-4"},
   },
   "wallet-demo": {
     name: "wallet-demo",

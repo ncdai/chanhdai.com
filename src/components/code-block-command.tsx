@@ -43,8 +43,8 @@ export function CodeBlockCommand({
           setPackageManager(value as PackageManager)
         }}
       >
-        <div className="px-3">
-          <TabsList className="h-10 rounded-none bg-transparent p-0 inset-ring-0 dark:bg-transparent [&_svg]:size-4 [&_svg]:text-muted-foreground">
+        <div className="border-b px-4">
+          <TabsList className="h-9 rounded-none bg-transparent p-0 inset-ring-0 dark:bg-transparent [&_svg]:size-4 [&_svg]:text-muted-foreground">
             <IconSwap>
               <IconSwapItem className="mr-2" key={packageManager}>
                 {getIconForPackageManager(packageManager)}
@@ -55,7 +55,7 @@ export function CodeBlockCommand({
               return (
                 <TabsTrigger
                   key={key}
-                  className="h-7 rounded-lg p-0 px-2 font-mono"
+                  className="h-7 rounded-none p-0 px-2 font-mono"
                   value={key}
                 >
                   {key}
@@ -70,7 +70,7 @@ export function CodeBlockCommand({
         {Object.entries(tabs).map(([key, value]) => {
           return (
             <TabsContent key={key} value={key}>
-              <div className="rounded-[9px] border bg-background">
+              <div className="bg-code">
                 <pre className="overflow-x-auto overscroll-x-contain leading-5">
                   <code
                     data-slot="code-block"
@@ -88,7 +88,7 @@ export function CodeBlockCommand({
       </Tabs>
 
       <CopyButton
-        className="absolute top-1.5 right-0.5 z-10 size-7 rounded-md border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4"
+        className="absolute top-1 right-1 z-10 size-7 rounded-none border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4"
         variant="ghost"
         size="icon-xs"
         text={tabs[packageManager] || ""}

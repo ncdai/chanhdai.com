@@ -64,17 +64,9 @@ export function CraftGallery({
               index={index}
               crossfade={isLastTile ? "both" : undefined}
               className={cn(
-                // Each tile rounds only the corners it sits on, since the
-                // morph reads the tile's own radius.
                 "relative overflow-hidden",
-                count === 1
-                  ? "rounded-xl"
-                  : "first:rounded-ss-xl last:rounded-ee-xl",
-                count === 2 && "row-span-2 last:rounded-se-xl",
-                count === 3 && "first:row-span-2",
-                count > 1 && count < 4 && "first:rounded-es-xl",
-                count > 2 && "nth-2:rounded-se-xl",
-                count > 3 && "nth-3:rounded-es-xl"
+                count === 2 && "row-span-2",
+                count === 3 && "first:row-span-2"
               )}
             >
               {({ imageRef }) => (
@@ -82,7 +74,7 @@ export function CraftGallery({
                   <Image
                     ref={imageRef}
                     className={cn(
-                      "rounded-[inherit] bg-muted outline -outline-offset-1 outline-foreground/10 select-none",
+                      "bg-muted outline -outline-offset-1 outline-foreground/10 select-none",
                       count === 1 ? "h-auto w-full" : "size-full object-cover"
                     )}
                     src={image.src}

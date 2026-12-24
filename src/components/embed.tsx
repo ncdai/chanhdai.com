@@ -12,7 +12,7 @@ export function YouTubeEmbed({
   return (
     <div className="relative my-[1.25em]">
       <iframe
-        className="aspect-video w-full rounded-xl"
+        className="aspect-video w-full"
         src={`https://www.youtube.com/embed/${videoId}`}
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -20,7 +20,7 @@ export function YouTubeEmbed({
         allowFullScreen
       />
 
-      <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+      <div className="pointer-events-none absolute inset-0 inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
     </div>
   )
 }
@@ -31,12 +31,9 @@ export function IframeEmbed({
 }: React.ComponentProps<"iframe">) {
   return (
     <div className="relative my-[1.25em]">
-      <iframe
-        className={cn("aspect-video w-full rounded-xl", className)}
-        {...props}
-      />
+      <iframe className={cn("aspect-video w-full", className)} {...props} />
 
-      <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+      <div className="pointer-events-none absolute inset-0 inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
     </div>
   )
 }
@@ -51,10 +48,10 @@ export function FramedImage({
   const image = <img {...props} />
 
   return (
-    <figure className="relative [&_img]:rounded-xl">
+    <figure className="relative">
       {canZoom ? <ImageZoom>{image}</ImageZoom> : image}
 
-      <div className="pointer-events-none absolute inset-0 rounded-xl inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+      <div className="pointer-events-none absolute inset-0 inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
     </figure>
   )
 }

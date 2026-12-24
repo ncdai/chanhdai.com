@@ -36,6 +36,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { trackEvent } from "@/lib/events"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
+import { toast } from "@/components/ui/toast"
 import {
   CommandDialog,
   CommandEmpty,
@@ -44,8 +45,7 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut,
-} from "@/components/ui/command"
-import { toast } from "@/components/ui/toast"
+} from "@/components/ds/ui/command"
 import { trackBookmarkClick } from "@/features/bookmark/lib/analytics"
 import { getBookmarkExternalHref } from "@/features/bookmark/lib/bookmark-link"
 import type { BookmarkPreview } from "@/features/bookmark/types"
@@ -55,9 +55,9 @@ import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 import { ChanhDaiMark, getMarkSVG } from "./chanhdai-mark"
 import { getWordmarkSVG } from "./chanhdai-wordmark"
+import { Button } from "./ds/ui/button"
+import { Kbd, KbdGroup } from "./ds/ui/kbd"
 import { ReactIcon, SearchIcon } from "./icons"
-import { Button } from "./ui/button"
-import { Kbd, KbdGroup } from "./ui/kbd"
 
 type CommandKind =
   | "command"
@@ -470,7 +470,7 @@ export function CommandMenu({
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandMenuInput />
 
-        <div className="rounded-xl bg-background ring-1 ring-border">
+        <div className="bg-background ring-1 ring-border">
           <CommandList className="min-h-80 scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
             <CommandEmpty>No results found.</CommandEmpty>
 
@@ -752,7 +752,7 @@ function CommandMenuFooter({
     <>
       <div className="flex h-10" />
 
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 rounded-b-2xl px-4 text-xs font-medium">
+      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 px-4 text-xs font-medium">
         <ChanhDaiMark className="size-6 text-muted-foreground" />
 
         <div className="flex items-center gap-2 max-sm:hidden">

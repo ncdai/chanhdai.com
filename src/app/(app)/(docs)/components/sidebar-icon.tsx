@@ -12,7 +12,6 @@ export function SidebarIcon(props: React.ComponentPropsWithoutRef<"svg">) {
         y="3"
         width="20"
         height="18"
-        rx="4"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -26,7 +25,6 @@ export function SidebarIcon(props: React.ComponentPropsWithoutRef<"svg">) {
       <rect
         x="5"
         y="6"
-        rx="1"
         height="12"
         fill="currentColor"
         className="w-(--fill-width) transition-[width] duration-300 [--fill-width:6px] in-data-[sidebar-open=false]:[--fill-width:2px]"

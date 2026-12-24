@@ -2,12 +2,12 @@ import { formatCompactNumber, formatNumber } from "@/utils/format"
 import { addQueryParams } from "@/utils/url"
 
 import { UTM_PARAMS } from "@/config/site"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ds/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 
 type GitHubStarsProps = {
   repo: string

@@ -5,14 +5,14 @@ import { copyText } from "@/utils/copy"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { ArrowUpRight, Download, SquareDashed, Type } from "lucide-react"
 
+import { toast } from "@/components/ui/toast"
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu"
-import { toast } from "@/components/ui/toast"
+} from "@/components/ds/ui/context-menu"
 
 import { ChanhDaiMark, getMarkSVG } from "./chanhdai-mark"
 import { getWordmarkSVG } from "./chanhdai-wordmark"

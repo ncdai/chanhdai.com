@@ -24,17 +24,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { Code } from "@/components/ui/typography"
+import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
+import { ComponentSource } from "@/components/component-source"
 import {
   Tabs,
   TabsContent,
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "@/components/ui/tabs"
-import { Code } from "@/components/ui/typography"
-import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
-import { ComponentSource } from "@/components/component-source"
+} from "@/components/ds/ui/tabs"
 import { AutoTypeTable } from "@/features/doc/components/auto-type-table"
+import { ComponentPreviewIframe } from "@/features/doc/components/component-preview-iframe"
 import { DocDependencies } from "@/features/doc/components/doc-dependencies"
 import { DocPullQuote } from "@/features/doc/components/doc-pull-quote"
 import { DocTestimonial } from "@/features/doc/components/doc-testimonial"
@@ -63,6 +64,7 @@ const components: MDXRemoteProps["components"] = {
   ...mdxCodeBlockComponents,
   code: Code,
   ComponentPreview,
+  ComponentPreviewIframe,
   ComponentSource,
   DocDependencies,
   InstallPrompt,
