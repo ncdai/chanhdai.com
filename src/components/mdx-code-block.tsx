@@ -47,7 +47,7 @@ export function CodeBlockFrame({
   return (
     <div
       className={cn(
-        "group/pre rounded-[9px] border bg-code",
+        "group/pre bg-code",
         code && !hasTitle && "[--code-padding-right:6rem]"
       )}
     >
@@ -58,8 +58,7 @@ export function CodeBlockFrame({
           <CopyButton
             data-slot="copy-button"
             className={cn(
-              "absolute top-2 right-2 z-10 size-7 rounded-[5px] border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
-              hasTitle && "top-1.5 right-1.5 rounded-md",
+              "absolute top-1 right-1 z-10 size-7 rounded-none border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
               !hasTitle && "opacity-0 group-hover/pre:opacity-100"
             )}
             variant="ghost"
@@ -72,7 +71,7 @@ export function CodeBlockFrame({
             <div
               aria-hidden
               data-fade-overlay
-              className="top-1.25 right-1.25 opacity-0 transition-opacity group-hover/pre:opacity-100"
+              className="opacity-0 transition-opacity group-hover/pre:opacity-100"
               style={
                 {
                   "--fade-color": "var(--code)",

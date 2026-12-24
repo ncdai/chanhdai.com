@@ -8,7 +8,7 @@ export function GridItem({
   return (
     <div
       className={cn(
-        "flex items-center justify-center rounded-lg border border-line bg-background p-4 transition-[border-color] hover:border-border",
+        "flex items-center justify-center border border-line bg-background p-4 transition-[border-color] hover:border-border",
         className
       )}
       {...props}

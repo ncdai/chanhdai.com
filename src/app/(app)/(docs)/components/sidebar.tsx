@@ -13,13 +13,13 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { cn } from "@/lib/utils"
 import { useSidebarOpen } from "@/hooks/use-sidebar-open"
-import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
+import { Button } from "@/components/ds/ui/button"
+import { Kbd } from "@/components/ds/ui/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 
 import { SidebarIcon } from "./sidebar-icon"
 
@@ -32,7 +32,6 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "[--sidebar-width:--spacing(60)]",
-        "[--sidebar-radius:var(--radius-xl)]",
         "[--sidebar-top:calc(var(--header-height)+(--spacing(12))+(--spacing(0.75)))]",
         "sticky top-(--sidebar-top) isolate flex flex-col max-xl:hidden"
       )}
@@ -43,8 +42,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
             <Button
               className={cn(
                 "[--trigger-inset:--spacing(1.5)]",
-                "[--trigger-radius:calc(var(--sidebar-radius)-var(--trigger-inset)+1px)]",
-                "absolute top-(--trigger-inset) left-(--trigger-inset) z-10 size-7 rounded-(--trigger-radius) border-none",
+                "absolute top-(--trigger-inset) left-(--trigger-inset) z-10 size-7 border-none",
                 "in-data-[sidebar-open=false]:inset-ring-1 in-data-[sidebar-open=false]:inset-ring-border"
               )}
               variant="ghost"
@@ -70,7 +68,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
       */}
       <div
         className={cn(
-          "relative flex flex-col rounded-(--sidebar-radius) border bg-background",
+          "relative flex flex-col border bg-background",
           "h-[calc(100svh-var(--sidebar-top)-(--spacing(4)))] w-(--sidebar-width)",
           "translate-x-0 in-data-[sidebar-open=false]:-translate-x-[calc(var(--sidebar-width)-1px)]",
           "transition-[translate] duration-350 ease-[cubic-bezier(0.24,0.88,0.28,0.92)]"
@@ -98,7 +96,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
           onClick={toggleSidebar}
           className={cn(
             "absolute inset-y-10 -right-3 w-4 cursor-pointer",
-            "after:absolute after:inset-y-0 after:right-1 after:w-1 after:rounded-sm",
+            "after:absolute after:inset-y-0 after:right-1 after:w-1",
             "after:transition-[background-color] after:ease-out hover:after:bg-foreground/20"
           )}
         />

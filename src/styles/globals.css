@@ -218,7 +218,7 @@
 @utility prose-ncdai {
   @apply prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-pretty md:prose-headings:text-balance prose-h2:text-xl prose-h3:text-lg;
   @apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline;
-  @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px];
+  @apply prose-code:rounded-xs prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px];
   @apply prose-strong:font-medium;
   @apply prose-hr:border-line;
   @apply prose-blockquote:border-l prose-blockquote:border-line prose-blockquote:font-normal prose-blockquote:text-muted-foreground prose-blockquote:not-italic prose-blockquote:[&_p:first-of-type]:before:content-none prose-blockquote:[&_p:last-of-type]:after:content-none;
@@ -226,7 +226,7 @@
 }
 
 @utility code-inline {
-  @apply rounded-md border bg-muted/50 px-1 py-px font-mono text-sm font-normal whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap retina:border-[0.5px];
+  @apply rounded-xs border bg-muted/50 px-1 py-px font-mono text-sm font-normal whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap retina:border-[0.5px];
 }
 
 @utility prose-no-margin {
@@ -588,9 +588,7 @@
 
 @layer components {
   [data-rehype-pretty-code-figure] {
-    @apply relative my-[1.25em] rounded-xl bg-surface p-1 text-surface-foreground inset-ring-1 inset-ring-border/64;
-    @apply has-data-rehype-pretty-code-title:pt-0;
-    @apply has-data-[slot=code-block-command]:pt-0;
+    @apply relative my-[1.25em] border text-surface-foreground;
 
     pre {
       @apply no-scrollbar overflow-x-auto overscroll-x-contain py-4 outline-none;
@@ -610,7 +608,7 @@
   }
 
   [data-rehype-pretty-code-title] {
-    @apply flex items-center gap-3 py-2.5 pr-8.5 pl-3 font-mono text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground;
+    @apply flex items-center gap-3 border-b py-2 pr-8.5 pl-4 font-mono text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground;
   }
 
   [data-line-numbers] {
@@ -636,7 +634,7 @@
   }
 
   [data-fade-overlay] {
-    @apply pointer-events-none absolute top-0 right-0 z-1 rounded-tr-lg;
+    @apply pointer-events-none absolute top-0 right-0 z-1;
 
     --fade-linear-gradient: linear-gradient(
       to right,

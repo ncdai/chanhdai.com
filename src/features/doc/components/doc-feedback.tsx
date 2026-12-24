@@ -15,10 +15,10 @@ import { useAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 
 import { trackEvent } from "@/lib/events"
-import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
 import { Callout } from "@/components/callout"
+import { Button } from "@/components/ds/ui/button"
 import { StatusButton } from "@/registry/components/status-button"
 import { sendDocFeedback } from "@/features/doc/actions/send-doc-feedback"
 import {
@@ -122,10 +122,6 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
 
   return (
     <>
-      <div className="screen-dashed-line-top before:opacity-80">
-        <div className="screen-line-top h-px overflow-x-clip" />
-      </div>
-
       <section className="flex flex-col gap-2 p-4" aria-labelledby={headingId}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <h2 id={headingId} className="text-sm font-medium">
@@ -202,7 +198,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
                     ref={textareaRef}
                     id={messageId}
                     name="message"
-                    className="resize-none rounded-xl px-4 pt-3"
+                    className="resize-none rounded-none px-4 pt-3"
                     placeholder={NOTE_PROMPT[vote]}
                     maxLength={DOC_FEEDBACK_MESSAGE_MAX_LENGTH}
                     disabled={isSending || noteSent}
@@ -225,7 +221,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
                 </Field>
 
                 <StatusButton
-                  className="self-start px-4"
+                  className="self-start rounded-none px-4"
                   type="submit"
                   size="sm"
                   status={isSending ? "loading" : noteSent ? "success" : "idle"}

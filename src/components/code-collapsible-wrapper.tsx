@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { Button } from "@/components/ds/ui/button"
 
 export function CodeCollapsibleWrapper({
   className,

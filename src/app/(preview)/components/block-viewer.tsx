@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { getRegistryItemNamespace, getRegistryItemUrl } from "@/utils/registry"
+import { getRegistryItemNamespace } from "@/utils/registry"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
@@ -26,25 +26,11 @@ import type {
 } from "@/lib/registry"
 import { cn } from "@/lib/utils"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
-import { Button } from "@/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
 import {
   ResizableHandle,
   ResizablePanel,
@@ -62,19 +48,33 @@ import {
   SidebarMenuSub,
   SidebarProvider,
 } from "@/components/ui/sidebar"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Button } from "@/components/ds/ui/button"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ds/ui/command"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ds/ui/popover"
 import {
   Tabs,
   TabsContent,
   TabsIndicator,
   TabsList,
   TabsTrigger,
-} from "@/components/ui/tabs"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+} from "@/components/ds/ui/tabs"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 import {
   DesktopIcon,
   FolderIcon,
@@ -86,7 +86,6 @@ import {
   TabletIcon,
   TerminalIcon,
 } from "@/components/icons"
-import { OpenInV0Button } from "@/components/v0-open-button"
 import { CopyButton, CopyStateIcon } from "@/registry/components/copy-button"
 import { sendToIframe } from "@/app/(preview)/hooks/use-iframe-sync"
 import type { PreviewSearchParams } from "@/app/(preview)/lib/search-params"
@@ -228,14 +227,10 @@ function BlockViewerToolbar() {
   const { state, copy } = useCopyToClipboard()
 
   return (
-    <div className="flex w-full items-center gap-2 px-2 max-lg:hidden">
+    <div className="flex w-full items-center gap-2 pr-2 max-lg:hidden">
       <TabsList>
-        <TabsTrigger className="px-3" value="preview">
-          Preview
-        </TabsTrigger>
-        <TabsTrigger className="px-3" value="code">
-          Code
-        </TabsTrigger>
+        <TabsTrigger value="preview">Preview</TabsTrigger>
+        <TabsTrigger value="code">Code</TabsTrigger>
         <TabsIndicator />
       </TabsList>
 
@@ -254,9 +249,10 @@ function BlockViewerToolbar() {
       <div className="ml-auto flex items-center gap-2">
         <ThemePicker />
 
-        <div className="flex h-8 items-center gap-0.75 rounded-lg border p-0.75">
+        <div className="flex items-center gap-1 border p-1">
           <ToggleGroup
-            className="gap-0.75 *:data-[slot=toggle-group-item]:h-6 *:data-[slot=toggle-group-item]:min-w-6 *:data-[slot=toggle-group-item]:rounded-sm! *:data-[slot=toggle-group-item]:px-0"
+            className="*:h-7 *:min-w-7 *:rounded-none *:px-0 max-lg:hidden"
+            spacing={1}
             defaultValue={["100%"]}
             onValueChange={([value]) => {
               setView("preview")
@@ -286,7 +282,7 @@ function BlockViewerToolbar() {
           />
 
           <Button
-            className="rounded-sm border-none dark:hover:bg-muted"
+            className="size-7 border-none dark:hover:bg-muted"
             variant="ghost"
             size="icon-xs"
             nativeButton={false}
@@ -316,7 +312,7 @@ function BlockViewerToolbar() {
           />
 
           <Button
-            className="rounded-sm border-none dark:hover:bg-muted"
+            className="size-7 border-none dark:hover:bg-muted"
             variant="ghost"
             size="icon-xs"
             aria-label="Refresh Preview"
@@ -333,13 +329,8 @@ function BlockViewerToolbar() {
           </Button>
         </div>
 
-        <Separator
-          orientation="vertical"
-          className="mx-2 data-vertical:h-4 data-vertical:self-center"
-        />
-
         <Button
-          className="w-fit gap-1.5 px-2 font-mono text-[0.8125rem] font-normal shadow-none active:scale-none [&_svg]:text-muted-foreground"
+          className="h-9.5 w-fit gap-1.5 px-2 font-mono text-[0.8125rem] font-normal shadow-none active:scale-none [&_svg]:text-muted-foreground"
           variant="outline"
           size="sm"
           onClick={() => {
@@ -361,13 +352,6 @@ function BlockViewerToolbar() {
             {getRegistryItemNamespace(item.name)}
           </span>
         </Button>
-
-        <Separator
-          orientation="vertical"
-          className="ml-2 data-vertical:h-4 data-vertical:self-center"
-        />
-
-        <OpenInV0Button url={getRegistryItemUrl(item.name)} />
       </div>
     </div>
   )
@@ -383,12 +367,12 @@ function BlockViewerView() {
       keepMounted
     >
       <div className="relative w-full">
-        <div className="absolute inset-0 right-2 rounded-xl bg-black/0.75 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 dark:bg-white/0.75 dark:[--pattern-foreground:var(--color-white)]/5" />
+        <div className="absolute inset-0 right-2 bg-black/0.75 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 dark:bg-white/0.75 dark:[--pattern-foreground:var(--color-white)]/5" />
 
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel
             panelRef={resizablePanelRef}
-            className="relative overflow-hidden rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:inset-ring-1 after:inset-ring-foreground/10"
+            className="relative overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:inset-ring-1 after:inset-ring-foreground/10"
             minSize="30%"
             defaultSize="100%"
           >
@@ -398,7 +382,7 @@ function BlockViewerView() {
           <ResizableHandle
             className={cn(
               "relative w-2 -translate-x-4 bg-transparent p-0 focus-visible:ring-0 focus-visible:ring-offset-0",
-              "after:absolute after:top-1/2 after:left-0.5 after:h-12 after:w-1.5 after:translate-x-0 after:-translate-y-1/2 after:rounded-full after:bg-foreground/10 after:transition-all",
+              "after:absolute after:top-1/2 after:left-0.5 after:h-12 after:w-1.5 after:translate-x-0 after:-translate-y-1/2 after:bg-foreground/10 after:transition-all",
               "data-[separator=active]:after:scale-y-125 data-[separator=active]:after:bg-foreground/30 data-[separator=hover]:after:bg-foreground/20"
             )}
             disableDoubleClick
@@ -491,7 +475,7 @@ function BlockViewerCode() {
         <figcaption
           data-rehype-pretty-code-title
           data-language={language}
-          className="h-10 shrink-0"
+          className="shrink-0"
         >
           {getIconForLanguageExtension(language)}
           <span className="truncate">{file.target}</span>
@@ -500,7 +484,7 @@ function BlockViewerCode() {
 
         <div
           key={file?.path}
-          className="h-full overflow-hidden rounded-[9px] border bg-code [&_pre]:no-scrollbar [&_pre]:h-full [&_pre]:scroll-fade [&_pre]:overflow-y-auto"
+          className="h-full overflow-hidden bg-code [&_pre]:no-scrollbar [&_pre]:h-full [&_pre]:scroll-fade [&_pre]:overflow-y-auto"
           dangerouslySetInnerHTML={{ __html: file?.highlightedContent ?? "" }}
         />
       </figure>
@@ -516,16 +500,13 @@ function BlockViewerFileTree() {
   }
 
   return (
-    <SidebarProvider className="flex min-h-full flex-col [--sidebar:var(--surface)] dark:[--sidebar-accent:var(--muted)]/50">
-      <Sidebar
-        collapsible="none"
-        className="w-full flex-1 rounded-xl p-1 pt-0 inset-ring-1 inset-ring-border/64"
-      >
-        <SidebarGroupLabel className="h-10 rounded-none px-4 text-sm">
+    <SidebarProvider className="flex min-h-full flex-col [--sidebar:var(--background)] dark:[--sidebar-accent:var(--muted)]/50">
+      <Sidebar collapsible="none" className="w-full flex-1 border">
+        <SidebarGroupLabel className="h-9 rounded-none px-4 text-sm">
           Files
         </SidebarGroupLabel>
 
-        <SidebarGroup className="flex-1 rounded-[9px] border bg-background px-0">
+        <SidebarGroup className="flex-1 border-t px-0">
           <SidebarGroupContent>
             <SidebarMenu className="translate-x-0 gap-px">
               {tree.map((file, index) => (
@@ -622,7 +603,7 @@ function BlockCopyCodeButton() {
 
   return (
     <CopyButton
-      className="absolute top-1.5 right-1.5 size-7 rounded-md border-none text-muted-foreground [&_svg]:text-inherit [&_svg:not([class*='size-'])]:size-4"
+      className="absolute top-1 right-1 size-7 rounded-none border-none text-muted-foreground [&_svg]:text-inherit [&_svg:not([class*='size-'])]:size-4"
       variant="ghost"
       size="icon-xs"
       text={content}
@@ -659,7 +640,7 @@ function BlockViewerMobile() {
 
       <div className="screen-line-top h-px" />
 
-      <div className="relative overflow-hidden rounded-xl border">
+      <div className="relative overflow-hidden border">
         <BlockViewerIframe />
       </div>
     </div>
@@ -695,7 +676,7 @@ function ThemePicker() {
             <PopoverTrigger
               render={
                 <Button
-                  className="bg-transparent px-1.75 shadow-none active:scale-100 dark:border-border dark:bg-transparent dark:aria-expanded:bg-input/50"
+                  className="h-9.5 bg-transparent px-2 shadow-none active:scale-100 dark:border-border dark:bg-transparent dark:aria-expanded:bg-input/50"
                   variant="outline"
                   size="sm"
                   aria-label="Theme"
@@ -711,11 +692,7 @@ function ThemePicker() {
         </TooltipContent>
       </Tooltip>
 
-      <PopoverContent
-        className="rounded-2xl bg-surface p-0"
-        align="start"
-        alignOffset={-8}
-      >
+      <PopoverContent className="bg-surface p-0" align="start" alignOffset={-8}>
         <Command
           className={cn(
             "px-1 pb-1",
@@ -727,7 +704,7 @@ function ThemePicker() {
         >
           <CommandInput placeholder="Search theme…" />
 
-          <div className="rounded-xl bg-background ring-1 ring-border">
+          <div className="bg-background ring-1 ring-border">
             <CommandList className="min-h-80 scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
               <CommandEmpty>No results found.</CommandEmpty>
 

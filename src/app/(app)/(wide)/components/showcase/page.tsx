@@ -5,12 +5,12 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ds/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 import {
   PageHeading,
   PageHeadingTagline,

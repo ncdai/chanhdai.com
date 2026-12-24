@@ -14,7 +14,7 @@ export function Callout({
     <Alert
       role="note"
       className={cn(
-        "not-prose rounded-xl border-none bg-surface text-surface-foreground inset-ring-1 inset-ring-border/64",
+        "not-prose rounded-none border-none bg-surface text-surface-foreground inset-ring-1 inset-ring-border/64",
         className
       )}
       {...props}

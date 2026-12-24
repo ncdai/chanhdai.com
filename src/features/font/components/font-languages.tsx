@@ -1,11 +1,11 @@
 import { ChevronDownIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { Button } from "@/components/ds/ui/button"
 
 import { FONT_LANGUAGES } from "../data"
 

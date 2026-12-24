@@ -83,7 +83,7 @@ export function CraftVideo({
       1px always covers at least one source row. */}
       <video
         ref={videoRef}
-        className="-mt-px h-auto w-full rounded-[inherit] bg-muted bg-cover"
+        className="-mt-px h-auto w-full bg-muted bg-cover"
         style={{
           aspectRatio: `${width} / ${height}`,
           // Safari hides the poster once play() is called and shows the

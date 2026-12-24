@@ -10,12 +10,12 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ds/ui/tooltip"
 
 // import { MoonIcon } from "./animated-icons/moon-icon"
 // import { SunMediumIcon } from "./animated-icons/sun-medium-icon"
-import { Button } from "./ui/button"
-import { Kbd } from "./ui/kbd"
+import { Button } from "./ds/ui/button"
+import { Kbd } from "./ds/ui/kbd"
 
 export function ThemeToggle() {
   const { resolvedTheme, systemTheme, setTheme } = useTheme()

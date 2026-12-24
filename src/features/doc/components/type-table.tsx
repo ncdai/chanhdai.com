@@ -64,7 +64,7 @@ export function TypeTable({
     <div
       id={id}
       className={cn(
-        "@container my-[1.25em] flex flex-col gap-px overflow-hidden rounded-xl bg-surface p-1 text-sm inset-ring-1 inset-ring-border/64",
+        "@container my-[1.25em] flex flex-col gap-px overflow-hidden bg-surface p-1 text-sm",
         className
       )}
       {...props}
@@ -106,9 +106,9 @@ function Item({
   return (
     <Collapsible
       id={id}
-      className="group/type-item rounded-lg inset-ring-border data-open:bg-background data-open:inset-ring-1 data-open:not-last:mb-0.75"
+      className="group/type-item inset-ring-border data-open:bg-background data-open:inset-ring-1 data-open:not-last:mb-0.75"
     >
-      <CollapsibleTrigger className="not-prose relative flex w-full flex-row items-center rounded-lg px-3 py-2 text-start text-sm inset-ring-border outline-none group-data-open/type-item:rounded-b-none group-data-open/type-item:inset-ring-1 hover:bg-accent focus-visible:inset-ring-1 focus-visible:inset-ring-ring/50 dark:hover:bg-[color-mix(in_oklab,var(--accent)_60%,var(--surface))] [&_svg]:size-4">
+      <CollapsibleTrigger className="not-prose relative flex w-full flex-row items-center px-3 py-2 text-start text-sm inset-ring-border outline-none group-data-open/type-item:inset-ring-1 hover:bg-accent focus-visible:inset-ring-1 focus-visible:inset-ring-ring/50 dark:hover:bg-[color-mix(in_oklab,var(--accent)_60%,var(--surface))] [&_svg]:size-4">
         <code
           className={cn(
             "[--shiki-dark:#FFF] [--shiki-light:#6F42C1]",

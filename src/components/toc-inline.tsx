@@ -31,7 +31,7 @@ export function TOCInline({
   return (
     <Collapsible
       className={cn(
-        "not-prose group/inline-toc rounded-xl bg-surface font-sans inset-ring-1 inset-ring-border/64",
+        "not-prose group/inline-toc bg-surface font-sans inset-ring-1 inset-ring-border/64",
         className
       )}
       onOpenChange={(open, eventDetails) => {
@@ -40,7 +40,7 @@ export function TOCInline({
       }}
       {...props}
     >
-      <CollapsibleTrigger className="inline-flex w-full items-center gap-2 rounded-xl py-2.5 pr-2 pl-4 text-sm font-medium outline-none group-data-open/inline-toc:rounded-b-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 [&_svg]:size-4">
+      <CollapsibleTrigger className="inline-flex w-full items-center gap-2 py-2.5 pr-2 pl-4 text-sm font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 [&_svg]:size-4">
         <HugeiconsIcon icon={TextAlignLeftIcon} strokeWidth={1.75} />
         {children ?? "On this page"}
         <div className="ml-auto shrink-0 text-muted-foreground">

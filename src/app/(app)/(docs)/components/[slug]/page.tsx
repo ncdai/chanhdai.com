@@ -9,15 +9,15 @@ import { JSON_LD_ID } from "@/config/json-ld"
 import { LICENSE, SOURCE_CODE_GITHUB_URL, X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
+import { Prose } from "@/components/ui/typography"
+import { CarbonAds } from "@/components/carbon-ads"
+import { Button } from "@/components/ds/ui/button"
+import { Kbd } from "@/components/ds/ui/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { Prose } from "@/components/ui/typography"
-import { CarbonAds } from "@/components/carbon-ads"
+} from "@/components/ds/ui/tooltip"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"

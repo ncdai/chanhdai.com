@@ -18,10 +18,6 @@ const HAS_NON_RAIL_SPONSORS = PAID_SPONSORS.some(
 export function DocSponsors() {
   return (
     <div className={cn(!HAS_NON_RAIL_SPONSORS && "xl:hidden")}>
-      <div className="screen-dashed-line-top before:opacity-80">
-        <div className="screen-line-top h-px overflow-x-clip" />
-      </div>
-
       <div className="p-4">
         <DocSponsorGrid aria-labelledby="doc-sponsors-heading">
           <DocSponsorGridHeading id="doc-sponsors-heading" />
