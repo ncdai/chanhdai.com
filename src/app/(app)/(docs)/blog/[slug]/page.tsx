@@ -1,8 +1,6 @@
-import type { Metadata, Route } from "next"
-import Link from "next/link"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTableOfContents } from "fumadocs-core/content/toc"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { BlogPosting as PageSchema, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
@@ -11,17 +9,9 @@ import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Prose } from "@/components/ui/typography"
 import { CarbonAds } from "@/components/carbon-ads"
-import { Button } from "@/components/ds/ui/button"
-import { Kbd } from "@/components/ds/ui/kbd"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ds/ui/tooltip"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"
-import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import {
   DocContainer,
   DocContentCol,
@@ -32,6 +22,7 @@ import {
 import { LLMCopyButtonWithViewOptions } from "@/features/doc/components/doc-page-actions"
 import { DocPageRoot } from "@/features/doc/components/doc-page-root"
 import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
+import { DocToolbar } from "@/features/doc/components/doc-toolbar"
 import {
   findNeighbour,
   getBlogPosts,
@@ -154,102 +145,20 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         ])}
       />
 
-      <DocKeyboardShortcuts
-        previous={previous ? (`/blog/${previous.slug}` as Route) : null}
-        next={next ? (`/blog/${next.slug}` as Route) : null}
-      />
-
       <DocPageRoot>
         <DocContainer>
           <div className="screen-line-bottom h-px" />
 
-          <div className="flex items-center justify-between p-2 pl-4">
-            <Button
-              className="h-7 gap-2 border-none px-0 tracking-wider text-muted-foreground hover:text-foreground hover:no-underline"
-              variant="link"
-              size="sm"
-              nativeButton={false}
-              render={
-                <Link href="/blog">
-                  <ArrowLeftIcon strokeWidth={1.75} />
-                  Blog
-                </Link>
-              }
+          <DocToolbar section="blog" previous={previous} next={next}>
+            <LLMCopyButtonWithViewOptions
+              markdownUrl={`/blog/${doc.slug}.md`}
             />
 
-            <div className="flex items-center gap-2">
-              <LLMCopyButtonWithViewOptions
-                markdownUrl={`/blog/${doc.slug}.md`}
-              />
-
-              <DocShareMenu
-                title={doc.metadata.title}
-                url={`/blog/${doc.slug}`}
-              />
-
-              {previous && (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        className="size-7 border-none"
-                        variant="secondary"
-                        size="icon-sm"
-                        nativeButton={false}
-                        render={
-                          <Link
-                            href={`/blog/${previous.slug}`}
-                            aria-label="Previous post"
-                          >
-                            <ArrowLeftIcon strokeWidth={1.75} />
-                          </Link>
-                        }
-                      />
-                    }
-                  />
-                  <TooltipContent className="pr-2 pl-3">
-                    <div className="flex items-center gap-3">
-                      Previous post
-                      <Kbd>
-                        <ArrowLeftIcon />
-                      </Kbd>
-                    </div>
-                  </TooltipContent>
-                </Tooltip>
-              )}
-
-              {next && (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        className="size-7 border-none"
-                        variant="secondary"
-                        size="icon-sm"
-                        nativeButton={false}
-                        render={
-                          <Link
-                            href={`/blog/${next.slug}`}
-                            aria-label="Next post"
-                          >
-                            <ArrowRightIcon strokeWidth={1.75} />
-                          </Link>
-                        }
-                      />
-                    }
-                  />
-                  <TooltipContent className="pr-2 pl-3">
-                    <div className="flex items-center gap-3">
-                      Next post
-                      <Kbd>
-                        <ArrowRightIcon />
-                      </Kbd>
-                    </div>
-                  </TooltipContent>
-                </Tooltip>
-              )}
-            </div>
-          </div>
+            <DocShareMenu
+              title={doc.metadata.title}
+              url={`/blog/${doc.slug}`}
+            />
+          </DocToolbar>
 
           <div className="screen-line-top screen-line-bottom py-px">
             <div className="h-4" />

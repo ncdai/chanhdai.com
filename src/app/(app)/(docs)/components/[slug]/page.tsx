@@ -1,8 +1,6 @@
-import type { Metadata, Route } from "next"
-import Link from "next/link"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTableOfContents } from "fumadocs-core/content/toc"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { SoftwareSourceCode, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
@@ -11,18 +9,10 @@ import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Prose } from "@/components/ui/typography"
 import { CarbonAds } from "@/components/carbon-ads"
-import { Button } from "@/components/ds/ui/button"
-import { Kbd } from "@/components/ds/ui/kbd"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ds/ui/tooltip"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"
 import { DocFeedback } from "@/features/doc/components/doc-feedback"
-import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import {
   DocContentCol,
   DocRightCol,
@@ -33,6 +23,7 @@ import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
 import { DocSponsorCallout } from "@/features/doc/components/doc-sponsor-callout"
 import { DocSponsors } from "@/features/doc/components/doc-sponsors"
 import { DocSponsorsRail } from "@/features/doc/components/doc-sponsors-rail"
+import { DocToolbar } from "@/features/doc/components/doc-toolbar"
 import {
   findNeighbour,
   getComponentDocs,
@@ -175,103 +166,21 @@ export default async function Page({
           ])}
         />
 
-        <DocKeyboardShortcuts
-          previous={previous ? (`/components/${previous.slug}` as Route) : null}
-          next={next ? (`/components/${next.slug}` as Route) : null}
-        />
-
         <div className="screen-dashed-line-bottom after:opacity-80">
           <div className="screen-line-bottom h-px overflow-x-clip" />
         </div>
 
-        <div className="flex items-center justify-between p-2 pl-4">
-          <Button
-            className="h-7 gap-2 border-none px-0 tracking-wider text-muted-foreground hover:text-foreground hover:no-underline"
-            variant="link"
-            size="sm"
-            nativeButton={false}
-            render={
-              <Link href="/components">
-                <ArrowLeftIcon />
-                Components
-              </Link>
-            }
+        <DocToolbar section="components" previous={previous} next={next}>
+          <LLMCopyButtonWithViewOptions
+            markdownUrl={`/components/${doc.slug}.md`}
+            isComponent
           />
 
-          <div className="flex items-center gap-2">
-            <LLMCopyButtonWithViewOptions
-              markdownUrl={`/components/${doc.slug}.md`}
-              isComponent
-            />
-
-            <DocShareMenu
-              title={doc.metadata.title}
-              url={`/components/${doc.slug}`}
-            />
-
-            {previous && (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      className="size-7 border-none"
-                      variant="secondary"
-                      size="icon-sm"
-                      nativeButton={false}
-                      render={
-                        <Link
-                          href={`/components/${previous.slug}`}
-                          aria-label="Previous Component"
-                        >
-                          <ArrowLeftIcon strokeWidth={1.75} />
-                        </Link>
-                      }
-                    />
-                  }
-                />
-                <TooltipContent className="pr-2 pl-3">
-                  <div className="flex items-center gap-3">
-                    Previous component
-                    <Kbd>
-                      <ArrowLeftIcon />
-                    </Kbd>
-                  </div>
-                </TooltipContent>
-              </Tooltip>
-            )}
-
-            {next && (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      className="size-7 border-none"
-                      variant="secondary"
-                      size="icon-sm"
-                      nativeButton={false}
-                      render={
-                        <Link
-                          href={`/components/${next.slug}`}
-                          aria-label="Next component"
-                        >
-                          <ArrowRightIcon strokeWidth={1.75} />
-                        </Link>
-                      }
-                    />
-                  }
-                />
-                <TooltipContent className="pr-2 pl-3">
-                  <div className="flex items-center gap-3">
-                    Next component
-                    <Kbd>
-                      <ArrowRightIcon />
-                    </Kbd>
-                  </div>
-                </TooltipContent>
-              </Tooltip>
-            )}
-          </div>
-        </div>
+          <DocShareMenu
+            title={doc.metadata.title}
+            url={`/components/${doc.slug}`}
+          />
+        </DocToolbar>
 
         <div className="screen-dashed-line-top screen-dashed-line-bottom before:opacity-80 after:opacity-80">
           <div className="screen-line-top screen-line-bottom overflow-x-clip py-px">

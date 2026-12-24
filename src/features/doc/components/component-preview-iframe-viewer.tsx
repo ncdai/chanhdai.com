@@ -31,7 +31,7 @@ const MOBILE_WIDTH = "390px"
 const FULL_WIDTH = "100%"
 
 /** Slimmed-down fork of the block viewer, for a single demo in a doc. */
-export function ComponentViewer({
+export function ComponentPreviewIframeViewer({
   name,
   code,
 }: {
@@ -113,7 +113,7 @@ export function ComponentViewer({
         <div className="aspect-3/4 min-h-0 lg:aspect-16/10">
           <TabsContent className="relative h-full" value="preview" keepMounted>
             <div className="relative h-full after:pointer-events-none after:absolute after:inset-0 after:inset-ring-1 after:inset-ring-foreground/10 lg:hidden">
-              <ComponentViewerIframe key={iframeKey} name={name} />
+              <PreviewIframe key={iframeKey} name={name} />
             </div>
 
             {/* The panel group sets its own inline display, so a wrapper hides it. */}
@@ -132,7 +132,7 @@ export function ComponentViewer({
                   defaultSize={FULL_WIDTH}
                   onResize={(size) => setPreset(getPreset(size))}
                 >
-                  <ComponentViewerIframe key={iframeKey} name={name} />
+                  <PreviewIframe key={iframeKey} name={name} />
                 </ResizablePanel>
 
                 <ResizableHandle
@@ -184,7 +184,7 @@ function ToolbarSeparator({ className }: { className?: string }) {
   )
 }
 
-function ComponentViewerIframe({ name }: { name: string }) {
+function PreviewIframe({ name }: { name: string }) {
   return (
     <iframe
       className="size-full bg-background"
