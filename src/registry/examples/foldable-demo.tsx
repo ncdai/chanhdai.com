@@ -94,7 +94,7 @@ function CardInside() {
       <img
         className="size-16 rounded-full border object-cover"
         src={PROFILE.avatar}
-        alt=""
+        alt={PROFILE.displayName}
         draggable={false}
       />
 

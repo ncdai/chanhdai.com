@@ -76,50 +76,26 @@ npm install motion cn
 import {
   PaymentCard,
   PaymentCardBack,
-  PaymentCardBrand,
-  PaymentCardChip,
-  PaymentCardContactless,
   PaymentCardCvv,
   PaymentCardExpiry,
   PaymentCardFront,
-  PaymentCardGlare,
-  PaymentCardIssuer,
-  PaymentCardMagstripe,
   PaymentCardName,
   PaymentCardNumber,
-  PaymentCardSignature,
-  PaymentCardTilt,
 } from "@/components/payment-card"
 ```
 
 ```tsx
-<PaymentCardTilt>
-  <PaymentCard flipped={flipped}>
-    <PaymentCardFront className="bg-primary text-primary-foreground">
-      <PaymentCardIssuer>Acme Bank</PaymentCardIssuer>
-      <PaymentCardChip />
-      <PaymentCardContactless />
-      <PaymentCardNumber value="4242 4242 4242 4242" />
-      <PaymentCardExpiry>12/30</PaymentCardExpiry>
-      <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
-      <PaymentCardBrand brand="visa" />
-      <PaymentCardGlare />
-    </PaymentCardFront>
-
-    <PaymentCardBack className="bg-primary text-primary-foreground">
-      <PaymentCardMagstripe />
-      <PaymentCardSignature />
-      <PaymentCardCvv>123</PaymentCardCvv>
-      <PaymentCardBrand brand="visa" />
-      <PaymentCardGlare />
-    </PaymentCardBack>
-  </PaymentCard>
-</PaymentCardTilt>
+<PaymentCard flipped={flipped}>
+  <PaymentCardFront>
+    <PaymentCardNumber value="4242 4242 4242 4242" />
+    <PaymentCardExpiry>12/30</PaymentCardExpiry>
+    <PaymentCardName>NGUYEN CHANH DAI</PaymentCardName>
+  </PaymentCardFront>
+  <PaymentCardBack>
+    <PaymentCardCvv>123</PaymentCardCvv>
+  </PaymentCardBack>
+</PaymentCard>
 ```
-
-Move or resize any part with `className`. Parts take the face's text color.
-
-`PaymentCardTilt` and `PaymentCardGlare` are optional, but the glare needs the tilt.
 
 ## Composition
 

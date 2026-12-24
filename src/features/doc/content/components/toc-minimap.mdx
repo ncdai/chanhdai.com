@@ -76,8 +76,15 @@ import { TOCMinimap } from "@/components/toc-minimap"
 ```
 
 ```tsx
-<TOCMinimap items={toc} />
+<TOCMinimap
+  items={[
+    { title: "API reference", url: "#api-reference", depth: 2 },
+    { title: "TOCItemType", url: "#tocitemtype", depth: 3 },
+  ]}
+/>
 ```
+
+Match each `url` to a heading’s ID and `depth` to its level.
 
 ## API reference
 

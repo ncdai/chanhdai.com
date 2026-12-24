@@ -16,7 +16,7 @@ import {
 
 export default function AppleAccordionDemo() {
   const [value, setValue] = useState<string | null>(null)
-  const image = ITEMS.find((item) => item.value === value)?.image ?? COVER
+  const current = ITEMS.find((item) => item.value === value) ?? COVER
 
   return (
     <AppleAccordionRoot
@@ -24,13 +24,13 @@ export default function AppleAccordionDemo() {
       onValueChange={setValue}
       className="mx-auto h-176 max-w-6xl overflow-hidden rounded-4xl bg-background"
     >
-      {[COVER, ...ITEMS.map((item) => item.image)].map((src) => (
+      {[COVER, ...ITEMS].map(({ image, alt }) => (
         <img
-          key={src}
-          src={src}
-          alt=""
+          key={image}
+          src={image}
+          alt={alt}
           aria-hidden
-          data-current={src === image ? "" : undefined}
+          data-current={image === current.image ? "" : undefined}
           className="absolute inset-0 -z-10 size-full object-cover opacity-0 transition-opacity duration-500 ease-in-out data-current:opacity-100"
         />
       ))}
@@ -64,13 +64,17 @@ export default function AppleAccordionDemo() {
   )
 }
 
-const COVER =
-  "https://assets.chanhdai.com/registry/images/components/apple-carousel/5.webp"
+const COVER = {
+  image:
+    "https://assets.chanhdai.com/registry/images/components/apple-carousel/5.webp",
+  alt: "Bai Dinh Pagoda among trees and mountains in Ninh Binh",
+}
 
 const ITEMS = [
   {
     value: "quang-ninh",
     title: "Quang Ninh",
+    alt: "Limestone islands rising from the emerald waters of Ha Long Bay",
     description:
       "Home to Ha Long Bay, where nearly two thousand limestone islands rise from emerald water.",
     image:
@@ -79,6 +83,7 @@ const ITEMS = [
   {
     value: "an-giang",
     title: "An Giang",
+    alt: "Cajuput trees arching over a waterway in Tra Su Forest",
     description:
       "Rice fields, floating markets, and the Tra Su cajuput forest in the heart of the Mekong Delta.",
     image:
@@ -87,6 +92,7 @@ const ITEMS = [
   {
     value: "ninh-binh",
     title: "Ninh Binh",
+    alt: "A pavilion on the water below the limestone cliffs of Trang An",
     description:
       "Boats drift through limestone caves at Trang An, a UNESCO World Heritage site.",
     image:
@@ -95,6 +101,7 @@ const ITEMS = [
   {
     value: "hue",
     title: "Hue",
+    alt: "A gate with tiered roofs at the Imperial City in Hue",
     description:
       "The former imperial capital, with its Citadel and royal tombs along the Perfume River.",
     image:
@@ -103,6 +110,7 @@ const ITEMS = [
   {
     value: "ho-chi-minh-city",
     title: "Ho Chi Minh City",
+    alt: "The Ho Chi Minh City skyline along the Saigon River at sunset",
     description:
       "The country’s largest city, busy day and night, with street food on every corner.",
     image:
@@ -111,6 +119,7 @@ const ITEMS = [
   {
     value: "da-nang",
     title: "Da Nang",
+    alt: "The lights of Da Nang’s Dragon Bridge reflected in the river at night",
     description:
       "Long sandy beaches, the Dragon Bridge, and the Marble Mountains just south of the city.",
     image:

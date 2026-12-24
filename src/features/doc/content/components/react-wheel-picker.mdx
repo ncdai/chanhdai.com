@@ -74,6 +74,8 @@ npm install @ncdai/react-wheel-picker cn
 ## Usage
 
 ```tsx
+import { useState } from "react"
+
 import {
   WheelPicker,
   WheelPickerWrapper,
@@ -83,37 +85,19 @@ import {
 
 ```tsx
 const options: WheelPickerOption[] = [
-  {
-    label: "React",
-    value: "react",
-  },
-  {
-    label: "Vue",
-    value: "vue",
-  },
-  {
-    label: "Angular",
-    value: "angular",
-    disabled: true,
-  },
-  {
-    label: "Svelte",
-    value: "svelte",
-  },
+  { label: "Vite", value: "vite" },
+  { label: "Laravel", value: "laravel", disabled: true },
+  { label: "Next.js", value: "nextjs" },
 ]
 
-export function WheelPickerDemo() {
-  const [value, setValue] = useState("react")
-
-  return (
-    <WheelPickerWrapper>
-      <WheelPicker options={options} value={value} onValueChange={setValue} />
-    </WheelPickerWrapper>
-  )
-}
+const [value, setValue] = useState("nextjs")
 ```
 
-See the [React Wheel Picker](https://react-wheel-picker.chanhdai.com/docs/getting-started) documentation for more information.
+```tsx
+<WheelPickerWrapper>
+  <WheelPicker options={options} value={value} onValueChange={setValue} />
+</WheelPickerWrapper>
+```
 
 ## Composition
 

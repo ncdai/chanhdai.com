@@ -78,19 +78,25 @@ import {
 ```
 
 ```tsx
-<CoverFlow aria-label="Albums">
-  <CoverFlowItem value="album">
+const photo = {
+  id: "ha-long-bay",
+  title: "Ha Long Bay",
+  src: "https://assets.chanhdai.com/registry/images/components/apple-carousel/1-640w.webp",
+}
+```
+
+```tsx
+<CoverFlow aria-label="Photos of Vietnam" defaultValue="ha-long-bay">
+  <CoverFlowItem value={photo.id}>
     <CoverFlowCover>
-      <img src="/album.jpg" alt="Album" />
+      <img src={photo.src} alt={photo.title} />
       <CoverFlowReflection>
-        <img src="/album.jpg" alt="" />
+        <img src={photo.src} alt={photo.title} />
       </CoverFlowReflection>
     </CoverFlowCover>
   </CoverFlowItem>
 </CoverFlow>
 ```
-
-`CoverFlowReflection` is optional and needs the same content as the cover.
 
 ## Composition
 

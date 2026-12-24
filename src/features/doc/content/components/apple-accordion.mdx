@@ -77,36 +77,27 @@ import {
   AppleAccordionContent,
   AppleAccordionItem,
   AppleAccordionList,
-  AppleAccordionNext,
-  AppleAccordionPrevious,
   AppleAccordionRoot,
   AppleAccordionTrigger,
-  AppleAccordionTriggerIcon,
 } from "@/components/apple-accordion"
 ```
 
 ```tsx
-<AppleAccordionRoot>
-  <AppleAccordionPrevious />
-  <AppleAccordionNext />
-
+<AppleAccordionRoot defaultValue="quang-ninh">
   <AppleAccordionList>
-    <AppleAccordionItem value="display">
-      <AppleAccordionTrigger>
-        <AppleAccordionTriggerIcon />
-        Display
-      </AppleAccordionTrigger>
+    <AppleAccordionItem value="quang-ninh">
+      <AppleAccordionTrigger>Quang Ninh</AppleAccordionTrigger>
       <AppleAccordionContent>
-        <p>Brighter, with deeper blacks.</p>
+        Home to Ha Long Bay, where nearly two thousand limestone islands rise
+        from emerald water.
       </AppleAccordionContent>
     </AppleAccordionItem>
   </AppleAccordionList>
-
   <AppleAccordionClose />
 </AppleAccordionRoot>
 ```
 
-Items must be direct children of `AppleAccordionList`. Use `value` and `onValueChange` to show matching media beside the list.
+`AppleAccordionItem` must be a direct child of `AppleAccordionList`.
 
 ## Composition
 

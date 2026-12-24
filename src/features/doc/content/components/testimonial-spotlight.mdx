@@ -72,14 +72,11 @@ npm install cn
 import {
   Testimonial,
   TestimonialAuthor,
-  TestimonialAuthorInfo,
   TestimonialAuthorName,
   TestimonialAuthorTagline,
   TestimonialAvatar,
   TestimonialAvatarImg,
-  TestimonialAvatarRing,
   TestimonialQuote,
-  TestimonialVerifiedBadge,
 } from "@/components/testimonial"
 import { TestimonialSpotlight } from "@/components/testimonial-spotlight"
 ```
@@ -87,19 +84,16 @@ import { TestimonialSpotlight } from "@/components/testimonial-spotlight"
 ```tsx
 <TestimonialSpotlight>
   <Testimonial>
-    <TestimonialQuote />
-
+    <TestimonialQuote>You’re doing amazing work.</TestimonialQuote>
     <TestimonialAuthor>
       <TestimonialAvatar>
-        <TestimonialAvatarImg />
-        <TestimonialAvatarRing />
+        <TestimonialAvatarImg
+          src="https://assets.chanhdai.com/avatars/x/shadcn.webp"
+          alt="shadcn"
+        />
       </TestimonialAvatar>
-
-      <TestimonialAuthorName>
-        <TestimonialVerifiedBadge />
-      </TestimonialAuthorName>
-
-      <TestimonialAuthorTagline />
+      <TestimonialAuthorName>shadcn</TestimonialAuthorName>
+      <TestimonialAuthorTagline>Creator of shadcn/ui</TestimonialAuthorTagline>
     </TestimonialAuthor>
   </Testimonial>
 </TestimonialSpotlight>

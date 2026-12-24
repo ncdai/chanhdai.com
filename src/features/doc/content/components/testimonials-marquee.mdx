@@ -82,41 +82,19 @@ import {
   MarqueeFade,
   MarqueeItem,
 } from "@/components/kibo-ui/marquee"
-import {
-  Testimonial,
-  TestimonialAuthor,
-  TestimonialAuthorInfo,
-  TestimonialAuthorName,
-  TestimonialAuthorTagline,
-  TestimonialAvatar,
-  TestimonialAvatarImg,
-  TestimonialAvatarRing,
-  TestimonialQuote,
-  TestimonialVerifiedBadge,
-} from "@/components/testimonial"
+import { Testimonial, TestimonialQuote } from "@/components/testimonial"
 ```
 
 ```tsx
 <Marquee>
-  <MarqueeFade />
-
+  <MarqueeFade side="left" />
+  <MarqueeFade side="right" />
   <MarqueeContent>
     <MarqueeItem>
       <Testimonial>
-        <TestimonialQuote />
-
-        <TestimonialAuthor>
-          <TestimonialAvatar>
-            <TestimonialAvatarImg />
-            <TestimonialAvatarRing />
-          </TestimonialAvatar>
-
-          <TestimonialAuthorName>
-            <TestimonialVerifiedBadge />
-          </TestimonialAuthorName>
-
-          <TestimonialAuthorTagline />
-        </TestimonialAuthor>
+        <TestimonialQuote>
+          Seriously, this is one of the best portfolio templates I’ve ever seen.
+        </TestimonialQuote>
       </Testimonial>
     </MarqueeItem>
   </MarqueeContent>

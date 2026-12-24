@@ -109,13 +109,30 @@ npm install -D @tailwindcss/typography
 ## Usage
 
 ```tsx
-import { WorkExperience } from "@/components/work-experience"
-import type { ExperienceItemType } from "@/components/work-experience"
+import {
+  WorkExperience,
+  type ExperienceItemType,
+} from "@/components/work-experience"
 ```
 
 ```tsx
-const experiences: ExperienceItemType[] = []
+const experiences: ExperienceItemType[] = [
+  {
+    id: "quaric",
+    companyName: "Quaric",
+    positions: [
+      {
+        id: "2",
+        title: "Design Engineer",
+        employmentPeriod: { start: "03.2024" },
+        description: "Integrated VNPAY-QR for secure transactions.",
+      },
+    ],
+  },
+]
+```
 
+```tsx
 <WorkExperience experiences={experiences} />
 ```
 

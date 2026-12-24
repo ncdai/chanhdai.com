@@ -144,7 +144,8 @@ function Profile({
       <img
         className="mt-[calc(max(2.5rem,20cqw)/-2)] size-[max(2.5rem,20cqw)] rounded-full border-4 border-background object-cover @max-xs/foldable:border-2"
         src={PROFILE.avatar}
-        alt=""
+        alt={PROFILE.displayName}
+        aria-hidden
         draggable={false}
       />
       <div>

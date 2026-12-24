@@ -62,8 +62,6 @@ npm install cn
 import {
   TimescaleAge,
   TimescaleContent,
-  TimescaleHeader,
-  TimescaleIntroScroll,
   TimescaleItem,
   TimescaleRail,
   TimescaleRoot,
@@ -75,27 +73,19 @@ import {
 ```
 
 ```tsx
-<TimescaleIntroScroll>
-  <TimescaleRoot>
-    <TimescaleHeader>
-      <TimescaleAge />
-      <TimescaleYear />
-    </TimescaleHeader>
-
-    <TimescaleViewport>
-      <TimescaleTrack>
-        <TimescaleRail />
-
-        <TimescaleItem>
-          <TimescaleTick />
-          <TimescaleAge />
-          <TimescaleYear />
-          <TimescaleContent />
-        </TimescaleItem>
-      </TimescaleTrack>
-    </TimescaleViewport>
-  </TimescaleRoot>
-</TimescaleIntroScroll>
+<TimescaleRoot>
+  <TimescaleViewport>
+    <TimescaleTrack>
+      <TimescaleRail />
+      <TimescaleItem>
+        <TimescaleTick />
+        <TimescaleAge>24</TimescaleAge>
+        <TimescaleYear>2024</TimescaleYear>
+        <TimescaleContent>Founded Quaric.</TimescaleContent>
+      </TimescaleItem>
+    </TimescaleTrack>
+  </TimescaleViewport>
+</TimescaleRoot>
 ```
 
 ## Composition

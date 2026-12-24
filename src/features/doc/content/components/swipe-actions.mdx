@@ -79,12 +79,10 @@ import {
 ```tsx
 <SwipeRoot>
   <SwipeItem>
-    <SwipeActions side="right" fullSwipe>
-      <SwipeAction />
-      <SwipeAction />
+    <SwipeActions side="right">
+      <SwipeAction onClick={handleArchive}>Archive</SwipeAction>
     </SwipeActions>
-
-    <SwipeContent />
+    <SwipeContent>components.json</SwipeContent>
   </SwipeItem>
 </SwipeRoot>
 ```

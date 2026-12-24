@@ -59,14 +59,10 @@ import { haptic } from "@/lib/haptic"
 ```
 
 ```tsx
-<Button onClick={() => haptic()}>Haptic</Button>
+<button type="button" onClick={() => haptic()}>
+  Haptic
+</button>
 ```
-
-<Callout>
-  Haptic feedback should not be used arbitrarily. For best practices, please
-  refer to Apple’s Human Interface Guidelines on [Playing
-  haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics).
-</Callout>
 
 ## API reference
 

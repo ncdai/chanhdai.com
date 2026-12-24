@@ -55,12 +55,19 @@ npm install next-themes lucide-react motion
 ## Usage
 
 ```tsx
+import { ThemeProvider } from "next-themes"
+
 import { ThemeSwitcher } from "@/components/theme-switcher"
 ```
 
 ```tsx
-<ThemeSwitcher />
+<ThemeProvider attribute="class">
+  <ThemeSwitcher />
+  {children}
+</ThemeProvider>
 ```
+
+In Next.js, set `suppressHydrationWarning` on `<html>` because `next-themes` updates its class.
 
 ## References
 
