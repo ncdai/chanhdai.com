@@ -86,12 +86,7 @@ export function ComponentPreviewTabs({
 
         <TabsContent
           value="code"
-          className={cn(
-            "focus-visible:ring-2 focus-visible:ring-ring",
-            "[&_pre:focus-visible]:inset-ring-2 [&_pre:focus-visible]:inset-ring-ring",
-            "**:data-rehype-pretty-code-figure:m-0",
-            "**:data-[slot=copy-button]:opacity-100"
-          )}
+          className="focus-visible:ring-2 focus-visible:ring-ring"
         >
           {code}
         </TabsContent>

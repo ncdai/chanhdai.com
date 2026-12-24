@@ -25,7 +25,6 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Code } from "@/components/ui/typography"
-import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
 import {
   Tabs,
   TabsContent,
@@ -68,7 +67,6 @@ const components: MDXRemoteProps["components"] = {
   ComponentSource,
   DocDependencies,
   InstallPrompt,
-  CodeCollapsibleWrapper,
   CodeTabs,
   Callout,
   Steps: ({ className, ...props }: React.ComponentProps<"div">) => (

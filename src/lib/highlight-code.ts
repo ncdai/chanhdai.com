@@ -71,6 +71,7 @@ export const CODE_THEMES = {
 } as const
 
 export type HighlightCodeOptions = {
+  regionLabel?: string
   showLineNumbers?: boolean
   /** 1-based line numbers. */
   highlightedLines?: number[]
@@ -79,10 +80,22 @@ export type HighlightCodeOptions = {
 export async function highlightCode(
   code: string,
   language: string = "tsx",
-  { showLineNumbers = false, highlightedLines = [] }: HighlightCodeOptions = {}
+  {
+    regionLabel,
+    showLineNumbers = false,
+    highlightedLines = [],
+  }: HighlightCodeOptions = {}
 ) {
   const cacheKey = createHash("sha256")
-    .update(JSON.stringify([language, showLineNumbers, highlightedLines, code]))
+    .update(
+      JSON.stringify([
+        language,
+        regionLabel,
+        showLineNumbers,
+        highlightedLines,
+        code,
+      ])
+    )
     .digest("hex")
 
   const cached = highlightCache.get(cacheKey)
@@ -101,6 +114,10 @@ export async function highlightCode(
           delete node.properties["class"]
           delete node.properties["style"]
           node.properties["data-language"] = language
+          if (regionLabel) {
+            node.properties.role = "region"
+            node.properties["aria-label"] = regionLabel
+          }
         },
         code(node) {
           if (showLineNumbers) {

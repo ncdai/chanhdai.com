@@ -1,4 +1,3 @@
-import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
 import type { DocSourceReference } from "@/features/doc/lib/doc-source"
 import { getDocSource } from "@/features/doc/lib/doc-source"
 
@@ -6,7 +5,6 @@ import { SourceCodeBlock } from "./source-code-block"
 
 type ComponentSourceProps = DocSourceReference & {
   title?: string
-  collapsible?: "true" | "false"
   /** Line ranges to highlight, e.g. `{1,3-5}`. */
   "data-code-meta"?: string
   className?: string
@@ -14,29 +12,21 @@ type ComponentSourceProps = DocSourceReference & {
 
 export async function ComponentSource({
   title,
-  collapsible = "true",
   "data-code-meta": codeMeta,
   className,
   ...reference
 }: ComponentSourceProps) {
-  const { code, language } = await getDocSource(reference)
-  const content = (
+  const { code, language, target } = await getDocSource(reference)
+
+  return (
     <SourceCodeBlock
+      className={className}
       code={code}
       language={language}
       title={title}
+      regionLabel={title ?? target ?? reference.src}
       highlightedLines={parseHighlightedLines(codeMeta)}
     />
-  )
-
-  if (collapsible === "false") {
-    return <div className={className}>{content}</div>
-  }
-
-  return (
-    <CodeCollapsibleWrapper className={className}>
-      {content}
-    </CodeCollapsibleWrapper>
   )
 }
 

@@ -15,7 +15,7 @@ export function ComponentPreview({
       code={
         <ComponentSource
           name={name}
-          collapsible="false"
+          className="my-0"
           data-code-meta={codeMeta}
         />
       }
