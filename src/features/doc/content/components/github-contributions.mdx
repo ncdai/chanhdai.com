@@ -93,7 +93,26 @@ Data is requested from `{base URL}/{username}?y=last`
 
 ## Usage
 
-<ComponentSource name="github-contributions-demo" />
+```tsx
+import { Suspense } from "react"
+
+import { getCachedContributions } from "@/lib/get-cached-contributions"
+import {
+  GitHubContributions,
+  GitHubContributionsFallback,
+} from "@/components/github-contributions"
+```
+
+```tsx
+<Suspense fallback={<GitHubContributionsFallback />}>
+  <GitHubContributions
+    contributions={getCachedContributions("ncdai")}
+    githubProfileUrl="https://github.com/ncdai"
+  />
+</Suspense>
+```
+
+Call `getCachedContributions` in a Server Component and pass the promise without awaiting it.
 
 ## API reference
 

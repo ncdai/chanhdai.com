@@ -94,31 +94,8 @@ import { StatusButton } from "@/components/status-button"
 ```
 
 ```tsx
-<StatusButton onClick={save} successLabel="Saved">
+<StatusButton onClick={handleSave} successLabel="Saved">
   Save
-</StatusButton>
-```
-
-Return a promise from `onClick`. The button shows a spinner while the promise is pending, then the success label, then returns to idle. If the promise rejects, the button returns to idle right away.
-
-### Controlled
-
-When a form owns the submission, pass `status` and `onStatusChange` instead of `onClick`. The button still returns to idle on its own, and `onStatusChange` receives `"idle"` when that happens.
-
-```tsx
-import { StatusButton, type ButtonStatus } from "@/components/status-button"
-
-const [status, setStatus] = useState<ButtonStatus>("idle")
-```
-
-```tsx
-<StatusButton
-  type="submit"
-  status={status}
-  onStatusChange={setStatus}
-  successLabel="Sent"
->
-  Send
 </StatusButton>
 ```
 

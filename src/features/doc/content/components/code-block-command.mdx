@@ -79,28 +79,15 @@ npm install cn class-variance-authority lucide-react motion jotai @base-ui/react
 ## Usage
 
 ```tsx
-import {
-  CodeBlockCommand,
-  convertNpmCommand,
-} from "@/components/code-block-command"
+import { CodeBlockCommand } from "@/components/code-block-command"
 ```
 
 ```tsx
 <CodeBlockCommand
-  prompt="Add the button component to my project"
   pnpm="pnpm dlx shadcn add button"
   yarn="yarn dlx shadcn add button"
   npm="npx shadcn add button"
   bun="bunx --bun shadcn add button"
-/>
-```
-
-Or use `convertNpmCommand` to auto-convert from a standard npm command:
-
-```tsx
-<CodeBlockCommand
-  prompt="Add the button component to my project"
-  {...convertNpmCommand("npx shadcn add button")}
 />
 ```
 

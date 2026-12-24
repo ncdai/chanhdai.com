@@ -44,11 +44,20 @@ import { IpodClassic, type IpodLibrary } from "@/components/ipod-classic"
 ```tsx
 const library: IpodLibrary = {
   songs: [
-    { id: "1", name: "Song", artistName: "Artist", previewUrl: "/song.m4a" },
+    {
+      id: "1396678789",
+      name: "Take California",
+      artistName: "Propellerheads",
+      previewUrl,
+    },
   ],
-  playlists: [{ id: "favorites", name: "Favorites", songIds: ["1"] }],
+  playlists: [
+    { id: "ipod-ads", name: "Songs From iPod Ads", songIds: ["1396678789"] },
+  ],
 }
+```
 
+```tsx
 <IpodClassic library={library} />
 ```
 

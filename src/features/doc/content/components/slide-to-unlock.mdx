@@ -97,10 +97,12 @@ import {
 ```
 
 ```tsx
-<SlideToUnlock>
+<SlideToUnlock onUnlock={handleUnlock}>
   <SlideToUnlockTrack>
     <SlideToUnlockText>
-      <ShimmeringText />
+      {({ isDragging }) => (
+        <ShimmeringText text="slide to unlock" isStopped={isDragging} />
+      )}
     </SlideToUnlockText>
     <SlideToUnlockHandle />
   </SlideToUnlockTrack>

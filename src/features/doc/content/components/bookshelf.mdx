@@ -81,20 +81,16 @@ import {
 
 ```tsx
 <Bookshelf>
-  <BookshelfItem spineWidth={40} coverWidth={168} className="h-60">
+  <BookshelfItem spineWidth={40} coverWidth={160} className="h-57">
     <BookshelfTrigger>
-      <BookshelfSpine className="bg-sky-500 text-white">
-        <span className="[writing-mode:vertical-rl]">Clean Code</span>
-      </BookshelfSpine>
-      <BookshelfCover>
-        <img src="/clean-code.jpg" alt="" className="size-full object-cover" />
-      </BookshelfCover>
+      <BookshelfSpine>Clean Code</BookshelfSpine>
+      <BookshelfCover>Clean Code by Robert C. Martin</BookshelfCover>
     </BookshelfTrigger>
   </BookshelfItem>
 </Bookshelf>
 ```
 
-Give each item a height.
+Set a height on each `BookshelfItem`.
 
 ## Composition
 

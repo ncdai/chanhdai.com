@@ -79,69 +79,52 @@ npm install @ramka/react cn lucide-react
 ```tsx
 import {
   Lightbox,
-  LightboxCaption,
   LightboxClose,
   LightboxContent,
-  LightboxCounter,
-  LightboxFooter,
   LightboxHeader,
   LightboxItem,
   LightboxMedia,
-  LightboxNext,
-  LightboxPrevious,
   LightboxSlide,
   LightboxSlides,
   LightboxTrigger,
   LightboxZoom,
-  LightboxZoomIn,
-  LightboxZoomOut,
 } from "@/components/lightbox"
 ```
 
 ```tsx
 <Lightbox>
-  {photos.map((photo, index) => (
-    <LightboxTrigger key={photo.src} index={index}>
-      {({ imageRef }) => <img ref={imageRef} src={photo.src} alt={photo.alt} />}
-    </LightboxTrigger>
-  ))}
-
-  <LightboxContent aria-label="Photos">
-    <LightboxSlides aria-label="Photos" aria-roledescription="carousel">
-      {photos.map((photo, index) => (
-        <LightboxSlide key={photo.src}>
-          <LightboxItem index={index} caption={photo.caption}>
-            <LightboxZoom>
-              <LightboxMedia width={photo.width} height={photo.height}>
-                <img src={photo.src} alt={photo.alt} />
-              </LightboxMedia>
-            </LightboxZoom>
-          </LightboxItem>
-        </LightboxSlide>
-      ))}
+  <LightboxTrigger index={0}>
+    {({ imageRef }) => (
+      <img
+        ref={imageRef}
+        src="https://assets.chanhdai.com/registry/images/components/apple-carousel/1-640w.webp"
+        alt="Ha Long Bay"
+      />
+    )}
+  </LightboxTrigger>
+  <LightboxContent aria-label="Photos of Viet Nam">
+    <LightboxSlides>
+      <LightboxSlide>
+        <LightboxItem index={0}>
+          <LightboxZoom>
+            <LightboxMedia width={2048} height={1152}>
+              <img
+                src="https://assets.chanhdai.com/registry/images/components/apple-carousel/1-2048w.webp"
+                alt="Ha Long Bay"
+              />
+            </LightboxMedia>
+          </LightboxZoom>
+        </LightboxItem>
+      </LightboxSlide>
     </LightboxSlides>
-
     <LightboxHeader>
-      <LightboxZoomOut />
-      <LightboxZoomIn />
       <LightboxClose />
     </LightboxHeader>
-
-    <LightboxPrevious />
-    <LightboxNext />
-
-    <LightboxFooter>
-      <LightboxCaption />
-      <LightboxCounter />
-    </LightboxFooter>
   </LightboxContent>
 </Lightbox>
 ```
 
-<Callout>
-  The thumbnail and the full image must share the same aspect ratio. Crop the
-  thumbnail with `object-cover`.
-</Callout>
+In a Client Component, match each trigger’s `index` to its item. Keep the thumbnail and full image at the same aspect ratio.
 
 ## Composition
 

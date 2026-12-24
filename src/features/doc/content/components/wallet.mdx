@@ -87,24 +87,19 @@ import {
 ```tsx
 <Wallet>
   <WalletCards>
-    <WalletCard className="bg-sky-600 text-white">
+    <WalletCard>
       <WalletCardHeader>
         <WalletCardTitle>Travel</WalletCardTitle>
         <WalletCardDescription>•••• 1945</WalletCardDescription>
       </WalletCardHeader>
-      <WalletCardContent>
-        <p>$6,120.50</p>
-      </WalletCardContent>
+      <WalletCardContent>$6,120.50</WalletCardContent>
     </WalletCard>
   </WalletCards>
-
   <WalletPocket>
     <WalletLabel>Wallet</WalletLabel>
   </WalletPocket>
 </Wallet>
 ```
-
-Cards must be direct children of `WalletCards`. Everything inside scales with the wallet's width.
 
 ## Composition
 

@@ -67,24 +67,19 @@ import { useRef } from "react"
 
 import {
   ChevronsUpDownIcon,
-  ChevronsUpDownIconHandle,
+  type ChevronsUpDownIconHandle,
 } from "@/components/chevrons-up-down-icon"
 ```
 
 ```tsx
-const chevronsUpDownIconRef = useRef<ChevronsUpDownIconHandle>(null)
+const iconRef = useRef<ChevronsUpDownIconHandle>(null)
 ```
 
 ```tsx
-<ChevronsUpDownIcon ref={chevronsUpDownIconRef} />
+<ChevronsUpDownIcon ref={iconRef} />
 ```
 
-Trigger the morph imperatively through the ref:
-
-```tsx
-chevronsUpDownIconRef.current?.startAnimation() // morph to chevrons-down-up
-chevronsUpDownIconRef.current?.stopAnimation() // morph back to chevrons-up-down
-```
+Call `iconRef.current?.startAnimation()` to reverse the chevrons and `iconRef.current?.stopAnimation()` to restore them.
 
 ## Credits
 

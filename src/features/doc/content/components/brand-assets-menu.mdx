@@ -79,12 +79,14 @@ import { BrandAssetsMenu } from "@/components/brand-assets-menu"
 ```tsx
 <BrandAssetsMenu
   logomark={<ChanhDaiMark />}
-  logomarkSVG="<svg>...</svg>"
-  logotypeSVG="<svg>...</svg>"
+  logomarkSVG={LOGOMARK_SVG}
+  logotypeSVG={LOGOTYPE_SVG}
   brandGuidelinesURL="https://chanhdai.com/blog/chanhdai-brand"
   brandAssetsURL="https://assets.chanhdai.com/chanhdai-brand.zip"
 >
-  <Link />
+  <a href="/" aria-label="Home">
+    <ChanhDaiMark />
+  </a>
 </BrandAssetsMenu>
 ```
 

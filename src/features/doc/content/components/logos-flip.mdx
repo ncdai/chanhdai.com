@@ -74,20 +74,15 @@ import { LogosFlip } from "@/components/logos-flip"
 ```
 
 ```tsx
-<LogosFlip>
-  <Logo />
-  <Logo />
-  <Logo />
-  <Logo />
-  <Logo />
+<LogosFlip columnCount={2}>
+  <span>Vercel</span>
+  <span>Claude</span>
+  <span>Codex</span>
+  <span>OpenPanel</span>
 </LogosFlip>
 ```
 
-Set `--column-count` to wrap the cards onto fewer columns:
-
-```tsx
-<LogosFlip className="[--column-count:2] sm:[--column-count:4]"></LogosFlip>
-```
+Pass more logos than `columnCount` to start flipping.
 
 ## Accessibility
 

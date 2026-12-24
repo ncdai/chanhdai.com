@@ -26,7 +26,7 @@ export default function CoverFlowDemo() {
             <CoverFlowCover>
               <img src={photo.src} alt={`${photo.title}, ${photo.place}`} />
               <CoverFlowReflection>
-                <img src={photo.src} alt="" />
+                <img src={photo.src} alt={`${photo.title}, ${photo.place}`} />
               </CoverFlowReflection>
             </CoverFlowCover>
           </CoverFlowItem>

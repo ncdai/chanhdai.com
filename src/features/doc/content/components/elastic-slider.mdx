@@ -84,25 +84,17 @@ npm install motion cn
 ## Usage
 
 ```tsx
+import { useState } from "react"
+
 import { ElasticSlider } from "@/components/elastic-slider"
 ```
 
 ```tsx
 const [opacity, setOpacity] = useState(0.5)
-
-<ElasticSlider
-  label="Opacity"
-  min={0}
-  max={1}
-  value={opacity}
-  onValueChange={setOpacity}
-/>
 ```
 
-Uncontrolled:
-
 ```tsx
-<ElasticSlider label="Opacity" min={0} max={1} defaultValue={0.5} />
+<ElasticSlider label="Opacity" value={opacity} onValueChange={setOpacity} />
 ```
 
 ## Accessibility

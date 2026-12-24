@@ -44,7 +44,11 @@ export default function TestimonialsMarqueeDemo() {
 
                   <TestimonialAuthor>
                     <TestimonialAvatar>
-                      <TestimonialAvatarImg src={item.authorAvatar} />
+                      <TestimonialAvatarImg
+                        src={item.authorAvatar}
+                        alt={item.authorName}
+                        aria-hidden
+                      />
                       <TestimonialAvatarRing />
                     </TestimonialAvatar>
 

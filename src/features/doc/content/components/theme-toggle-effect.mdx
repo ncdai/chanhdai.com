@@ -389,20 +389,30 @@ Choose one effect and copy its CSS into your `globals.css`
 
 ## Usage
 
-Wrap your theme setter with `document.startViewTransition` to trigger the effect:
+```tsx
+import { useTheme } from "next-themes"
+```
 
 ```tsx
-const { setTheme } = useTheme()
+const { resolvedTheme, setTheme } = useTheme()
+```
 
-function toggleTheme(theme: string) {
-  if (!document.startViewTransition) {
-    setTheme(theme)
-    return
+```tsx
+function toggleTheme() {
+  const next = resolvedTheme === "dark" ? "light" : "dark"
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+
+  if (document.startViewTransition && !reduceMotion) {
+    document.startViewTransition(() => setTheme(next))
+  } else {
+    setTheme(next)
   }
-
-  document.startViewTransition(() => setTheme(theme))
 }
 ```
+
+Configure [the next-themes provider](/components/theme-switcher#usage) to apply themes as CSS classes.
 
 ## Credits
 

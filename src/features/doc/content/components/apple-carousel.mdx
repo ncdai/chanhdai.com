@@ -84,19 +84,20 @@ import {
 ```tsx
 <AppleCarouselRoot>
   <AppleCarouselContent>
-    <AppleCarouselItem />
+    <AppleCarouselItem>Quang Ninh</AppleCarouselItem>
+    <AppleCarouselItem>An Giang</AppleCarouselItem>
   </AppleCarouselContent>
-
   <AppleCarouselControls>
-    <AppleCarouselTabList aria-label="Featured">
-      <AppleCarouselTab />
+    <AppleCarouselTabList aria-label="Places in Viet Nam">
+      <AppleCarouselTab>Quang Ninh</AppleCarouselTab>
+      <AppleCarouselTab>An Giang</AppleCarouselTab>
     </AppleCarouselTabList>
     <AppleCarouselPlayButton />
   </AppleCarouselControls>
 </AppleCarouselRoot>
 ```
 
-Items are empty cards for any content. Render one `AppleCarouselTab` per item, in the same order, with a label for screen readers.
+Render one tab per slide in the same order.
 
 ## Composition
 

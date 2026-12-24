@@ -73,26 +73,15 @@ import { LogosSwap } from "@/components/logos-swap"
 ```
 
 ```tsx
-<LogosSwap>
-  <Logo />
-  <Logo />
-  <Logo />
-  <Logo />
-  <Logo />
-  <Logo />
+<LogosSwap columnCount={2}>
+  <span>Vercel</span>
+  <span>Claude</span>
+  <span>Codex</span>
+  <span>OpenPanel</span>
 </LogosSwap>
 ```
 
-Pass more logos than `columnCount`, otherwise nothing swaps.
-
-Set `--column-count` to wrap the logos onto fewer columns:
-
-```tsx
-<LogosSwap
-  columnCount={6}
-  className="[--column-count:3] sm:[--column-count:6]"
-/>
-```
+Pass more logos than `columnCount` to start swapping.
 
 ## API reference
 

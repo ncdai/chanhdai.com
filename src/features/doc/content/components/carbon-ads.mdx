@@ -86,10 +86,10 @@ import { CarbonAds } from "@/components/carbon-ads"
 ```
 
 ```tsx
-<CarbonAds serve="XXXXXXXX" placement="yoursitecom" />
+<CarbonAds serve={serve} placement={placement} />
 ```
 
-Take `serve` and `placement` from your ad tag in the Carbon dashboard (Zones > Get Ad Tags). Carbon serves one ad per page, so render a single `CarbonAds` per route.
+Get `serve` and `placement` from **Zones → Get Ad Tags** in the Carbon dashboard. Render only one ad per page.
 
 ## API reference
 
