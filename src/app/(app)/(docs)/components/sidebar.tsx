@@ -202,6 +202,8 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
         aria-current={isActive ? "page" : undefined}
         className="group relative flex h-px items-center gap-3 after:absolute after:top-1/2 after:left-0 after:size-full after:-translate-y-1/2 after:p-3.5"
         href={href}
+        // Avoid fetching every visible doc in the sidebar.
+        prefetch={false}
         initial={false}
         animate={isActive ? "active" : "normal"}
         whileHover="hover"
