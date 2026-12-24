@@ -7,7 +7,7 @@ import { FullScreenIcon, RefreshIcon } from "@/components/icons"
 const toolbarButton = {
   variant: "ghost",
   size: "icon-xs",
-  className: "size-7 border-none dark:hover:bg-muted pointer-coarse:size-10",
+  className: "size-7 border-none dark:hover:bg-muted",
 } as const
 
 export function ComponentPreviewToolbar({
@@ -29,10 +29,7 @@ export function ComponentPreviewToolbar({
         className
       )}
     >
-      <TabsList
-        aria-label={name.replaceAll("-", " ")}
-        className="pointer-coarse:*:data-[slot=tabs-trigger]:h-10"
-      >
+      <TabsList aria-label={name.replaceAll("-", " ")}>
         <TabsTrigger value="preview">Preview</TabsTrigger>
         <TabsTrigger value="code">Code</TabsTrigger>
         <TabsIndicator className="motion-reduce:transition-none motion-reduce:duration-0" />

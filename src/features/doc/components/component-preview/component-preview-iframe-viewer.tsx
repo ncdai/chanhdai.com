@@ -54,7 +54,7 @@ export function ComponentPreviewIframeViewer({
         >
           <ToggleGroup
             aria-label="Preview width"
-            className="*:rounded-none *:px-0 max-lg:hidden *:pointer-coarse:h-10 *:pointer-coarse:min-w-10 *:pointer-fine:h-7 *:pointer-fine:min-w-7"
+            className="*:h-7 *:min-w-7 *:rounded-none *:px-0 max-lg:hidden"
             spacing={1}
             value={preset ? [preset] : []}
             onValueChange={([size = FULL_WIDTH]) => {
