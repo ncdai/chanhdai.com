@@ -32,7 +32,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "[--sidebar-width:--spacing(60)]",
-        "[--sidebar-top:calc(var(--header-height)+(--spacing(12))+(--spacing(0.75)))]",
+        "[--sidebar-top:calc(var(--header-height)+(--spacing(12)))]",
         "sticky top-(--sidebar-top) isolate flex flex-col max-xl:hidden"
       )}
     >
@@ -41,7 +41,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
           render={
             <Button
               className={cn(
-                "[--trigger-inset:--spacing(1.5)]",
+                "[--trigger-inset:--spacing(2.5)]",
                 "absolute top-(--trigger-inset) left-(--trigger-inset) z-10 size-7 border-none",
                 "in-data-[sidebar-open=false]:inset-ring-1 in-data-[sidebar-open=false]:inset-ring-border"
               )}
@@ -70,9 +70,9 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
       */}
       <div
         className={cn(
-          "relative flex flex-col border bg-background",
+          "relative flex flex-col",
           "h-[calc(100svh-var(--sidebar-top)-(--spacing(4)))] w-(--sidebar-width)",
-          "translate-x-0 in-data-[sidebar-open=false]:-translate-x-[calc(var(--sidebar-width)-1px)]",
+          "translate-x-0 in-data-[sidebar-open=false]:-translate-x-[calc(var(--sidebar-width))]",
           "transition-[translate] duration-350 ease-[cubic-bezier(0.24,0.88,0.28,0.92)]"
         )}
         tabIndex={isOpen ? 0 : -1}
@@ -97,7 +97,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
           tabIndex={-1}
           onClick={toggleSidebar}
           className={cn(
-            "absolute inset-y-10 -right-3 w-4 cursor-pointer",
+            "absolute inset-y-9.5 -right-3 w-4 cursor-pointer",
             "after:absolute after:inset-y-0 after:right-1 after:w-1",
             "after:transition-[background-color] after:ease-out hover:after:bg-foreground/20"
           )}

@@ -13,10 +13,6 @@ export function DocNeighbourNav({
 }) {
   return (
     <div className="max-sm:hidden">
-      <div className="screen-dashed-line-top before:opacity-80">
-        <div className="screen-line-top h-px overflow-x-clip" />
-      </div>
-
       <nav
         className="flex justify-between gap-4 p-4"
         aria-label="Previous and next"

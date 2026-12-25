@@ -14,7 +14,7 @@ export function DocSponsorGrid({
   return (
     <section
       className={cn(
-        "overflow-hidden border bg-background [&_a]:-outline-offset-2",
+        "overflow-clip border bg-background [&_a]:-outline-offset-2",
         className
       )}
       {...props}
