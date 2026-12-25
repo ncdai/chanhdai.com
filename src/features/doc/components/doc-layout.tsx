@@ -66,7 +66,7 @@ export function DocStickyMinimap(
   props: React.ComponentProps<typeof TOCMinimap>
 ) {
   return (
-    <div className="sticky top-[calc(var(--doc-cols-top,0px)+(--spacing(3)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
+    <div className="sticky top-[calc(var(--doc-cols-top,0px)+(--spacing(4)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
       <TOCMinimap {...props} />
     </div>
   )

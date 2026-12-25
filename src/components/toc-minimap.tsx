@@ -44,7 +44,7 @@ export function TOCMinimap({
             delay={0.1}
             closeDelay={0.1}
             render={
-              <div className="flex max-h-[calc(100dvh-var(--doc-cols-top,0)+(--spacing(-24)))] flex-col gap-2 overflow-hidden py-2 pl-6 opacity-100 transition-opacity duration-200 data-popup-open:opacity-0">
+              <div className="flex max-h-[calc(100dvh-var(--doc-cols-top,0)+(--spacing(-24)))] flex-col gap-2 overflow-hidden pl-8 opacity-100 transition-opacity duration-200 data-popup-open:opacity-0">
                 <Minimap />
               </div>
             }
@@ -55,7 +55,7 @@ export function TOCMinimap({
             align="start"
             alignOffset={0}
             side="left"
-            sideOffset={-60}
+            sideOffset={-56}
             positionMethod="fixed"
           >
             <div className="flex max-h-[calc(100dvh-var(--doc-cols-top,0)+(--spacing(-24)))] overflow-y-auto overscroll-contain">
