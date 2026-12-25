@@ -51,7 +51,7 @@ export async function SourceCodeBlock({
         hasTitle={!!title}
         copyLabel={`Copy ${regionLabel}`}
         className={cn(
-          "*:data-[slot=copy-button]:opacity-100 *:data-[slot=copy-button]:focus-visible:ring-ring",
+          "*:data-[slot=copy-button]:opacity-100",
           !title && "*:data-fade-overlay:opacity-100",
           fillHeight && "flex-1 overflow-hidden"
         )}
@@ -59,7 +59,6 @@ export async function SourceCodeBlock({
         {/* A single HTML string avoids serializing and reconciling every token. */}
         <div
           className={cn(
-            "has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
             "*:scroll-fade *:overflow-y-auto",
             fillHeight ? "h-full *:h-full" : "*:max-h-[min(30rem,60svh)]"
           )}
