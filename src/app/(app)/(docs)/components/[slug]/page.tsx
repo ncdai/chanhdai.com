@@ -68,9 +68,7 @@ export default async function Page({
         <JsonLdScript data={breadcrumbs} />
 
         <DocHeader>
-          <div className="screen-dashed-line-bottom after:opacity-80">
-            <div className="screen-line-bottom h-px overflow-x-clip" />
-          </div>
+          <div className="screen-line-bottom h-px" />
 
           <DocToolbar section="components" previous={previous} next={next}>
             <LLMCopyButtonWithViewOptions
@@ -84,23 +82,19 @@ export default async function Page({
             />
           </DocToolbar>
 
-          <div className="screen-dashed-line-top screen-dashed-line-bottom before:opacity-80 after:opacity-80">
-            <div className="screen-line-top screen-line-bottom overflow-x-clip py-px">
-              <div className="h-4" />
-            </div>
-          </div>
+          <div className="screen-line-bottom h-px" />
+          <div className="h-4" />
+          <div className="screen-line-bottom h-px" />
 
-          <div className="screen-dashed-line-bottom after:opacity-80">
-            <h1
-              data-slot="doc-title"
-              className="screen-line-bottom overflow-x-clip px-4 text-4xl font-medium tracking-tight text-balance"
-            >
-              {doc.metadata.title}
-            </h1>
-          </div>
+          <h1
+            data-slot="doc-title"
+            className="screen-line-bottom px-4 text-4xl font-medium tracking-tight text-balance"
+          >
+            {doc.metadata.title}
+          </h1>
         </DocHeader>
 
-        <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
+        <Prose className="px-(--page-padding) pt-[1.25em] [--page-padding:--spacing(4)]">
           <p className="text-muted-foreground">{doc.metadata.description}</p>
 
           {doc.metadata.ads !== false && (
@@ -121,13 +115,9 @@ export default async function Page({
         <DocSponsors />
 
         <DocNeighbourNav previous={previous} next={next} />
-
-        <div className="screen-dashed-line-top before:opacity-80">
-          <div className="screen-line-top h-4 overflow-x-clip" />
-        </div>
       </DocContentCol>
 
-      <DocRightCol className="flex flex-col pb-3.75">
+      <DocRightCol className="flex flex-col pb-4">
         {/* Ends the Minimap's sticky range above the rail. */}
         <div className="flex-1">
           <DocStickyMinimap items={toc} />

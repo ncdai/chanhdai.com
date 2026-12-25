@@ -92,7 +92,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         <DocLeftCol />
 
         <DocContentCol>
-          <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
+          <Prose className="px-(--page-padding) pt-[1.25em] [--page-padding:--spacing(4)]">
             <p className="text-muted-foreground">{doc.metadata.description}</p>
 
             {doc.metadata.ads !== false && (

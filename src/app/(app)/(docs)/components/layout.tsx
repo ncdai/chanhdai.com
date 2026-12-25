@@ -14,7 +14,7 @@ export default function ComponentDocsLayout({
 
   return (
     <DocGrid>
-      <DocLeftCol className="-translate-x-1 pb-3.75">
+      <DocLeftCol className="-translate-x-2 -translate-y-px pb-3.75">
         <Sidebar>
           <SidebarContent
             items={componentDocs.map((doc) => ({
