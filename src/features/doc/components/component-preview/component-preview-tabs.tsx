@@ -55,10 +55,7 @@ export function ComponentPreviewTabs({
           }}
         />
 
-        <TabsContent
-          value="preview"
-          className="focus-visible:ring-2 focus-visible:ring-ring"
-        >
+        <TabsContent value="preview">
           <div
             data-slot="preview"
             className={cn(
@@ -84,12 +81,7 @@ export function ComponentPreviewTabs({
           </div>
         </TabsContent>
 
-        <TabsContent
-          value="code"
-          className="focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {code}
-        </TabsContent>
+        <TabsContent value="code">{code}</TabsContent>
       </Tabs>
     </div>
   )

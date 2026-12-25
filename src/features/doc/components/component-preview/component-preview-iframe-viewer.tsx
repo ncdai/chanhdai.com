@@ -44,14 +44,10 @@ export function ComponentPreviewIframeViewer({
     // The extra right margin on desktop is the gutter of the resize handle.
     <div
       data-slot="component-viewer"
-      className="not-prose my-[1.25em] lg:-mr-2"
+      className="not-prose -mx-(--page-padding) my-[1.25em] px-4"
     >
       <Tabs value={view} onValueChange={setView}>
-        <ComponentPreviewToolbar
-          name={name}
-          onRefresh={refresh}
-          className="lg:pr-2"
-        >
+        <ComponentPreviewToolbar name={name} onRefresh={refresh}>
           <ToggleGroup
             aria-label="Preview width"
             className="*:h-7 *:min-w-7 *:rounded-none *:px-0 max-lg:hidden"
@@ -73,13 +69,13 @@ export function ComponentPreviewIframeViewer({
         </ComponentPreviewToolbar>
 
         {/* min-h-0 stops long code from stretching the ratio. */}
-        <div className="aspect-3/4 min-h-0 lg:aspect-16/10">
+        <div className="aspect-3/4 min-h-0 [--resizable-handle-width:0] lg:aspect-16/10 lg:[--resizable-handle-width:--spacing(3)]">
           <TabsContent
-            className="relative h-full focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative -mr-(--resizable-handle-width) h-full"
             value="preview"
             keepMounted
           >
-            <div className="absolute inset-0 right-2 bg-black/0.75 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 max-lg:hidden dark:bg-white/0.75 dark:[--pattern-foreground:var(--color-white)]/5" />
+            <div className="absolute inset-0 right-(--resizable-handle-width) bg-black/1 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 max-lg:hidden dark:bg-white/1 dark:[--pattern-foreground:var(--color-white)]/5" />
 
             <ResizablePanelGroup
               // Keep one browsing context across breakpoints and give it the whole width on mobile.
@@ -100,9 +96,11 @@ export function ComponentPreviewIframeViewer({
               <ResizableHandle
                 aria-label="Resize preview"
                 className={cn(
-                  "w-2 bg-transparent focus-visible:ring-2 focus-visible:ring-offset-0 max-lg:hidden",
+                  "w-(--resizable-handle-width) bg-transparent max-lg:hidden",
                   "after:top-1/2 after:left-1 after:h-12 after:w-1 after:translate-x-0 after:-translate-y-1/2 after:bg-foreground/10 after:transition-transform motion-reduce:after:transition-none",
-                  "data-[separator=active]:after:scale-y-125 data-[separator=active]:after:bg-foreground/30 data-[separator=hover]:after:bg-foreground/20"
+                  "data-[separator=active]:after:scale-y-125 data-[separator=active]:after:bg-foreground/30 data-[separator=hover]:after:bg-foreground/20",
+                  "focus-visible:ring-0 focus-visible:ring-offset-0",
+                  "focus-visible:after:ring-1 focus-visible:after:ring-ring focus-visible:after:ring-offset-1 focus-visible:after:ring-offset-background"
                 )}
                 disableDoubleClick
               />
@@ -111,10 +109,7 @@ export function ComponentPreviewIframeViewer({
             </ResizablePanelGroup>
           </TabsContent>
 
-          <TabsContent
-            className="h-full focus-visible:ring-2 focus-visible:ring-ring lg:pr-2"
-            value="code"
-          >
+          <TabsContent className="h-full" value="code">
             {code}
           </TabsContent>
         </div>
