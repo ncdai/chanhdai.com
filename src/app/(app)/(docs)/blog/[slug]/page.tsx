@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
           <h1
             data-slot="doc-title"
-            className="screen-line-bottom px-4 text-4xl font-medium tracking-tight text-balance"
+            className="screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance md:max-w-2xl"
           >
             {doc.metadata.title}
           </h1>
