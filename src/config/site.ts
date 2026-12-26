@@ -84,6 +84,8 @@ export const SOURCE_CODE_GITHUB_REPO = "ncdai/chanhdai.com"
 export const SOURCE_CODE_GITHUB_URL = "https://github.com/ncdai/chanhdai.com"
 
 export const SPONSORSHIP_URL = "https://github.com/sponsors/ncdai"
+export const POLAR_SPONSORSHIP_URL =
+  "https://buy.polar.sh/polar_cl_AN6xxf2SlS88pMV08SFLCs0iOBw8Lj8jEJqgO4QjH6A"
 
 export const UTM_PARAMS = {
   utm_source: "chanhdai.com",

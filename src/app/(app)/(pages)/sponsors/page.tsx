@@ -1,8 +1,12 @@
 import type { Metadata } from "next"
 import { addQueryParams } from "@/utils/url"
-import { ArrowUpRightIcon } from "lucide-react"
 
-import { SPONSORSHIP_URL, UTM_PARAMS, X_HANDLE } from "@/config/site"
+import {
+  POLAR_SPONSORSHIP_URL,
+  SPONSORSHIP_URL,
+  UTM_PARAMS,
+  X_HANDLE,
+} from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ds/ui/button"
@@ -28,7 +32,7 @@ import { SPONSOR_TIERS } from "@/features/sponsor/types"
 
 const title = "Sponsors"
 const description =
-  "Grateful to the sponsors who make this open-source work possible."
+  "Grateful to the sponsors who make my open-source work possible."
 
 const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
@@ -84,13 +88,36 @@ export default function Page() {
       />
 
       <div>
-        <PageHeading>
+        <PageHeading className="*:data-[slot=page-heading-description-line]:hidden">
           <PageHeadingTagline>Sponsors</PageHeadingTagline>
           <PageHeadingTitle>Backed by the community.</PageHeadingTitle>
           <PageHeadingDescription>
-            Grateful to the sponsors who make this open-source work possible.
+            Grateful to the sponsors who make my open-source work possible.
           </PageHeadingDescription>
         </PageHeading>
+
+        <div className="screen-line-top screen-line-bottom flex gap-4 px-4">
+          <Button
+            className="border-none"
+            size="sm"
+            nativeButton={false}
+            render={<a href={SPONSORSHIP_URL} target="_blank" rel="noopener" />}
+          >
+            Sponsor on GitHub
+          </Button>
+
+          <Button
+            className="border-zinc-300 dark:border-zinc-800"
+            variant="outline"
+            size="sm"
+            nativeButton={false}
+            render={
+              <a href={POLAR_SPONSORSHIP_URL} target="_blank" rel="noopener" />
+            }
+          >
+            Sponsor on Polar
+          </Button>
+        </div>
 
         <div className="h-4" />
         <div className="screen-line-bottom h-px" />
@@ -107,19 +134,6 @@ export default function Page() {
         <IndividualSponsorsGroup sponsors={INDIVIDUAL_SPONSORS} />
 
         <div className="h-4" />
-        <div className="screen-line-bottom h-px" />
-
-        <div className="flex justify-center py-4">
-          <Button
-            className="gap-2 border-none pr-2.5 pl-3"
-            size="sm"
-            nativeButton={false}
-            render={<a href={SPONSORSHIP_URL} target="_blank" rel="noopener" />}
-          >
-            Sponsor my work
-            <ArrowUpRightIcon />
-          </Button>
-        </div>
 
         <PastSponsorsGroup sponsors={PAST_SPONSORS} />
 
