@@ -1,9 +1,9 @@
 {
-  "total": 80,
+  "total": 81,
   "countByType": {
     "registry:lib": 1,
     "registry:hook": 2,
-    "registry:component": 54,
+    "registry:component": 55,
     "registry:block": 14,
     "registry:style": 9
   }

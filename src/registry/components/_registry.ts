@@ -798,6 +798,23 @@ export const components: Registry["items"] = [
     docs: "https://chanhdai.com/components/logos-swap",
   },
   {
+    name: "logos-wave",
+    type: "registry:component",
+    title: "Logos Wave",
+    description:
+      "Reveal the next set of logos in a wave that moves from left to right.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "components/logos-wave/logos-wave.tsx",
+        type: "registry:component",
+        target: "@components/logos-wave.tsx",
+      },
+    ],
+    categories: ["marketing"],
+    docs: "https://chanhdai.com/components/logos-wave",
+  },
+  {
     name: "pull-quote",
     type: "registry:component",
     title: "Pull Quote",

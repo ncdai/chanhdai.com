@@ -1027,6 +1027,27 @@
       "author": "ncdai <dai@chanhdai.com>"
     },
     {
+      "name": "logos-wave",
+      "title": "Logos Wave",
+      "description": "Reveal the next set of logos in a wave that moves from left to right.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/components/logos-wave/logos-wave.tsx",
+          "type": "registry:component",
+          "target": "@components/logos-wave.tsx"
+        }
+      ],
+      "docs": "https://chanhdai.com/components/logos-wave",
+      "categories": [
+        "marketing"
+      ],
+      "type": "registry:component",
+      "author": "ncdai <dai@chanhdai.com>"
+    },
+    {
       "name": "pull-quote",
       "title": "Pull Quote",
       "description": "Display a testimonial quote with author attribution and source link.",

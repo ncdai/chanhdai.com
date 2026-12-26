@@ -1,0 +1,150 @@
+---
+title: Logos Wave
+description: Reveal the next set of logos in a wave that moves from left to right.
+image: https://assets.chanhdai.com/images/blog/logos-wave.webp
+new: true
+createdAt: 2026-12-26
+updatedAt: 2026-12-26
+---
+
+<ComponentPreviewIframe name="logos-wave-demo" />
+
+<DocDependencies name="logos-wave" />
+
+## Features
+
+- Every five seconds, a new wave starts at the top left and continues across each row.
+- The rotation pauses when the grid is off screen or the browser tab is hidden.
+
+## Use cases
+
+- Customer logos below a pricing table.
+- Sponsor grid on a conference website.
+- Integration partners beside a sign-up form.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @ncdai/logos-wave
+```
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="logos-wave" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install motion cn
+```
+
+<Step>Add a cn helper</Step>
+
+<ComponentSource src="src/registry/lib/utils.ts" title="lib/utils.ts" />
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource name="logos-wave" title="components/logos-wave.tsx" />
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LogosWave } from "@/components/logos-wave"
+```
+
+```tsx
+<LogosWave>
+  <span>Vercel</span>
+  <span>Claude</span>
+  <span>Codex</span>
+  <span>OpenPanel</span>
+  <span>Mintlify</span>
+  <span>PostHog</span>
+  <span>Nixtla</span>
+</LogosWave>
+```
+
+The grid stays still when all the logos fit. With the default layout, seven or more logos will rotate at any width.
+
+## API reference
+
+### LogosWave
+
+<AutoTypeTable path="src/features/doc/content/props.ts" name="LogosWaveProps" />
+
+The root accepts native `div` props except `ref`.
+
+### Default layout
+
+Omit `columnCount` to let the grid adapt to the width of its container. These breakpoints use Tailwind's default container sizes.
+
+| Container width      | Columns | Rows | Logos per wave |
+| -------------------- | ------- | ---- | -------------- |
+| Below 28rem          | 2       | 3    | 6              |
+| 28rem to under 56rem | 3       | 2    | 6              |
+| 56rem and above      | 5       | 1    | 5              |
+
+## Examples
+
+### Show six logos per wave
+
+`columnCount` sets how many logos appear at once. The CSS variable `--column-count` sets how many fit in each row.
+
+This example keeps six logos visible and switches from two to three columns when the wrapper reaches 28rem.
+
+```tsx
+import { LogosWave } from "@/components/logos-wave"
+
+type Logo = {
+  name: string
+  src: string
+}
+
+export function PartnerLogos({ logos }: { logos: Logo[] }) {
+  return (
+    <div className="@container">
+      <LogosWave
+        columnCount={6}
+        className="[--column-count:2] @md:[--column-count:3]"
+      >
+        {logos.map(({ name, src }) => (
+          <img key={name} src={src} alt={name} className="h-6 w-auto" />
+        ))}
+      </LogosWave>
+    </div>
+  )
+}
+```
+
+## Accessibility
+
+- With `prefers-reduced-motion`, all logos appear in a static grid.
+- Use the company name as the image's `alt` text. For inline SVGs, use `role="img"` and `aria-label`.
+- If a static list already names every company, set `aria-hidden="true"` on the decorative wave.
+- When the wave appears alongside other content, let readers pause it or switch to a static list.
+
+## Credits
+
+- [Tailark](https://tailark.com/pricing)

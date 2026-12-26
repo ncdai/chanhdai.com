@@ -22,6 +22,7 @@ import type {
 import type { IpodClassic } from "@/registry/components/ipod-classic"
 import type { LogosFlip } from "@/registry/components/logos-flip"
 import type { LogosSwap } from "@/registry/components/logos-swap"
+import type { LogosWave } from "@/registry/components/logos-wave"
 import type { MiddleTruncation } from "@/registry/components/middle-truncation/middle-truncation"
 import type {
   PaymentCard,
@@ -157,6 +158,11 @@ export type LogosFlipProps = Omit<
 
 export type LogosSwapProps = Omit<
   ComponentProps<typeof LogosSwap>,
+  keyof Omit<ComponentProps<"div">, "children">
+>
+
+export type LogosWaveProps = Omit<
+  ComponentProps<typeof LogosWave>,
   keyof Omit<ComponentProps<"div">, "children">
 >
 

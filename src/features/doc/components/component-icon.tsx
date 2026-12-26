@@ -31,6 +31,7 @@ import {
   TerminalIcon,
   VibrateIcon,
   WalletCardsIcon,
+  WavesIcon,
   ZapIcon,
 } from "lucide-react"
 
@@ -269,6 +270,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   ),
   "logos-flip": <SquareCenterlineDashedVertical />,
   "logos-swap": <ArrowUpDownIcon />,
+  "logos-wave": <WavesIcon />,
   "swipe-actions": (
     <svg
       viewBox="0 0 24 24"
