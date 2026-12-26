@@ -693,6 +693,23 @@ export const Index: Record<string, any> = {
     categories: ["marketing"],
     meta: undefined,
   },
+  "logos-wave": {
+    name: "logos-wave",
+    description: "Reveal the next set of logos in a wave that moves from left to right.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/components/logos-wave/logos-wave.tsx",
+      type: "registry:component",
+      target: "@components/logos-wave.tsx",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/components/logos-wave/logos-wave.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "logos-wave"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: ["marketing"],
+    meta: undefined,
+  },
   "pull-quote": {
     name: "pull-quote",
     description: "Display a testimonial quote with author attribution and source link.",
@@ -2345,6 +2362,23 @@ export const Index: Record<string, any> = {
     }),
     categories: undefined,
     meta: {"previewClassName":"container mx-auto min-h-svh place-items-center-safe content-center-safe"},
+  },
+  "logos-wave-demo": {
+    name: "logos-wave-demo",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/logos-wave-demo.tsx",
+      type: "registry:example",
+      target: "",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/logos-wave-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "logos-wave-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: {"previewClassName":"grid min-h-svh grid-cols-1 place-items-center-safe content-center-safe p-4"},
   },
   "pull-quote-demo": {
     name: "pull-quote-demo",

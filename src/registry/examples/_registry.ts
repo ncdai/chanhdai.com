@@ -670,6 +670,21 @@ export const examples: Registry["items"] = [
     },
   },
   {
+    name: "logos-wave-demo",
+    type: "registry:example",
+    registryDependencies: [getRegistryItemUrl("logos-wave")],
+    files: [
+      {
+        path: "examples/logos-wave-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    meta: {
+      previewClassName:
+        "grid min-h-svh grid-cols-1 place-items-center-safe content-center-safe p-4",
+    },
+  },
+  {
     name: "pull-quote-demo",
     type: "registry:example",
     registryDependencies: [getRegistryItemUrl("pull-quote")],
