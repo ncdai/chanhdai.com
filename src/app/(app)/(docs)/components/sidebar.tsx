@@ -70,7 +70,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
       */}
       <div
         className={cn(
-          "relative flex flex-col",
+          "flex flex-col",
           "h-[calc(100svh-var(--sidebar-top)-(--spacing(4)))] w-(--sidebar-width)",
           "translate-x-0 in-data-[sidebar-open=false]:-translate-x-[calc(var(--sidebar-width))]",
           "transition-[translate] duration-350 ease-[cubic-bezier(0.24,0.88,0.28,0.92)]"
@@ -81,27 +81,10 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
         <div
           data-sidebar-scroll-area=""
           inert={!isOpen}
-          className="no-scrollbar grow scroll-fade overflow-x-clip overflow-y-auto overscroll-contain pt-9.5"
+          className="no-scrollbar grow scroll-fade overflow-x-clip overflow-y-auto overscroll-contain pt-29 scroll-fade-t-25"
         >
           {children}
         </div>
-
-        {/*
-          Pointer-only rail toggle, hidden from assistive technology on
-          purpose: the trigger button with the S hotkey is the accessible
-          control.
-        */}
-        <button
-          type="button"
-          aria-hidden="true"
-          tabIndex={-1}
-          onClick={toggleSidebar}
-          className={cn(
-            "absolute inset-y-9.5 -right-3 w-4 cursor-pointer",
-            "after:absolute after:inset-y-0 after:right-1 after:w-1",
-            "after:transition-[background-color] after:ease-out hover:after:bg-foreground/20"
-          )}
-        />
       </div>
     </div>
   )
@@ -153,7 +136,7 @@ export function SidebarContent({ items }: { items: MenuItem<Route>[] }) {
 
   return (
     <div
-      className="flex flex-col gap-2 py-5.25 pr-0.5 pl-3"
+      className="flex flex-col gap-2 py-5 pr-0.5 pl-3"
       style={
         {
           "--normal-line-width": `${lineVariants.normal.width}px`,
