@@ -4,7 +4,7 @@
 
 "use client"
 
-import { memo, useEffect, useRef } from "react"
+import { memo, useCallback, useEffect, useRef } from "react"
 import type { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -99,21 +99,35 @@ type MenuItem<T extends string = string> = {
 export function SidebarContent({ items }: { items: MenuItem<Route>[] }) {
   const pathname = usePathname()
 
-  const itemActiveRef = useRef<HTMLAnchorElement | null>(null)
+  const contentRef = useRef<HTMLDivElement | null>(null)
+  const pendingHref = useRef<Route | null>(null)
   const hasCentered = useRef(false)
 
+  const handleItemNavigate = useCallback((href: Route) => {
+    pendingHref.current = href
+  }, [])
+
   useEffect(() => {
-    const item = itemActiveRef.current
+    // Motion attaches refs only on mount, so a ref moved between links would
+    // keep pointing at the first active one.
+    const item = contentRef.current?.querySelector('[aria-current="page"]')
     const scrollArea = item?.closest("[data-sidebar-scroll-area]")
     if (!item || !scrollArea) return
+
+    let keepPosition = pendingHref.current === pathname
+    pendingHref.current = null
 
     const revealItem = () => {
       const area = scrollArea.getBoundingClientRect()
       if (!area.height) return
 
       const link = item.getBoundingClientRect()
-      // Keep visible links under the pointer when navigating via the sidebar.
-      const inset = parseFloat(getComputedStyle(scrollArea).paddingTop)
+      // Keep the link under the pointer on navigation, but respect the fade on resize.
+      const inset = keepPosition
+        ? 0
+        : parseFloat(getComputedStyle(scrollArea).paddingTop)
+      keepPosition = false
+
       if (
         hasCentered.current &&
         link.top >= area.top + inset &&
@@ -136,6 +150,7 @@ export function SidebarContent({ items }: { items: MenuItem<Route>[] }) {
 
   return (
     <div
+      ref={contentRef}
       className="flex flex-col gap-2 py-5 pr-0.5 pl-3"
       style={
         {
@@ -146,12 +161,12 @@ export function SidebarContent({ items }: { items: MenuItem<Route>[] }) {
       {items.map((item, index) => (
         <SidebarMenuItem
           key={item.href}
-          ref={item.href === pathname ? itemActiveRef : undefined}
           title={item.title}
           href={item.href}
           isNew={item.isNew}
           isActive={item.href === pathname}
           isLast={index === items.length - 1}
+          onNavigate={handleItemNavigate}
         />
       ))}
     </div>
@@ -167,24 +182,24 @@ const lineVariants = {
 }
 
 const SidebarMenuItem = memo(function SidebarMenuItem({
-  ref,
   title,
   href,
   isNew = false,
   isActive = false,
   isLast = false,
+  onNavigate,
 }: MenuItem<Route> & {
-  ref?: React.Ref<HTMLAnchorElement>
   isActive?: boolean
   isLast?: boolean
+  onNavigate: (href: Route) => void
 }) {
   return (
     <>
       <MotionLink
-        ref={ref}
         aria-current={isActive ? "page" : undefined}
         className="group relative flex h-px items-center gap-3 after:absolute after:top-1/2 after:left-0 after:size-full after:-translate-y-1/2 after:p-3.5"
         href={href}
+        onNavigate={() => onNavigate(href)}
         // Avoid fetching every visible doc in the sidebar.
         prefetch={false}
         initial={false}
