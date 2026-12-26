@@ -81,7 +81,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
         <div
           data-sidebar-scroll-area=""
           inert={!isOpen}
-          className="no-scrollbar grow scroll-fade overflow-x-clip overflow-y-auto overscroll-contain pt-10.25"
+          className="no-scrollbar grow scroll-fade overflow-x-clip overflow-y-auto overscroll-contain pt-9.5"
         >
           {children}
         </div>

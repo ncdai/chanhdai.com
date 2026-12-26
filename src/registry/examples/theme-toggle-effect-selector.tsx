@@ -1,13 +1,6 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useState } from "react"
-import {
-  Circle,
-  CircleDashed,
-  Diamond,
-  Triangle,
-  TriangleDashed,
-} from "lucide-react"
 
 import {
   Select,
@@ -38,25 +31,22 @@ export function ThemeToggleEffectSelector() {
 
   return (
     <Select
+      items={ITEMS}
       value={effectName}
       onValueChange={(selectedEffect) =>
         setEffectName(selectedEffect as EffectName)
       }
     >
-      <SelectTrigger
-        className="w-50 *:data-[slot=select-value]:gap-2"
-        aria-label="Select Effect"
-      >
+      <SelectTrigger className="w-50" aria-label="Select Effect">
         <SelectValue placeholder="Effect" />
       </SelectTrigger>
 
       <SelectContent>
         <SelectGroup>
           <SelectLabel>Effect</SelectLabel>
-          {Object.entries(EFFECTS).map(([effectKey, effect]) => (
-            <SelectItem key={effectKey} value={effectKey}>
-              {effect.icon}
-              {effect.title}
+          {ITEMS.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -84,7 +74,6 @@ function addEffectStyle(doc: Document, cssText: string, styleId: string) {
 const EFFECTS = {
   triangle: {
     title: "Triangle",
-    icon: <Triangle />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -111,7 +100,6 @@ const EFFECTS = {
   },
   "triangle-blur": {
     title: "Triangle Blur",
-    icon: <TriangleDashed />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -138,7 +126,6 @@ const EFFECTS = {
   },
   circle: {
     title: "Circle",
-    icon: <Circle />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -165,7 +152,6 @@ const EFFECTS = {
   },
   "circle-blur": {
     title: "Circle Blur",
-    icon: <CircleDashed />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -196,7 +182,6 @@ const EFFECTS = {
   },
   "circle-blur-top-left": {
     title: "Circle Blur Top Left",
-    icon: <CircleDashed />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -226,7 +211,6 @@ const EFFECTS = {
   },
   polygon: {
     title: "Polygon",
-    icon: <Diamond />,
     css: `
       ::view-transition-group(root) {
         animation-duration: 0.7s;
@@ -268,7 +252,6 @@ const EFFECTS = {
   },
   "polygon-gradient": {
     title: "Polygon Gradient",
-    icon: <Diamond />,
     css: `
       ::view-transition-group(root) {
         animation-timing-function: var(--expo-out);
@@ -296,3 +279,8 @@ const EFFECTS = {
     `,
   },
 }
+
+const ITEMS = Object.entries(EFFECTS).map(([effectKey, effect]) => ({
+  label: effect.title,
+  value: effectKey,
+}))

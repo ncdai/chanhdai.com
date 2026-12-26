@@ -1647,7 +1647,7 @@ export const Index: Record<string, any> = {
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
-    meta: undefined,
+    meta: {"previewClassName":""},
   },
   "shimmering-text-demo": {
     name: "shimmering-text-demo",
