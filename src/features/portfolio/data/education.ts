@@ -4,13 +4,13 @@ export const EDUCATION: Education[] = [
   {
     id: "hcmus",
     school: "VNUHCM – University of Science",
-    degree: "Bachelor’s degree",
+    degree: "Bachelor of Science",
     fieldOfStudy: "Information Systems",
     period: {
-      start: "08.2018",
-      end: "08.2026",
+      start: "09.2018",
+      end: "12.2026",
     },
-    description: `- Graduated with a bachelor’s degree in Information Systems.
+    description: `- Completed the Bachelor of Science program in Information Systems.
 - Language Proficiency: B1 level in English (CEFR).
 - Achieved several awards, including:
   - Bronze Medal — 10th Design, Manufacturing, and Application Award 2022
