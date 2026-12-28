@@ -1,9 +1,9 @@
 "use client"
 
+import { play } from "@anaarsonist/ruido"
 import { MoonIcon, SunMediumIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { Button } from "@/components/ui/button"
 
 /** @internal */
@@ -12,14 +12,12 @@ import { ThemeToggleEffectSelector } from "./theme-toggle-effect-selector"
 export default function ThemeToggleEffectDemo() {
   const { resolvedTheme, setTheme } = useTheme()
 
-  const [click] = useClickSound()
-
   const switchTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
   }
 
   const handleThemeToggleClick = () => {
-    click()
+    play("toggle")
     if (!document.startViewTransition) switchTheme()
     else document.startViewTransition(switchTheme)
   }

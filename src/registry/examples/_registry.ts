@@ -434,6 +434,7 @@ export const examples: Registry["items"] = [
   {
     name: "theme-toggle-effect-demo",
     type: "registry:example",
+    dependencies: ["@anaarsonist/ruido"],
     files: [
       {
         path: "examples/theme-toggle-effect-demo.tsx",

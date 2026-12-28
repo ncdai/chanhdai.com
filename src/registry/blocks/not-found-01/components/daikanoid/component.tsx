@@ -30,13 +30,24 @@ import { UI } from "./ui"
 export function Daikanoid({
   className,
   defaultLogo,
+  soundEnabled = true,
   ...props
 }: Omit<React.ComponentPropsWithRef<"canvas">, "children"> & {
   defaultLogo?: string
+  /** If false, the game plays silently. Can change mid-game. Default: true */
+  soundEnabled?: boolean
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shouldReduceMotion = useReducedMotion()
   const { resolvedTheme } = useTheme()
+
+  // A ref, so toggling sound does not re-run the effect and restart the game.
+  const enableSounds = soundEnabled && !shouldReduceMotion
+  const enableSoundsRef = useRef(enableSounds)
+
+  useEffect(() => {
+    enableSoundsRef.current = enableSounds
+  }, [enableSounds])
 
   useEffect(() => {
     loadColors()
@@ -47,7 +58,9 @@ export function Daikanoid({
       canvas: null,
 
       enableGame: false,
-      enableSounds: !shouldReduceMotion,
+      get enableSounds() {
+        return enableSoundsRef.current
+      },
 
       score: 0,
       bricks: [],
@@ -163,7 +176,7 @@ export function Daikanoid({
       window.removeEventListener("keypress", handleKeyPress)
       p5Instance.remove()
     }
-  }, [shouldReduceMotion, resolvedTheme, defaultLogo])
+  }, [resolvedTheme, defaultLogo])
 
   return (
     <canvas

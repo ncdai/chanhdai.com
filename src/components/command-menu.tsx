@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { copyToClipboardWithEvent } from "@/utils/copy"
+import { copyWithFeedback } from "@/utils/copy"
+import { play } from "@anaarsonist/ruido"
 import { useRouter } from "@bprogress/next/app"
 import {
   Bookmark02Icon,
@@ -27,15 +28,16 @@ import {
   TextFontIcon,
   TextInitialIcon,
   TypeOutlineIcon,
+  VolumeHighIcon,
+  VolumeOffIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { useTiks } from "@rexa-developer/tiks/react"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
-import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
+import { useSoundPreference } from "@/hooks/use-sound-preference"
 import { toast } from "@/components/ui/toast"
 import {
   CommandDialog,
@@ -247,34 +249,38 @@ export function CommandMenu({
   const [selectedCommandKind, setSelectedCommandKind] =
     useState<CommandKind | null>(null)
 
-  const [click] = useClickSound()
+  const { isSoundEnabled, toggleSound } = useSoundPreference()
 
-  const { success: tiksSuccess } = useTiks()
+  // Commands with a sound of their own call `setOpen` instead, so that one
+  // action never plays two sounds.
+  const handleOpenChange = useCallback((nextOpen: boolean) => {
+    setOpen(nextOpen)
+    play(nextOpen ? "open" : "close", { emphasis: "subtle" })
+  }, [])
 
   useHotkeys(
     "mod+k, slash",
     (e) => {
       e.preventDefault()
 
-      setOpen((open) => {
-        if (!open) {
-          trackEvent({
-            name: "open_command_menu",
-            properties: {
-              method: "keyboard",
-              key: e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k",
-            },
-          })
-        }
-        return !open
-      })
+      if (!open) {
+        trackEvent({
+          name: "open_command_menu",
+          properties: {
+            method: "keyboard",
+            key: e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k",
+          },
+        })
+      }
+
+      handleOpenChange(!open)
     },
     { enabled: enabledHotkeys }
   )
 
   const handleOpenLink = useCallback(
     (href: string, openInNewTab = false) => {
-      setOpen(false)
+      handleOpenChange(false)
 
       trackEvent({
         name: "command_menu_action",
@@ -291,28 +297,23 @@ export function CommandMenu({
         router.push(href)
       }
     },
-    [router]
+    [handleOpenChange, router]
   )
 
-  const handleCopyText = useCallback(
-    (text: string, message: string) => {
-      setOpen(false)
-      copyToClipboardWithEvent(text, {
-        name: "command_menu_action",
-        properties: {
-          action: "copy",
-          text: text,
-        },
-      })
-      toast.add({ type: "success", title: message })
-      tiksSuccess()
-    },
-    [tiksSuccess]
-  )
+  const handleCopyText = useCallback((text: string, message: string) => {
+    setOpen(false)
+    void copyWithFeedback(text, message, {
+      name: "command_menu_action",
+      properties: {
+        action: "copy",
+        text: text,
+      },
+    })
+  }, [])
 
   const createThemeHandler = useCallback(
     (theme: "light" | "dark" | "system") => () => {
-      click()
+      play("toggle")
       setOpen(false)
 
       trackEvent({
@@ -325,8 +326,27 @@ export function CommandMenu({
 
       setTheme(theme)
     },
-    [click, setTheme]
+    [setTheme]
   )
+
+  const handleToggleSound = () => {
+    const isEnabled = toggleSound()
+    setOpen(false)
+
+    trackEvent({
+      name: "command_menu_action",
+      properties: {
+        action: "toggle_sound",
+        enabled: isEnabled,
+      },
+    })
+
+    // Turning sound off is silent, so the toast is the only confirmation.
+    toast.add({
+      type: "success",
+      title: isEnabled ? "Sound turned on" : "Sound turned off",
+    })
+  }
 
   const components = useMemo(
     () =>
@@ -457,7 +477,7 @@ export function CommandMenu({
     <>
       <CommandMenuTrigger
         onClick={() => {
-          setOpen(true)
+          handleOpenChange(true)
           trackEvent({
             name: "open_command_menu",
             properties: {
@@ -467,7 +487,7 @@ export function CommandMenu({
         }}
       />
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog open={open} onOpenChange={handleOpenChange}>
         <CommandMenuInput />
 
         <div className="bg-background ring-1 ring-border">
@@ -577,6 +597,20 @@ export function CommandMenu({
               >
                 <HugeiconsIcon icon={ComputerIcon} strokeWidth={1.75} />
                 System
+              </CommandMenuItem>
+            </CommandGroup>
+
+            <CommandGroup heading="Sound">
+              <CommandMenuItem
+                keywords={["mute", "unmute", "audio", "volume"]}
+                onHighlight={handleCommandHighlight}
+                onSelect={handleToggleSound}
+              >
+                <HugeiconsIcon
+                  icon={isSoundEnabled ? VolumeOffIcon : VolumeHighIcon}
+                  strokeWidth={1.75}
+                />
+                {isSoundEnabled ? "Turn Off Sound" : "Turn On Sound"}
               </CommandMenuItem>
             </CommandGroup>
 

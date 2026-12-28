@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { Suspense } from "react"
 import { catchError } from "next/error"
 import { useTheme } from "next-themes"
 
@@ -11,6 +11,7 @@ import { Index } from "@/registry/__index__"
 import { ComponentPreviewError } from "./component-preview-error"
 import { ComponentPreviewLoading } from "./component-preview-loading"
 import { ComponentPreviewToolbar } from "./component-preview-toolbar"
+import { usePreviewTabs } from "./use-preview-tabs"
 
 // Reset just the client demo, leaving the document and its other demos intact.
 const ComponentPreviewBoundary = catchError((_, { reset }) => (
@@ -36,8 +37,7 @@ export function ComponentPreviewTabs({
   code: React.ReactNode
 }) {
   const { resolvedTheme } = useTheme()
-  const [view, setView] = useState("preview")
-  const [revision, setRevision] = useState(0)
+  const { view, revision, selectView, refresh } = usePreviewTabs()
   const Preview = Index[name]?.component
 
   return (
@@ -46,14 +46,8 @@ export function ComponentPreviewTabs({
       className={cn("not-prose my-[1.25em]", className)}
       {...props}
     >
-      <Tabs value={view} onValueChange={setView}>
-        <ComponentPreviewToolbar
-          name={name}
-          onRefresh={() => {
-            setView("preview")
-            setRevision((value) => value + 1)
-          }}
-        />
+      <Tabs value={view} onValueChange={selectView}>
+        <ComponentPreviewToolbar name={name} onRefresh={refresh} />
 
         <TabsContent value="preview">
           <div

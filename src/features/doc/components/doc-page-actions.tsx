@@ -3,7 +3,7 @@
 "use client"
 
 import { useMemo, useRef, useState } from "react"
-import { useTiks } from "@rexa-developer/tiks/react"
+import { play } from "@anaarsonist/ruido"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 import { ChevronDownIcon } from "lucide-react"
 
@@ -38,8 +38,6 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
   const [isCopying, setIsCopying] = useState(false)
   const operationRef = useRef(false)
 
-  const { success, error } = useTiks()
-
   const handleCopy = async () => {
     if (operationRef.current) return
 
@@ -57,7 +55,10 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
         await navigator.clipboard.write([
           new ClipboardItem({
             "text/plain": fetch(markdownUrl)
-              .then((res) => res.text())
+              .then((res) => {
+                if (!res.ok) throw new Error("Failed to load Markdown")
+                return res.text()
+              })
               .then((content) => {
                 cache.set(markdownUrl, content)
                 return content
@@ -65,10 +66,10 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
           }),
         ])
       }
-      success()
+      play("success", { emphasis: "subtle" })
       setState("done")
     } catch {
-      error()
+      play("error")
       setState("error")
     } finally {
       clearTimeout(loadingTimer)

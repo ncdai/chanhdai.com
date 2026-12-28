@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react"
 import { getRegistryItemNamespace } from "@/utils/registry"
+import { play } from "@anaarsonist/ruido"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
@@ -177,6 +178,7 @@ function BlockViewerProvider({
         <Tabs
           value={view}
           onValueChange={(value) => {
+            play("select")
             setView(value as View)
             trackEvent({
               name: "block_viewer_tab_change",

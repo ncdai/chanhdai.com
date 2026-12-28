@@ -1,5 +1,7 @@
 "use client"
 
+import { play } from "@anaarsonist/ruido"
+
 import { cn } from "@/lib/utils"
 import type { InstallationType } from "@/hooks/use-config"
 import { useConfig } from "@/hooks/use-config"
@@ -21,6 +23,7 @@ export function CodeTabs({
       )}
       value={installationType}
       onValueChange={(value) => {
+        play("select")
         setConfig((prev) => ({
           ...prev,
           installationType: value as InstallationType,

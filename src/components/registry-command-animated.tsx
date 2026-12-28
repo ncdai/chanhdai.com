@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import { play } from "@anaarsonist/ruido"
 import { motion } from "motion/react"
 
 import { registryConfig } from "@/config/registry"
@@ -46,6 +47,7 @@ export function RegistryCommandAnimated() {
         className="gap-0"
         value={packageManager}
         onValueChange={(value) => {
+          play("select")
           setPackageManager(value as PackageManager)
         }}
       >

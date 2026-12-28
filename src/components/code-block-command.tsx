@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
+import { play } from "@anaarsonist/ruido"
 
 import type { NpmCommands } from "@/types/unist"
 import type { PackageManager } from "@/hooks/use-package-manager"
@@ -40,6 +41,7 @@ export function CodeBlockCommand({
         className="gap-0"
         value={packageManager}
         onValueChange={(value) => {
+          play("select")
           setPackageManager(value as PackageManager)
         }}
       >

@@ -4,6 +4,7 @@ import { useCallback, useState } from "react"
 import type { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { play } from "@anaarsonist/ruido"
 
 import type { NavItem } from "@/types/nav"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -24,6 +25,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
 
   const handleOpenChange = useCallback((open: boolean) => {
     haptic()
+    play(open ? "open" : "close", { emphasis: "subtle" })
     setOpen(open)
   }, [])
 

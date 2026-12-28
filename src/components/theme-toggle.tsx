@@ -1,10 +1,10 @@
 "use client"
 
+import { play } from "@anaarsonist/ruido"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { META_THEME_COLORS } from "@/config/site"
-import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import {
   Tooltip,
@@ -22,12 +22,10 @@ export function ThemeToggle() {
 
   const { setMetaColor } = useMetaColor()
 
-  const [click] = useClickSound()
-
   const switchTheme = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark"
 
-    click()
+    play("toggle")
     setTheme(next === systemTheme ? "system" : next)
     setMetaColor(
       resolvedTheme === "dark"

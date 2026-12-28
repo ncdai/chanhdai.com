@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef } from "react"
+import { play } from "@anaarsonist/ruido"
 import type { Transition } from "motion/react"
 import {
   motion,
@@ -10,9 +11,6 @@ import {
   useSpring,
   useTransform,
 } from "motion/react"
-
-import { metalClickSound } from "@/lib/soundcn/metal-click"
-import { useSound } from "@/hooks/soundcn/use-sound"
 
 const transition: Transition = {
   type: "spring",
@@ -44,8 +42,6 @@ export function SpotlightLogo() {
   }
 
   const ref = useRef<SVGSVGElement>(null)
-
-  const [play] = useSound(metalClickSound)
 
   const shouldReduceMotion = useReducedMotion()
   const isInView = useInView(ref, { margin: "80px" })
@@ -96,7 +92,7 @@ export function SpotlightLogo() {
       aria-hidden
       initial="normal"
       whileTap="pressed"
-      onTap={() => play()}
+      onTap={() => play("tap", { emphasis: "strong" })}
     >
       <defs>
         <pattern

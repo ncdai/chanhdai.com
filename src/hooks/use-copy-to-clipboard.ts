@@ -1,7 +1,7 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
-import { useTiks } from "@rexa-developer/tiks/react"
+import { useCallback, useEffect, useState } from "react"
+import { play } from "@anaarsonist/ruido"
 import { useWebHaptics } from "web-haptics/react"
 
 export type CopyState = "idle" | "done" | "error"
@@ -17,45 +17,37 @@ export function useCopyToClipboard({
   onCopyError,
   resetDelay = 1500,
 }: UseCopyToClipboardOptions = {}) {
-  const [state, setState] = useState<CopyState>("idle")
-  const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
+  // A new result restarts the timer even for consecutive successful copies.
+  const [result, setResult] = useState<{ state: CopyState }>({ state: "idle" })
   const { trigger: haptic } = useWebHaptics()
-  const { success: tiksSuccess, error: tiksError } = useTiks()
+
+  useEffect(() => {
+    if (result.state === "idle") return
+    const timer = setTimeout(() => setResult({ state: "idle" }), resetDelay)
+    return () => clearTimeout(timer)
+  }, [result, resetDelay])
 
   const copy = useCallback(
     async (text: string | (() => string)) => {
-      // Clear any pending reset
-      if (resetTimeoutRef.current) {
-        clearTimeout(resetTimeoutRef.current)
-      }
-
+      let finalText: string
       try {
-        const finalText = typeof text === "function" ? text() : text
+        finalText = typeof text === "function" ? text() : text
         await navigator.clipboard.writeText(finalText)
-
-        setState("done")
-
-        haptic("success")
-        tiksSuccess()
-
-        onCopySuccess?.(finalText)
       } catch (error) {
-        setState("error")
-
+        setResult({ state: "error" })
         haptic("error")
-        tiksError()
-
+        play("error")
         onCopyError?.(error instanceof Error ? error : new Error("Copy failed"))
-      } finally {
-        // Schedule reset to idle
-        resetTimeoutRef.current = setTimeout(() => {
-          setState("idle")
-        }, resetDelay)
+        return
       }
+
+      setResult({ state: "done" })
+      haptic("success")
+      play("success", { emphasis: "subtle" })
+      onCopySuccess?.(finalText)
     },
-    [onCopySuccess, onCopyError, haptic, tiksSuccess, tiksError, resetDelay]
+    [onCopySuccess, onCopyError, haptic]
   )
 
-  return { state, copy } as const
+  return { state: result.state, copy } as const
 }

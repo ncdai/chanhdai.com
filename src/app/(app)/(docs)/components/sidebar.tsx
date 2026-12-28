@@ -8,10 +8,12 @@ import { memo, useCallback, useEffect, useRef } from "react"
 import type { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { play } from "@anaarsonist/ruido"
 import { motion } from "motion/react"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { cn } from "@/lib/utils"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import { useSidebarOpen } from "@/hooks/use-sidebar-open"
 import { Button } from "@/components/ds/ui/button"
 import { Kbd } from "@/components/ds/ui/kbd"
@@ -26,7 +28,15 @@ import { SidebarIcon } from "./sidebar-icon"
 export function Sidebar({ children }: { children: React.ReactNode }) {
   const { isOpen, toggleSidebar } = useSidebarOpen()
 
-  useHotkeys("s", toggleSidebar)
+  // Matches `max-xl:hidden` below: a hidden sidebar must not react to the key.
+  const isVisible = useMediaQuery("(min-width: 80rem)")
+
+  const handleToggle = () => {
+    play("toggle")
+    toggleSidebar()
+  }
+
+  useHotkeys("s", handleToggle, { enabled: isVisible })
 
   return (
     <div
@@ -49,7 +59,7 @@ export function Sidebar({ children }: { children: React.ReactNode }) {
               size="icon-sm"
               aria-label="Toggle sidebar"
               aria-expanded={isOpen}
-              onClick={toggleSidebar}
+              onClick={handleToggle}
             >
               <SidebarIcon />
             </Button>

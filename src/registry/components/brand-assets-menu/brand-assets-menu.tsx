@@ -1,6 +1,6 @@
 "use client"
 
-import { useTiks } from "@rexa-developer/tiks/react"
+import { play } from "@anaarsonist/ruido"
 import { DownloadIcon, SquareDashedIcon, TypeIcon } from "lucide-react"
 
 import {
@@ -29,8 +29,6 @@ export function BrandAssetsMenu({
   brandAssetsURL,
   children,
 }: BrandAssetsMenuProps) {
-  const { success } = useTiks()
-
   return (
     <ContextMenu>
       <ContextMenuTrigger render={children} />
@@ -38,9 +36,7 @@ export function BrandAssetsMenu({
       <ContextMenuContent className="w-fit">
         <ContextMenuItem
           onClick={() => {
-            copyText(logomarkSVG)
-            toast.add({ type: "success", title: "Logomark as SVG copied" })
-            success()
+            void copySVG(logomarkSVG, "Logomark as SVG copied")
           }}
         >
           {logomark}
@@ -49,9 +45,7 @@ export function BrandAssetsMenu({
 
         <ContextMenuItem
           onClick={() => {
-            copyText(logotypeSVG)
-            toast.add({ type: "success", title: "Logotype as SVG copied" })
-            success()
+            void copySVG(logotypeSVG, "Logotype as SVG copied")
           }}
         >
           <TypeIcon />
@@ -91,11 +85,15 @@ export function BrandAssetsMenu({
   )
 }
 
-const copyText = async (text: string) => {
+async function copySVG(svg: string, successMessage: string) {
   try {
-    await navigator.clipboard.writeText(text)
-    return true
+    await navigator.clipboard.writeText(svg)
   } catch {
-    return false
+    toast.add({ type: "error", title: "Failed to copy SVG" })
+    play("error")
+    return
   }
+
+  toast.add({ type: "success", title: successMessage })
+  play("success", { emphasis: "subtle" })
 }

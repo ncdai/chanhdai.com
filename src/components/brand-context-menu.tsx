@@ -1,11 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { copyText } from "@/utils/copy"
-import { useTiks } from "@rexa-developer/tiks/react"
+import { copyWithFeedback } from "@/utils/copy"
 import { ArrowUpRight, Download, SquareDashed, Type } from "lucide-react"
 
-import { toast } from "@/components/ui/toast"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -18,8 +16,6 @@ import { ChanhDaiMark, getMarkSVG } from "./chanhdai-mark"
 import { getWordmarkSVG } from "./chanhdai-wordmark"
 
 export function BrandContextMenu({ children }: { children: React.ReactNode }) {
-  const { success } = useTiks()
-
   return (
     <ContextMenu>
       <ContextMenuTrigger>{children}</ContextMenuTrigger>
@@ -34,9 +30,7 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
 
         <ContextMenuItem
           onClick={() => {
-            copyText(getMarkSVG())
-            toast.add({ type: "success", title: "Mark as SVG copied" })
-            success()
+            void copyWithFeedback(getMarkSVG(), "Mark as SVG copied")
           }}
         >
           <ChanhDaiMark />
@@ -45,9 +39,7 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
 
         <ContextMenuItem
           onClick={() => {
-            copyText(getWordmarkSVG())
-            toast.add({ type: "success", title: "Logotype as SVG copied" })
-            success()
+            void copyWithFeedback(getWordmarkSVG(), "Logotype as SVG copied")
           }}
         >
           <Type />

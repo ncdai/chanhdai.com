@@ -5,7 +5,7 @@ export interface UseSoundOptions {
   playbackRate?: number
   /** If true, calling play() stops current playback first. Default: false */
   interrupt?: boolean
-  /** If false, play() does nothing. Useful for user preferences. Default: true */
+  /** If false, stop active and pending playback and skip preload. Default: true */
   soundEnabled?: boolean
   /**
    * When true, audio is not fetched until the first play() call.
@@ -23,10 +23,12 @@ export interface UseSoundOptions {
   onStop?: () => void
 }
 
-export type PlayFunction = (overrides?: {
-  volume?: number
-  playbackRate?: number
-}) => void
+export type PlayOverrides = Pick<UseSoundOptions, "volume" | "playbackRate"> & {
+  /** Skip this play if the audio is still loading. Default: false */
+  onlyIfReady?: boolean
+}
+
+export type PlayFunction = (overrides?: PlayOverrides) => void
 
 export interface SoundControls {
   stop: () => void
