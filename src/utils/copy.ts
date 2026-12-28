@@ -1,18 +1,23 @@
+import { play } from "@anaarsonist/ruido"
+
 import type { Event } from "@/lib/events"
 import { trackEvent } from "@/lib/events"
+import { toast } from "@/components/ui/toast"
 
-export const copyText = async (text: string) => {
+export async function copyWithFeedback(
+  text: string,
+  successMessage: string,
+  event?: Event
+) {
   try {
     await navigator.clipboard.writeText(text)
-    return true
   } catch {
-    return false
+    toast.add({ type: "error", title: "Failed to copy to clipboard" })
+    play("error")
+    return
   }
-}
 
-export function copyToClipboardWithEvent(value: string, event?: Event) {
-  if (event) {
-    trackEvent(event)
-  }
-  return copyText(value)
+  toast.add({ type: "success", title: successMessage })
+  play("success", { emphasis: "subtle" })
+  if (event) trackEvent(event)
 }

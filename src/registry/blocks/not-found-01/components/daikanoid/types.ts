@@ -6,7 +6,7 @@ export interface GameState {
   canvas: p5.Renderer | null
 
   enableGame: boolean
-  enableSounds: boolean
+  readonly enableSounds: boolean
 
   score: number
   bricks: Brick[]

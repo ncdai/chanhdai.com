@@ -170,6 +170,9 @@ importers:
 
   .:
     dependencies:
+      '@anaarsonist/ruido':
+        specifier: ^0.2.4
+        version: 0.2.4(react@19.3.1)
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@date-fns/tz@1.4.1)(@types/react@19.3.4)(date-fns@4.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -206,9 +209,6 @@ importers:
       '@ramka/react':
         specifier: ^0.0.2
         version: 0.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@rexa-developer/tiks':
-        specifier: ^0.1.9
-        version: 0.1.9(react@19.3.1)
       '@tabler/icons-react':
         specifier: ^3.42.0
         version: 3.42.0(react@19.3.1)
@@ -456,6 +456,17 @@ packages:
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
+
+  '@anaarsonist/ruido@0.2.4':
+    resolution: {integrity: sha512-UyNgeq6W11hl2yO0lRcBcrXDpfuWEPXS241dS1+/p9LY+fJUOEDH6oUT0eioVjkEW80bp+SQocn57+hZaLhLvQ==}
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@babel/code-frame@7.29.0':
     resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}
@@ -2238,17 +2249,6 @@ packages:
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
-
-  '@rexa-developer/tiks@0.1.9':
-    resolution: {integrity: sha512-S+61g1fKLZgxQD5u5pFfFVtWdrYEadnd1hzlk8E283AU8mXL4xxCvUU7GrawWlDA3TtlFSzw2icTuBmZlcPKQQ==}
-    peerDependencies:
-      react: '>=18.0.0'
-      vue: '>=3.0.0'
-    peerDependenciesMeta:
-      react:
-        optional: true
-      vue:
-        optional: true
 
   '@rolldown/binding-android-arm64@1.0.3':
     resolution: {integrity: sha512-454rs7jHngixp/NMxd5srYD57OnzSlZ/eFTETjORQHLwJG1lRtmNOJcBerZlfu4GjKqeq8aCCIQrMdHyhI51Hw==}
@@ -6709,6 +6709,10 @@ snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
 
+  '@anaarsonist/ruido@0.2.4(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+
   '@babel/code-frame@7.29.0':
     dependencies:
       '@babel/helper-validator-identifier': 7.28.5
@@ -8568,10 +8572,6 @@ snapshots:
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-
-  '@rexa-developer/tiks@0.1.9(react@19.3.1)':
-    optionalDependencies:
-      react: 19.3.1
 
   '@rolldown/binding-android-arm64@1.0.3':
     optional: true

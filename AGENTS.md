@@ -56,7 +56,9 @@ All content lives in `src/features/doc/content/` as MDX files, split into `blog/
 - No emojis in code, comments, or commit messages
 - Tailwind CSS v4 syntax; support dark/light modes
 - Follow SOLID principles
-- Headings in sentence-case (capitalize only the first word and proper nouns), applies to Markdown/MDX docs and prose
+- Use sentence case for headings in Markdown, MDX, and prose, and for UI labels, buttons, menu groups, tooltips, and toasts. Capitalize the first word and proper nouns.
+- Start action labels with a verb that describes what happens next, such as “Turn off sound” or “Copy mark as SVG”.
+- Preserve the original capitalization of brand and component names, technical terms, and published titles, including GitHub, Slide to Unlock, SVG, RSS, and vCard.
 
 ## Commands
 

@@ -1,14 +1,10 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
-import {
-  fetchAndDecodeAudio,
-  getAudioContext,
-} from "@/registry/lib/sound/sound-engine"
+import { createSoundPlayer } from "@/registry/lib/sound/sound-engine"
 import type {
   PlayFunction,
-  SoundControls,
   UseSoundOptions,
   UseSoundReturn,
 } from "@/registry/lib/sound/sound-types"
@@ -19,8 +15,8 @@ export function useSound(
 ): UseSoundReturn {
   const {
     volume = 1,
-    playbackRate = 1,
-    interrupt = false,
+    playbackRate,
+    interrupt,
     soundEnabled = true,
     lazy = false,
     onPlay,
@@ -30,90 +26,50 @@ export function useSound(
   } = options
 
   const [isPlaying, setIsPlaying] = useState(false)
-
-  const sourceRef = useRef<AudioBufferSourceNode | null>(null)
-  const gainRef = useRef<GainNode | null>(null)
-  const bufferRef = useRef<AudioBuffer | null>(null)
+  const player = useMemo(() => createSoundPlayer(url, setIsPlaying), [url])
 
   useEffect(() => {
-    bufferRef.current = null
+    if (!soundEnabled) return
+    return () => player.stop()
+  }, [player, soundEnabled])
 
-    if (lazy) return
+  useEffect(() => {
+    if (soundEnabled && !lazy) void player.preload()
+  }, [player, soundEnabled, lazy])
 
-    let cancelled = false
-
-    fetchAndDecodeAudio(url).then((buffer) => {
-      if (cancelled) return
-      bufferRef.current = buffer
-    })
-
-    return () => {
-      cancelled = true
-    }
-  }, [url, lazy])
+  useEffect(() => {
+    player.setVolume(volume)
+  }, [player, volume])
 
   const stop = useCallback(() => {
-    if (sourceRef.current) {
-      try {
-        sourceRef.current.stop()
-      } catch {
-        // Already stopped.
-      }
-      sourceRef.current = null
-    }
-    setIsPlaying(false)
+    player.stop()
     onStop?.()
-  }, [onStop])
+  }, [player, onStop])
 
   const play: PlayFunction = useCallback(
-    (overrides?) => {
+    (overrides) => {
       if (!soundEnabled) return
 
-      const startPlayback = (buffer: AudioBuffer) => {
-        const ctx = getAudioContext()
-
-        if (ctx.state === "suspended") {
-          ctx.resume()
-        }
-
-        if (interrupt && sourceRef.current) {
-          stop()
-        }
-
-        const source = ctx.createBufferSource()
-        const gain = ctx.createGain()
-
-        source.buffer = buffer
-        source.playbackRate.value = overrides?.playbackRate ?? playbackRate
-        gain.gain.value = overrides?.volume ?? volume
-
-        source.connect(gain)
-        gain.connect(ctx.destination)
-
-        source.onended = () => {
-          setIsPlaying(false)
-          onEnd?.()
-        }
-
-        source.start(0)
-        sourceRef.current = source
-        gainRef.current = gain
-        setIsPlaying(true)
-        onPlay?.()
-      }
-
-      if (bufferRef.current) {
-        startPlayback(bufferRef.current)
-        return
-      }
-
-      // Lazy: load on first play, then play immediately.
-      fetchAndDecodeAudio(url).then((buffer) => {
-        bufferRef.current = buffer
-        startPlayback(buffer)
+      void player.play({
+        volume: overrides?.volume ?? volume,
+        playbackRate: overrides?.playbackRate ?? playbackRate,
+        onlyIfReady: overrides?.onlyIfReady,
+        interrupt,
+        onPlay,
+        onEnd,
+        onStop,
       })
     },
-    [soundEnabled, url, interrupt, playbackRate, volume, stop, onPlay, onEnd]
+    [
+      soundEnabled,
+      player,
+      volume,
+      playbackRate,
+      interrupt,
+      onPlay,
+      onEnd,
+      onStop,
+    ]
   )
 
   const pause = useCallback(() => {
@@ -121,27 +77,5 @@ export function useSound(
     onPause?.()
   }, [stop, onPause])
 
-  // Keep gain in sync with volume changes without restarting playback.
-  useEffect(() => {
-    if (gainRef.current) {
-      gainRef.current.gain.value = volume
-    }
-  }, [volume])
-
-  // Cleanup on unmount.
-  useEffect(() => {
-    return () => {
-      if (sourceRef.current) {
-        try {
-          sourceRef.current.stop()
-        } catch {
-          // Already stopped.
-        }
-      }
-    }
-  }, [])
-
-  const controls: SoundControls = { stop, pause, isPlaying }
-
-  return [play, controls] as const
+  return [play, { stop, pause, isPlaying }] as const
 }

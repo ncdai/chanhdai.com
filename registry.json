@@ -536,7 +536,7 @@
       "description": "Copy text to clipboard with visual, haptic, and audio feedback.",
       "dependencies": [
         "motion",
-        "@rexa-developer/tiks",
+        "@anaarsonist/ruido",
         "web-haptics",
         "lucide-react"
       ],
@@ -787,7 +787,7 @@
       "title": "TOC Minimap",
       "description": "Navigate page sections with a compact, hoverable TOC minimap.",
       "dependencies": [
-        "motion"
+        "@anaarsonist/ruido"
       ],
       "registryDependencies": [
         "hover-card"
@@ -797,26 +797,6 @@
           "path": "src/registry/components/toc-minimap/toc-minimap.tsx",
           "type": "registry:component",
           "target": "@components/toc-minimap.tsx"
-        },
-        {
-          "path": "src/lib/soundcn/u-mini-map-open.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/u-mini-map-open.ts"
-        },
-        {
-          "path": "src/lib/soundcn/sound-engine.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/sound-engine.ts"
-        },
-        {
-          "path": "src/lib/soundcn/sound-types.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/sound-types.ts"
-        },
-        {
-          "path": "src/hooks/soundcn/use-sound.ts",
-          "type": "registry:hook",
-          "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
       "docs": "https://chanhdai.com/components/toc-minimap",
@@ -852,7 +832,7 @@
       "title": "Brand Assets Menu",
       "description": "Context menu for copying brand SVGs and opening asset links.",
       "dependencies": [
-        "@rexa-developer/tiks",
+        "@anaarsonist/ruido",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1117,6 +1097,7 @@
       "title": "Spotlight Logo",
       "description": "SVG logo with a cursor-tracking gradient highlight and tactile press.",
       "dependencies": [
+        "@anaarsonist/ruido",
         "motion"
       ],
       "files": [
@@ -1124,26 +1105,6 @@
           "path": "src/registry/components/spotlight-logo/spotlight-logo.tsx",
           "type": "registry:component",
           "target": "@components/spotlight-logo.tsx"
-        },
-        {
-          "path": "src/lib/soundcn/metal-click.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/metal-click.ts"
-        },
-        {
-          "path": "src/lib/soundcn/sound-engine.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/sound-engine.ts"
-        },
-        {
-          "path": "src/lib/soundcn/sound-types.ts",
-          "type": "registry:lib",
-          "target": "@lib/soundcn/sound-types.ts"
-        },
-        {
-          "path": "src/hooks/soundcn/use-sound.ts",
-          "type": "registry:hook",
-          "target": "@hooks/soundcn/use-sound.ts"
         }
       ],
       "docs": "https://chanhdai.com/components/spotlight-logo",

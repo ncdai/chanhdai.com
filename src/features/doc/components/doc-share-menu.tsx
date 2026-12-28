@@ -1,6 +1,6 @@
 "use client"
 
-import { copyText } from "@/utils/copy"
+import { copyWithFeedback } from "@/utils/copy"
 import {
   EllipsisIcon,
   Link04Icon,
@@ -8,7 +8,6 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
-import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ds/ui/button"
 import {
   DropdownMenu,
@@ -50,8 +49,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
       >
         <DropdownMenuItem
           onClick={() => {
-            copyText(absoluteUrl)
-            toast.add({ type: "success", title: "Link copied" })
+            void copyWithFeedback(absoluteUrl, "Link copied")
           }}
         >
           <HugeiconsIcon icon={Link04Icon} strokeWidth={1.75} />

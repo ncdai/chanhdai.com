@@ -8,9 +8,9 @@ import {
   useRef,
   useState,
 } from "react"
+import { play } from "@anaarsonist/ruido"
 import { ThumbsDownIcon, ThumbsUpIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { useTiks } from "@rexa-developer/tiks/react"
 import { useAtom } from "jotai"
 import { atomWithStorage } from "jotai/utils"
 
@@ -75,13 +75,13 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
   // only appear right after voting, not for a returning visitor.
   const [justVoted, setJustVoted] = useState(false)
 
-  const { success } = useTiks()
-
   const [noteState, sendNote, isSending] = useActionState(
     async (previousState: DocFeedbackState, formData: FormData) => {
       const nextState = await sendDocFeedback(previousState, formData)
       if (nextState.status === "success") {
-        success()
+        play("success")
+      } else if (nextState.status === "error") {
+        play("error")
       }
       return nextState
     },
@@ -117,7 +117,7 @@ export function DocFeedback({ category, slug }: DocFeedbackProps) {
     })
     setVotes((prev) => ({ ...prev, [key]: value }))
     setJustVoted(true)
-    success()
+    play("success", { emphasis: "subtle" })
   }
 
   return (

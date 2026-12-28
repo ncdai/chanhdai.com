@@ -18,6 +18,7 @@ import { DesktopIcon, SmartPhoneIcon } from "@/components/icons"
 import { ComponentPreviewError } from "./component-preview-error"
 import { ComponentPreviewLoading } from "./component-preview-loading"
 import { ComponentPreviewToolbar } from "./component-preview-toolbar"
+import { usePreviewTabs } from "./use-preview-tabs"
 
 const MOBILE_WIDTH = "390px"
 const FULL_WIDTH = "100%"
@@ -29,16 +30,10 @@ export function ComponentPreviewIframeViewer({
   name: string
   code: React.ReactNode
 }) {
-  const [view, setView] = useState("preview")
+  const { view, revision, selectView, showPreview, refresh } = usePreviewTabs()
   const [preset, setPreset] = useState<string | null>(FULL_WIDTH)
-  const [revision, setRevision] = useState(0)
   const panelRef = useRef<PanelImperativeHandle>(null)
   const resizable = useMediaQuery("(min-width: 64rem)")
-
-  function refresh() {
-    setView("preview")
-    setRevision((value) => value + 1)
-  }
 
   return (
     // The extra right margin on desktop is the gutter of the resize handle.
@@ -46,7 +41,7 @@ export function ComponentPreviewIframeViewer({
       data-slot="component-viewer"
       className="not-prose -mx-(--page-padding) my-[1.25em] px-4"
     >
-      <Tabs value={view} onValueChange={setView}>
+      <Tabs value={view} onValueChange={selectView}>
         <ComponentPreviewToolbar name={name} onRefresh={refresh}>
           <ToggleGroup
             aria-label="Preview width"
@@ -55,7 +50,7 @@ export function ComponentPreviewIframeViewer({
             value={preset ? [preset] : []}
             onValueChange={([size = FULL_WIDTH]) => {
               // Pixel sizes only resolve once the panel is visible.
-              flushSync(() => setView("preview"))
+              flushSync(showPreview)
               panelRef.current?.resize(size)
             }}
           >

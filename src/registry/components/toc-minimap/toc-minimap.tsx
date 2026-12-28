@@ -1,10 +1,9 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { play } from "@anaarsonist/ruido"
 
-import { uMiniMapOpenSound } from "@/lib/soundcn/u-mini-map-open"
 import { cn } from "@/lib/utils"
-import { useSound } from "@/hooks/soundcn/use-sound"
 import {
   HoverCard,
   HoverCardContent,
@@ -31,8 +30,6 @@ export function TOCMinimap({ items, className }: TOCMinimapProps) {
 
   const activeHeading = useActiveHeading(itemIds)
 
-  const [play] = useSound(uMiniMapOpenSound, { volume: 0.3 })
-
   if (!items.length) {
     return null
   }
@@ -41,7 +38,7 @@ export function TOCMinimap({ items, className }: TOCMinimapProps) {
     <div className={cn("ml-auto w-18", className)}>
       <HoverCard
         onOpenChange={(open) => {
-          if (open) play()
+          if (open) play("open", { emphasis: "subtle" })
         }}
       >
         <HoverCardTrigger
