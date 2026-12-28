@@ -221,7 +221,7 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
     openInNewTab: true,
   },
   {
-    title: "RSS Feed",
+    title: "RSS feed",
     href: "/rss",
     kind: "link",
     icon: <HugeiconsIcon icon={RssIcon} strokeWidth={1.75} />,
@@ -525,13 +525,13 @@ export function CommandMenu({
             {bookmarksGroup}
 
             <CommandLinkGroup
-              heading="Social Links"
+              heading="Social links"
               links={SOCIAL_LINK_ITEMS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
-            <CommandGroup heading="Brand Assets">
+            <CommandGroup heading="Brand assets">
               <CommandMenuItem
                 onHighlight={handleCommandHighlight}
                 onSelect={() => {
@@ -539,7 +539,7 @@ export function CommandMenu({
                 }}
               >
                 <ChanhDaiMark />
-                Copy Mark as SVG
+                Copy mark as SVG
               </CommandMenuItem>
 
               <CommandMenuItem
@@ -549,7 +549,7 @@ export function CommandMenu({
                 }}
               >
                 <HugeiconsIcon icon={TypeOutlineIcon} strokeWidth={1.75} />
-                Copy Logotype as SVG
+                Copy logotype as SVG
               </CommandMenuItem>
 
               <CommandMenuItem
@@ -559,7 +559,7 @@ export function CommandMenu({
                 onSelect={() => handleOpenLink("/blog/chanhdai-brand")}
               >
                 <HugeiconsIcon icon={SquareDashedIcon} strokeWidth={1.75} />
-                Brand Guidelines
+                Brand guidelines
               </CommandMenuItem>
 
               <CommandMenuItem onHighlight={handleCommandHighlight} asChild>
@@ -568,7 +568,7 @@ export function CommandMenu({
                   download
                 >
                   <HugeiconsIcon icon={Download01Icon} strokeWidth={1.75} />
-                  Download Brand Assets
+                  Download brand assets
                 </a>
               </CommandMenuItem>
             </CommandGroup>
@@ -610,7 +610,7 @@ export function CommandMenu({
                   icon={isSoundEnabled ? VolumeOffIcon : VolumeHighIcon}
                   strokeWidth={1.75}
                 />
-                {isSoundEnabled ? "Turn Off Sound" : "Turn On Sound"}
+                {isSoundEnabled ? "Turn off sound" : "Turn on sound"}
               </CommandMenuItem>
             </CommandGroup>
 
