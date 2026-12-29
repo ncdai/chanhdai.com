@@ -257,6 +257,7 @@ function BlockViewerToolbar() {
             spacing={1}
             defaultValue={["100%"]}
             onValueChange={([value]) => {
+              play("select")
               setView("preview")
               resizablePanelRef?.current?.resize(value || "100%")
               trackEvent({
@@ -665,6 +666,10 @@ function ThemePicker() {
   }, [themes])
 
   const handleThemeSelect = (value: PreviewSearchParams["theme"]) => {
+    if (value !== theme) {
+      play("select")
+    }
+
     setTheme(value)
     trackEvent({
       name: "block_viewer_theme_change",

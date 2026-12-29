@@ -1,6 +1,7 @@
 "use client"
 
 import { memo, useRef, useState } from "react"
+import { play } from "@anaarsonist/ruido"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import {
@@ -299,6 +300,15 @@ function ColorPicker({
 }) {
   const commandRef = useRef<HTMLDivElement>(null)
 
+  const selectColor = (next: Color | null) => {
+    if (next?.name === value?.name) {
+      return
+    }
+
+    play("select")
+    onValueChange(next)
+  }
+
   return (
     <Popover modal>
       <Tooltip>
@@ -332,17 +342,14 @@ function ColorPicker({
         >
           <CommandList className="scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
             <CommandGroup className="mt-1">
-              <CommandItem onSelect={() => onValueChange(null)}>
+              <CommandItem onSelect={() => selectColor(null)}>
                 <ColorSwatch className="size-4 rounded-full" color={null} />
                 Default
                 {!value && <CheckIcon className="ml-auto" />}
               </CommandItem>
 
               {COLORS.map((item) => (
-                <CommandItem
-                  key={item.name}
-                  onSelect={() => onValueChange(item)}
-                >
+                <CommandItem key={item.name} onSelect={() => selectColor(item)}>
                   <ColorSwatch className="size-4 rounded-full" color={item} />
                   {item.name}
                   {value?.name === item.name && (
@@ -420,6 +427,7 @@ function SegmentedGroup<Value extends string>({
       value={[value]}
       onValueChange={(next) => {
         if (next.length > 0) {
+          play("select")
           onValueChange(next[0])
         }
       }}

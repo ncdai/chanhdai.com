@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { play } from "@anaarsonist/ruido"
 import { flushSync } from "react-dom"
 import type { PanelImperativeHandle, PanelSize } from "react-resizable-panels"
 
@@ -49,6 +50,7 @@ export function ComponentPreviewIframeViewer({
             spacing={1}
             value={preset ? [preset] : []}
             onValueChange={([size = FULL_WIDTH]) => {
+              play("select")
               // Pixel sizes only resolve once the panel is visible.
               flushSync(showPreview)
               panelRef.current?.resize(size)
