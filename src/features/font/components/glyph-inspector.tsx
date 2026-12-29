@@ -1,6 +1,7 @@
 "use client"
 
 import { memo, useState } from "react"
+import { play } from "@anaarsonist/ruido"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 
@@ -61,7 +62,10 @@ const GlyphGrid = memo(function GlyphGrid({
       value={[value]}
       onValueChange={([next]) => {
         onPreview(null)
-        if (next) onValueChange(next)
+        if (next) {
+          play("select")
+          onValueChange(next)
+        }
       }}
       onPointerLeave={() => onPreview(null)}
       aria-labelledby={labelledBy}
