@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic"
 
+import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
 import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
 import { SiteHeader } from "@/components/site-header"
@@ -28,6 +29,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
       <SiteBottomNav />
       <ScrollToTop />
+      <KeyboardShortcuts />
     </AppLayoutRoot>
   )
 }

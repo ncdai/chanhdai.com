@@ -1,3 +1,4 @@
+import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
 import { NotFound as PageNotFound } from "@/components/not-found"
 
 export const metadata = {
@@ -5,5 +6,10 @@ export const metadata = {
 }
 
 export default function NotFound() {
-  return <PageNotFound />
+  return (
+    <>
+      <PageNotFound />
+      <KeyboardShortcuts />
+    </>
+  )
 }
