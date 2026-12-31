@@ -171,8 +171,8 @@ importers:
   .:
     dependencies:
       '@anaarsonist/ruido':
-        specifier: ^0.2.4
-        version: 0.2.4(react@19.3.1)
+        specifier: ^0.2.8
+        version: 0.2.8(react@19.3.1)
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@date-fns/tz@1.4.1)(@types/react@19.3.4)(date-fns@4.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -457,8 +457,8 @@ packages:
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
 
-  '@anaarsonist/ruido@0.2.4':
-    resolution: {integrity: sha512-UyNgeq6W11hl2yO0lRcBcrXDpfuWEPXS241dS1+/p9LY+fJUOEDH6oUT0eioVjkEW80bp+SQocn57+hZaLhLvQ==}
+  '@anaarsonist/ruido@0.2.8':
+    resolution: {integrity: sha512-M8MsWS5C4Nb2Ty11s0nkhvJQ8Gg/r9JkrPwmcEqyoaiKwnMS2NXZ6/UD+3KfyvEUioZMaY5BwGnGP5u6L/oTkA==}
     peerDependencies:
       react: '>=18'
       vue: '>=3'
@@ -6709,7 +6709,7 @@ snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
 
-  '@anaarsonist/ruido@0.2.4(react@19.3.1)':
+  '@anaarsonist/ruido@0.2.8(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
