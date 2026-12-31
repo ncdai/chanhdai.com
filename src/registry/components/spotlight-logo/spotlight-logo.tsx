@@ -19,6 +19,9 @@ const transition: Transition = {
   stiffness: 200,
 }
 
+// Trackpad taps release before the press shows, so they stay silent too.
+const MIN_AUDIBLE_PRESS_MS = 30
+
 /**
  * An SVG mark whose outline is traced by a gradient highlight that follows the
  * cursor, paired with a springy press effect and a tactile click sound.
@@ -42,6 +45,7 @@ export function SpotlightLogo() {
   }
 
   const ref = useRef<SVGSVGElement>(null)
+  const pressStartRef = useRef(0)
 
   const shouldReduceMotion = useReducedMotion()
   const isInView = useInView(ref, { margin: "80px" })
@@ -92,7 +96,14 @@ export function SpotlightLogo() {
       aria-hidden
       initial="normal"
       whileTap="pressed"
-      onTap={() => play("tap", { emphasis: "strong" })}
+      onTapStart={(event) => {
+        pressStartRef.current = event.timeStamp
+      }}
+      onTap={(event) => {
+        if (event.timeStamp - pressStartRef.current >= MIN_AUDIBLE_PRESS_MS) {
+          play("tap", { emphasis: "strong" })
+        }
+      }}
     >
       <defs>
         <pattern

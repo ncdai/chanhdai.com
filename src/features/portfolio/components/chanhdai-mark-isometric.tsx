@@ -19,6 +19,9 @@ const transition: Transition = {
   stiffness: 200,
 }
 
+// Trackpad taps release before the press shows, so they stay silent too.
+const MIN_AUDIBLE_PRESS_MS = 30
+
 // The D's top corner: the one vertex whose wedge to the horizontal is empty.
 const ISOMETRIC_ANGLE = Math.PI / 6
 const ANGLE_RADIUS = 88
@@ -49,6 +52,7 @@ export function ChanhDaiMarkIsometric() {
   }
 
   const ref = useRef<SVGSVGElement>(null)
+  const pressStartRef = useRef(0)
 
   const shouldReduceMotion = useReducedMotion()
   const isInView = useInView(ref, { margin: "80px" })
@@ -99,7 +103,14 @@ export function ChanhDaiMarkIsometric() {
       aria-hidden
       initial="normal"
       whileTap="pressed"
-      onTap={() => play("tap", { emphasis: "strong" })}
+      onTapStart={(event) => {
+        pressStartRef.current = event.timeStamp
+      }}
+      onTap={(event) => {
+        if (event.timeStamp - pressStartRef.current >= MIN_AUDIBLE_PRESS_MS) {
+          play("tap", { emphasis: "strong" })
+        }
+      }}
     >
       <defs>
         <pattern
