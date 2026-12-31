@@ -46,7 +46,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@anaarsonist/ruido": "^0.2.4",
+    "@anaarsonist/ruido": "^0.2.8",
     "@base-ui/react": "^1.10.0",
     "@base-ui/utils": "^0.5.0",
     "@bprogress/next": "^3.2.12",
