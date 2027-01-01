@@ -42,6 +42,7 @@ import { DocTestimonial } from "@/features/doc/components/doc-testimonial"
 import { InstallPrompt } from "@/features/doc/components/install-prompt"
 
 import { Callout } from "./callout"
+import { CarbonAdsMobile } from "./carbon-ads"
 import { CodeTabs } from "./code-tabs"
 import { FramedImage, IframeEmbed, YouTubeEmbed } from "./embed"
 import { Heading } from "./heading"
@@ -62,6 +63,7 @@ const components: MDXRemoteProps["components"] = {
   td: TableCell,
   ...mdxCodeBlockComponents,
   code: Code,
+  CarbonAdsMobile,
   ComponentPreview,
   ComponentPreviewIframe,
   ComponentSource,

@@ -33,6 +33,7 @@ describe("remarkComponent sources", () => {
     const output = await processMdx(
       [
         '<ComponentPreview name="elastic-slider-demo" />',
+        "<CarbonAdsMobile />",
         '<DocDependencies name="alpha" />',
         '<ComponentSource src="src/registry/lib/utils.ts" title="lib/utils.ts" />',
         '<DocDependencies name="none" />',
@@ -46,6 +47,7 @@ describe("remarkComponent sources", () => {
     expect(blocks[1]).toContain('ts title="lib/utils.ts"')
     expect(blocks[1]).toContain("export default function ElasticSliderDemo")
     expect(output).not.toContain("@/registry/")
+    expect(output).not.toContain("<CarbonAdsMobile")
     expect(output).not.toContain("<Component")
   })
 

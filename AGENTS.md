@@ -40,6 +40,7 @@ Built on shadcn/ui. Registry types and their definition files:
 3. Create example in `src/registry/examples/`
 4. Run `pnpm registry:build`
 5. Add docs MDX in `src/features/doc/content/components/` (category is derived from the folder)
+6. Place `<CarbonAdsMobile />` once after the first demo in the component doc unless its frontmatter sets `ads: false`.
 
 ## Content system
 

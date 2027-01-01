@@ -26,7 +26,7 @@ export default function PaymentCardDemo() {
   const [flipped, setFlipped] = useState(false)
 
   return (
-    <div className="flex flex-col items-center gap-6">
+    <div className="flex w-full min-w-0 flex-col items-center gap-6">
       <PaymentCardTilt>
         <PaymentCard flipped={flipped}>
           <PaymentCardFront className="bg-primary text-primary-foreground">
