@@ -12,6 +12,11 @@ export function remarkComponent() {
     visit(tree, (node: UnistNode, index, parent) => {
       if (!parent || typeof index !== "number") return
 
+      if (node.name === "CarbonAdsMobile") {
+        parent.children.splice(index, 1)
+        return index
+      }
+
       if (
         node.name === "ComponentSource" ||
         node.name === "ComponentPreview" ||
@@ -33,7 +38,7 @@ export function remarkComponent() {
 
         parent.children.splice(index, 1, ...paragraphs)
 
-        // The node count can change, so resume right after the replacement.
+        // Splicing shifts the next sibling.
         return index + paragraphs.length
       }
 
