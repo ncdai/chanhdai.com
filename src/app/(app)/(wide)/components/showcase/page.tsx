@@ -17,7 +17,6 @@ import {
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { RemountOnThemeChange } from "@/components/remount-on-theme-change"
-import AppleCarouselDemo from "@/registry/examples/apple-carousel-demo"
 import AppleHelloEffectAllDemo from "@/registry/examples/apple-hello-effect-languages-demo"
 import BrandAssetsMenuDemo from "@/registry/examples/brand-assets-menu-demo"
 import ChevronsUpDownIconDemo from "@/registry/examples/chevrons-up-down-icon-demo"
@@ -32,7 +31,7 @@ import GlowCardGridDemo from "@/registry/examples/glow-card-grid-demo"
 import IconSwapDemo from "@/registry/examples/icon-swap-demo"
 import IpodClassicDemo from "@/registry/examples/ipod-classic-demo"
 import JpgCardHolderDemo from "@/registry/examples/jpg-card-holder-demo"
-import LogosFlipDemo from "@/registry/examples/logos-flip-demo"
+import LogosSwapDemo from "@/registry/examples/logos-swap-demo"
 import MiddleTruncationDemo from "@/registry/examples/middle-truncation-demo"
 import MobiusLoopIconDemo from "@/registry/examples/mobius-loop-icon-demo"
 import ScrollFadeEffectDemo from "@/registry/examples/scroll-fade-effect-demo"
@@ -150,7 +149,7 @@ export default function ComponentsShowcasePage() {
 
       <div className="screen-line-bottom h-px" />
 
-      <div className="grid auto-rows-[minmax(--spacing(42),auto)] grid-cols-1 gap-1 p-1 md:grid-cols-3">
+      <div className="grid grid-flow-dense auto-rows-[minmax(--spacing(42),auto)] grid-cols-1 gap-1 p-1 md:grid-cols-2 lg:grid-cols-3">
         <GridItem className="md:row-span-2">
           <AppleHelloEffectAllDemo />
         </GridItem>
@@ -169,7 +168,7 @@ export default function ComponentsShowcasePage() {
           <ElasticSliderDemo />
         </GridItem>
 
-        <GridItem className="*:max-w-xs md:row-span-2">
+        <GridItem className="*:max-w-xs md:row-span-3">
           <WalletDemo />
         </GridItem>
 
@@ -181,28 +180,28 @@ export default function ComponentsShowcasePage() {
           <TestimonialSpotlightDemo />
         </GridItem>
 
-        <GridItem className="md:row-span-2">
-          <MiddleTruncationDemo />
-        </GridItem>
-
         <GridItem className="px-0 md:col-span-2 md:row-span-2">
           <GitHubContributionsDemo />
+        </GridItem>
+
+        <GridItem className="*:h-auto! md:row-span-3">
+          <MiddleTruncationDemo />
         </GridItem>
 
         <GridItem>
           <TextSwapDemo />
         </GridItem>
 
-        <GridItem className="md:col-span-3">
-          <LogosFlipDemo />
-        </GridItem>
-
-        <GridItem className="pt-10 *:w-40 sm:*:w-44 md:row-span-2">
-          <JpgCardHolderDemo />
-        </GridItem>
-
         <GridItem>
           <CopyButtonDemo />
+        </GridItem>
+
+        <GridItem className="md:col-span-2 lg:col-span-3 lg:*:max-w-none lg:*:[--column-count:6]">
+          <LogosSwapDemo />
+        </GridItem>
+
+        <GridItem className="pt-18 pb-7 *:w-40 sm:*:w-44 md:row-span-2">
+          <JpgCardHolderDemo />
         </GridItem>
 
         <GridItem>
@@ -213,44 +212,24 @@ export default function ComponentsShowcasePage() {
           <CodeBlockCommandDemo />
         </GridItem>
 
-        <GridItem>
-          <StatusButtonDemo />
+        <GridItem className="md:row-span-3">
+          <SwipeActionsDemo />
         </GridItem>
 
-        <GridItem className="overflow-clip px-0 **:data-[slot=apple-carousel-item]:h-96 md:col-span-2 md:row-span-2">
-          <AppleCarouselDemo />
+        <GridItem>
+          <StatusButtonDemo />
         </GridItem>
 
         <GridItem>
           <IconSwapDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem className="py-4">
           <TwemojiDemo />
-        </GridItem>
-
-        <GridItem className="md:row-span-2">
-          <FoldableDemo />
-        </GridItem>
-
-        <GridItem className="md:col-span-2 md:row-span-2">
-          <FluidGradientTextDemo />
         </GridItem>
 
         <GridItem>
           <ShimmeringTextDemo2 />
-        </GridItem>
-
-        <GridItem className="md:row-span-2">
-          <SpotlightLogoDemo />
-        </GridItem>
-
-        <GridItem className="*:max-w-xs md:row-span-3">
-          <IpodClassicDemo />
-        </GridItem>
-
-        <GridItem className="md:row-span-2">
-          <SwipeActionsDemo />
         </GridItem>
 
         <div className="grid grid-cols-2 gap-1">
@@ -263,19 +242,35 @@ export default function ComponentsShowcasePage() {
           </GridItem>
         </div>
 
-        <GridItem className="overflow-hidden px-0 md:col-span-3">
-          <TestimonialsMarqueeDemo />
+        <GridItem className="md:col-span-2 md:row-span-4">
+          <FoldableDemo />
+        </GridItem>
+
+        <GridItem className="*:max-w-xs md:row-span-4">
+          <IpodClassicDemo />
         </GridItem>
 
         <GridItem className="md:col-span-2 md:row-span-2">
+          <FluidGradientTextDemo />
+        </GridItem>
+
+        <GridItem className="md:row-span-2">
+          <SpotlightLogoDemo />
+        </GridItem>
+
+        <GridItem className="overflow-hidden px-0 md:col-span-2 lg:col-span-3">
+          <TestimonialsMarqueeDemo />
+        </GridItem>
+
+        <GridItem className="py-4 md:col-span-2 md:row-span-3">
           <GlowCardGridDemo />
         </GridItem>
 
-        <GridItem className="**:data-[slot=scroll-fade-effect-demo]:rounded-xl">
+        <GridItem className="py-6 **:data-[slot=scroll-fade-effect-demo]:rounded-xl md:row-span-2">
           <ScrollFadeEffectDemo />
         </GridItem>
 
-        <GridItem className="overflow-clip p-0 *:aspect-video *:w-full *:rounded-none *:border-none">
+        <GridItem className="items-stretch overflow-clip p-0 *:aspect-auto *:w-full *:rounded-none *:border-none">
           <DotGridSpotlightDemo />
         </GridItem>
       </div>
