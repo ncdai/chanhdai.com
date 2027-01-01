@@ -75,13 +75,12 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
             />
           </DocToolbar>
 
-          <div className="screen-line-top screen-line-bottom py-px">
-            <div className="h-4" />
-          </div>
+          <div className="screen-line-bottom h-px" />
+          <div className="h-4" />
 
           <h1
             data-slot="doc-title"
-            className="screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance md:max-w-2xl"
+            className="screen-line-top screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance md:max-w-2xl"
           >
             {doc.metadata.title}
           </h1>
