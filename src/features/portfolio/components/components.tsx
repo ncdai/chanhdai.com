@@ -30,13 +30,10 @@ export function Components() {
         </PanelTitle>
       </PanelHeader>
 
-      <HandwrittenNote
-        className="top-4 left-full ml-3 hidden w-36 flex-col items-start xl:flex"
-        aria-hidden
-      >
+      <HandwrittenNote className="top-4 left-full ml-3 items-start xl:flex">
         <span className="-rotate-3">
           free to copy
-          <span className="block" />
+          <br />
           yours to keep
         </span>
         <HandwrittenArrow className="mt-2 -rotate-3" />

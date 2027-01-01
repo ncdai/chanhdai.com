@@ -25,13 +25,10 @@ export function Blocks() {
         </PanelTitle>
       </PanelHeader>
 
-      <HandwrittenNote
-        className="top-16 right-full mr-4 hidden w-36 flex-col items-end xl:flex"
-        aria-hidden
-      >
+      <HandwrittenNote className="top-16 right-full mr-4 items-end xl:flex">
         <span className="-rotate-3 text-right">
           same deal,
-          <span className="block" />
+          <br />
           bigger pieces
         </span>
         <HandwrittenArrow className="-scale-x-100 -rotate-6" />
