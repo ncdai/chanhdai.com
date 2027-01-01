@@ -16,7 +16,6 @@ const INSPIRED_BY = [
   "shadcn/ui",
   "Vercel",
   "Apple",
-  "Evil Charts",
   "Devouring Details",
   "Skiper UI",
   "Making Software",

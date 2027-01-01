@@ -13,16 +13,11 @@ export function ProfileHeader() {
       <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:p-4">
         <ChanhDaiMarkIsometric />
 
-        {/* w-36 needs ~1088px before the gutter can hold it without clipping,
-            and the mark ignores coarse pointers, so nothing to annotate there. */}
-        <HandwrittenNote
-          className="bottom-20 left-full hidden w-36 flex-col items-start pointer-fine:xl:flex"
-          aria-hidden
-        >
+        <HandwrittenNote className="bottom-20 left-full items-start motion-safe:pointer-fine:xl:flex">
           <HandwrittenArrow className="-scale-y-100 -rotate-6" />
           <span className="ml-3 -rotate-6">
             follows your cursor
-            <span className="block" />
+            <br />
             click for a sound
           </span>
         </HandwrittenNote>

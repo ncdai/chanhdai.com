@@ -115,13 +115,10 @@ export function Testimonials() {
         </Button>
       </div> */}
 
-      <HandwrittenNote
-        className="top-14 left-full ml-3 hidden w-36 flex-col items-start xl:flex"
-        aria-hidden
-      >
+      <HandwrittenNote className="top-14 left-full ml-3 items-start xl:flex">
         <span className="-rotate-3">
           made my day,
-          <span className="block" />
+          <br />
           keeps me going
         </span>
         <HandwrittenArrow className="mt-2 -rotate-3" />

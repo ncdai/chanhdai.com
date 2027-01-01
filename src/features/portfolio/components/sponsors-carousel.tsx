@@ -46,10 +46,7 @@ export function SponsorsCarousel() {
         </LogosCarousel>
       </div>
 
-      <HandwrittenNote
-        className="top-6 right-full mr-3 hidden w-20 flex-col items-end lg:flex"
-        aria-hidden
-      >
+      <HandwrittenNote className="top-6 right-full mr-3 items-end lg:flex">
         <span className="-rotate-6">big thanks</span>
         <HandwrittenArrow className="size-7 -scale-x-100 -rotate-6" />
       </HandwrittenNote>
