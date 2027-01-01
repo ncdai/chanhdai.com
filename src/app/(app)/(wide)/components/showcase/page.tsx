@@ -149,128 +149,209 @@ export default function ComponentsShowcasePage() {
 
       <div className="screen-line-bottom h-px" />
 
-      <div className="grid grid-flow-dense auto-rows-[minmax(--spacing(42),auto)] grid-cols-1 gap-1 p-1 md:grid-cols-2 lg:grid-cols-3">
-        <GridItem className="md:row-span-2">
+      <div className="grid grid-flow-dense auto-rows-[minmax(--spacing(52),auto)] grid-cols-1 gap-1 p-1 md:grid-cols-2 lg:grid-cols-3">
+        <GridItem
+          name="Apple Hello Effect"
+          slug="apple-hello-effect"
+          className="md:row-span-2"
+        >
           <AppleHelloEffectAllDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Slide to Unlock" slug="slide-to-unlock">
           <RemountOnThemeChange>
             <SlideToUnlockDemo />
           </RemountOnThemeChange>
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Theme Toggle Effect" slug="theme-toggle-effect">
           <ThemeToggleEffectDemo />
         </GridItem>
 
-        <GridItem className="md:row-span-2">
+        <GridItem
+          name="Elastic Slider"
+          slug="elastic-slider"
+          className="md:row-span-2"
+        >
           <ElasticSliderDemo />
         </GridItem>
 
-        <GridItem className="*:max-w-xs md:row-span-3">
+        <GridItem
+          name="Wallet"
+          slug="wallet"
+          className="md:row-span-3"
+          contentClassName="*:max-w-xs"
+        >
           <WalletDemo />
         </GridItem>
 
-        <GridItem className="**:data-rwp-wrapper:rounded-xl md:row-span-2">
+        <GridItem
+          name="React Wheel Picker"
+          slug="react-wheel-picker"
+          className="md:row-span-2"
+          contentClassName="**:data-rwp-wrapper:rounded-xl"
+        >
           <WheelPickerDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Testimonial Spotlight" slug="testimonial-spotlight">
           <TestimonialSpotlightDemo />
         </GridItem>
 
-        <GridItem className="px-0 md:col-span-2 md:row-span-2">
+        <GridItem
+          name="GitHub Contributions"
+          slug="github-contributions"
+          className="md:col-span-2 md:row-span-2"
+          contentClassName="px-0"
+        >
           <GitHubContributionsDemo />
         </GridItem>
 
-        <GridItem className="*:h-auto! md:row-span-3">
+        <GridItem
+          name="Middle Truncation"
+          slug="middle-truncation"
+          className="md:row-span-3"
+          contentClassName="*:h-auto!"
+        >
           <MiddleTruncationDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Text Swap" slug="text-swap">
           <TextSwapDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Copy Button" slug="copy-button">
           <CopyButtonDemo />
         </GridItem>
 
-        <GridItem className="md:col-span-2 lg:col-span-3 lg:*:max-w-none lg:*:[--column-count:6]">
+        <GridItem
+          name="Logos Swap"
+          slug="logos-swap"
+          className="md:col-span-2 lg:col-span-3"
+          contentClassName="lg:*:max-w-none lg:*:[--column-count:6]"
+        >
           <LogosSwapDemo />
         </GridItem>
 
-        <GridItem className="pt-18 pb-7 *:w-40 sm:*:w-44 md:row-span-2">
+        <GridItem
+          name="JPG Card Holder"
+          slug="jpg-card-holder"
+          className="md:row-span-2"
+          contentClassName="pt-18 pb-7 *:w-40 sm:*:w-44"
+        >
           <JpgCardHolderDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Brand Assets Menu" slug="brand-assets-menu">
           <BrandAssetsMenuDemo />
         </GridItem>
 
-        <GridItem className="[--code:var(--surface)]">
+        <GridItem
+          name="Code Block Command"
+          slug="code-block-command"
+          contentClassName="[--code:var(--surface)]"
+        >
           <CodeBlockCommandDemo />
         </GridItem>
 
-        <GridItem className="md:row-span-3">
+        <GridItem
+          name="Swipe Actions"
+          slug="swipe-actions"
+          className="md:row-span-3"
+        >
           <SwipeActionsDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Status Button" slug="status-button">
           <StatusButtonDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Icon Swap" slug="icon-swap">
           <IconSwapDemo />
         </GridItem>
 
-        <GridItem className="py-4">
+        <GridItem name="Twemoji" slug="twemoji" contentClassName="py-4">
           <TwemojiDemo />
         </GridItem>
 
-        <GridItem>
+        <GridItem name="Shimmering Text" slug="shimmering-text">
           <ShimmeringTextDemo2 />
         </GridItem>
 
         <div className="grid grid-cols-2 gap-1">
-          <GridItem>
+          <GridItem name="Mobius Loop Icon" slug="mobius-loop-icon">
             <MobiusLoopIconDemo />
           </GridItem>
 
-          <GridItem>
+          <GridItem name="Chevrons Up Down Icon" slug="chevrons-up-down-icon">
             <ChevronsUpDownIconDemo />
           </GridItem>
         </div>
 
-        <GridItem className="md:col-span-2 md:row-span-4">
+        <GridItem
+          name="Foldable"
+          slug="foldable"
+          className="md:col-span-2 md:row-span-4"
+        >
           <FoldableDemo />
         </GridItem>
 
-        <GridItem className="*:max-w-xs md:row-span-4">
+        <GridItem
+          name="iPod Classic"
+          slug="ipod-classic"
+          className="md:row-span-4"
+          contentClassName="*:max-w-xs"
+        >
           <IpodClassicDemo />
         </GridItem>
 
-        <GridItem className="md:col-span-2 md:row-span-2">
+        <GridItem
+          name="Fluid Gradient Text"
+          slug="fluid-gradient-text"
+          className="md:col-span-2 md:row-span-2"
+        >
           <FluidGradientTextDemo />
         </GridItem>
 
-        <GridItem className="md:row-span-2">
+        <GridItem
+          name="Spotlight Logo"
+          slug="spotlight-logo"
+          className="md:row-span-2"
+        >
           <SpotlightLogoDemo />
         </GridItem>
 
-        <GridItem className="overflow-hidden px-0 md:col-span-2 lg:col-span-3">
+        <GridItem
+          name="Testimonials Marquee"
+          slug="testimonials-marquee"
+          className="md:col-span-2 lg:col-span-3"
+          contentClassName="overflow-hidden px-0"
+        >
           <TestimonialsMarqueeDemo />
         </GridItem>
 
-        <GridItem className="py-4 md:col-span-2 md:row-span-3">
+        <GridItem
+          name="Glow Card Grid"
+          slug="glow-card-grid"
+          className="md:col-span-2 md:row-span-3"
+        >
           <GlowCardGridDemo />
         </GridItem>
 
-        <GridItem className="py-6 **:data-[slot=scroll-fade-effect-demo]:rounded-xl md:row-span-2">
+        <GridItem
+          name="Scroll Fade Effect"
+          slug="scroll-fade-effect"
+          className="md:row-span-2"
+          contentClassName="**:data-[slot=scroll-fade-effect-demo]:rounded-xl"
+        >
           <ScrollFadeEffectDemo />
         </GridItem>
 
-        <GridItem className="items-stretch overflow-clip p-0 *:aspect-auto *:w-full *:rounded-none *:border-none">
+        <GridItem
+          name="Dot Grid Spotlight"
+          slug="dot-grid-spotlight"
+          contentClassName="items-stretch overflow-clip p-0 *:aspect-auto *:w-full *:rounded-none *:border-none"
+        >
           <DotGridSpotlightDemo />
         </GridItem>
       </div>
