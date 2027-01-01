@@ -159,11 +159,6 @@ export const components: Registry["items"] = [
     devDependencies: ["@tailwindcss/typography"],
     css: {
       "@plugin @tailwindcss/typography": {},
-      "@custom-variant retina": {
-        "@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2x)": {
-          "@slot": {},
-        },
-      },
       "@utility link": {
         "@apply decoration-1 underline-offset-3 hover:underline": {},
       },
@@ -176,7 +171,7 @@ export const components: Registry["items"] = [
           {},
         "@apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline":
           {},
-        "@apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px]":
+        "@apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none":
           {},
         "@apply prose-strong:font-medium": {},
         "@apply prose-blockquote:border-l prose-blockquote:font-normal prose-blockquote:text-muted-foreground prose-blockquote:not-italic prose-blockquote:[&_p:first-of-type]:before:content-none prose-blockquote:[&_p:last-of-type]:after:content-none":
