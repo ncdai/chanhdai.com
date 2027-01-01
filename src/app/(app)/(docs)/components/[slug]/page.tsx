@@ -84,11 +84,10 @@ export default async function Page({
 
           <div className="screen-line-bottom h-px" />
           <div className="h-4" />
-          <div className="screen-line-bottom h-px" />
 
           <h1
             data-slot="doc-title"
-            className="screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance"
+            className="screen-line-top screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance"
           >
             {doc.metadata.title}
           </h1>
