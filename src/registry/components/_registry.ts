@@ -514,6 +514,21 @@ export const components: Registry["items"] = [
     docs: "https://chanhdai.com/components/middle-truncation",
   },
   {
+    name: "text-scroll",
+    type: "registry:component",
+    title: "Text Scroll",
+    description: "Scroll overflowing text on hover with fading edges.",
+    files: [
+      {
+        path: "components/text-scroll/text-scroll.tsx",
+        type: "registry:component",
+        target: "@components/text-scroll.tsx",
+      },
+    ],
+    categories: ["typography"],
+    docs: "https://chanhdai.com/components/text-scroll",
+  },
+  {
     name: "twemoji",
     type: "registry:component",
     title: "Twemoji",

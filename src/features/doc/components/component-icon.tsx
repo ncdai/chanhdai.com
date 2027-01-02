@@ -19,6 +19,7 @@ import {
   LayoutGridIcon,
   MoonStarIcon,
   MouseIcon,
+  MoveHorizontalIcon,
   PaintbrushIcon,
   QuoteIcon,
   ScissorsIcon,
@@ -96,6 +97,7 @@ const COMPONENT_ICONS: Record<string, React.ReactNode> = {
   "testimonial-spotlight": <SunDimIcon />,
   "glow-card-grid": <LayoutGridIcon />,
   "middle-truncation": <ScissorsIcon />,
+  "text-scroll": <MoveHorizontalIcon />,
   twemoji: <XIcon />,
   "theme-toggle-effect": <PaintbrushIcon />,
   "elastic-slider": (

@@ -431,6 +431,23 @@ export const Index: Record<string, any> = {
     categories: ["typography"],
     meta: undefined,
   },
+  "text-scroll": {
+    name: "text-scroll",
+    description: "Scroll overflowing text on hover with fading edges.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/components/text-scroll/text-scroll.tsx",
+      type: "registry:component",
+      target: "@components/text-scroll.tsx",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/components/text-scroll/text-scroll.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "text-scroll"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: ["typography"],
+    meta: undefined,
+  },
   "twemoji": {
     name: "twemoji",
     description: "Render Unicode emoji as Twemoji SVG images inline with text.",
@@ -1986,6 +2003,23 @@ export const Index: Record<string, any> = {
     component: React.lazy(async () => {
       const mod = await import("@/registry/examples/middle-truncation-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "middle-truncation-demo"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "text-scroll-demo": {
+    name: "text-scroll-demo",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/text-scroll-demo.tsx",
+      type: "registry:example",
+      target: "",
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/examples/text-scroll-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "text-scroll-demo"
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,

@@ -1,0 +1,95 @@
+---
+title: Text Scroll
+description: Scroll overflowing text on hover with fading edges.
+new: true
+createdAt: 2027-01-02
+updatedAt: 2027-01-02
+---
+
+<ComponentPreview name="text-scroll-demo" />
+
+<CarbonAdsMobile />
+
+<DocDependencies name="text-scroll" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli" className="[&_p]:last:mb-0">
+
+```bash
+npx shadcn@latest add @ncdai/text-scroll
+```
+
+Import `shadcn/tailwind.css` in your global stylesheet to enable fading.
+
+</TabsContent>
+
+<TabsContent value="prompt">
+
+<InstallPrompt name="text-scroll" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the dependencies</Step>
+
+```bash
+npm install cn shadcn
+```
+
+<Step>Update your global stylesheet</Step>
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+```
+
+<Step>Add a cn helper</Step>
+
+<ComponentSource src="src/registry/lib/utils.ts" title="lib/utils.ts" />
+
+<Step>Copy the component and adjust the import path</Step>
+
+<ComponentSource name="text-scroll" title="components/text-scroll.tsx" />
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TextScroll } from "@/components/text-scroll"
+```
+
+```tsx
+<TextScroll className="max-w-64">{message}</TextScroll>
+```
+
+Limit the width of `TextScroll` or its parent.
+
+- Use `min-w-0` on the parent flex item.
+- Use `w-full table-fixed` on the `<table>`.
+
+## API reference
+
+### TextScroll
+
+<AutoTypeTable
+  path="src/features/doc/content/props.ts"
+  name="TextScrollProps"
+/>
+
+## Accessibility
+
+- With `prefers-reduced-motion`, the text stays still.
+- Link to the full text so touch and keyboard users can read it.
