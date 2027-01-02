@@ -421,6 +421,17 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "text-scroll-demo",
+    type: "registry:example",
+    registryDependencies: [getRegistryItemUrl("text-scroll")],
+    files: [
+      {
+        path: "examples/text-scroll-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "twemoji-demo",
     type: "registry:example",
     registryDependencies: [getRegistryItemUrl("twemoji")],

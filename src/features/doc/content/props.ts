@@ -40,6 +40,7 @@ import type {
 import type { SpinningCircularText } from "@/registry/components/spinning-circular-text"
 import type { StatusButton } from "@/registry/components/status-button"
 import type { TestimonialSpotlight } from "@/registry/components/testimonial-spotlight"
+import type { TextScroll } from "@/registry/components/text-scroll"
 import type { TimescaleRoot } from "@/registry/components/timescale"
 
 // `defaultValue` and `value` are also native attributes of the div and li,
@@ -169,6 +170,11 @@ export type LogosWaveProps = Omit<
 export type MiddleTruncationProps = Omit<
   ComponentProps<typeof MiddleTruncation>,
   keyof Omit<ComponentProps<"span">, "children" | "className">
+>
+
+export type TextScrollProps = Omit<
+  ComponentProps<typeof TextScroll>,
+  keyof Omit<ComponentProps<"div">, "children" | "className">
 >
 
 export type GitHubContributionsProps = ComponentProps<

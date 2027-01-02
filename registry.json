@@ -663,6 +663,24 @@
       "author": "ncdai <dai@chanhdai.com>"
     },
     {
+      "name": "text-scroll",
+      "title": "Text Scroll",
+      "description": "Scroll overflowing text on hover with fading edges.",
+      "files": [
+        {
+          "path": "src/registry/components/text-scroll/text-scroll.tsx",
+          "type": "registry:component",
+          "target": "@components/text-scroll.tsx"
+        }
+      ],
+      "docs": "https://chanhdai.com/components/text-scroll",
+      "categories": [
+        "typography"
+      ],
+      "type": "registry:component",
+      "author": "ncdai <dai@chanhdai.com>"
+    },
+    {
       "name": "twemoji",
       "title": "Twemoji",
       "description": "Render Unicode emoji as Twemoji SVG images inline with text.",
